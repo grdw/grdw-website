@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Project Euler #59: XOR decryption
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Project Euler #59: XOR decryption"/>
+    
+    
+    <meta name="description" content="Introduction
+
+"/>
+    <meta name="og:description" content="Introduction
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Project Euler #59: XOR decryption
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+  <p>
+  This article is part of a series where I'll be diving head first into the <a href="https://projecteuler.net/archives">Project Euler puzzles</a>. I want to document the challenge of solving such a puzzle and how I got to the answer. I want to prefix this by stating that I can't cheat for any of these challenges; with that I mean I can't look up any other implementations online. After the implementation, I will validate the answer by using <a href="https://github.com/nayuki/Project-Euler-solutions/blob/master/Answers.txt">this document</a> or a similar sheet.
+</p>
+
+<p>
+  In this article I'll be solving:
+  <a target="_blank" href="https://projecteuler.net/problem=59">Project Euler #59</a>.
+</p>
+
+
+
+<h3 id="introduction">Introduction</h3>
+
+<p>I’m skipping problem 58 for now, considering I resolved that in Go. Considering I find Go not that interesting of a programming language to talk about, I’m postponing that article for another time.</p>
+
+<p>Problem 59 starts out as follows:</p>
+
+<blockquote>
+  <p>Each character on a computer is assigned a unique code and the preferred standard is ASCII (American Standard Code for Information Interchange). For example, uppercase A = 65, asterisk (*) = 42, and lowercase k = 107.</p>
+
+  <p>A modern encryption method is to take a text file, convert the bytes to ASCII, then XOR each byte with a given value, taken from a secret key. The advantage with the XOR function is that using the same encryption key on the cipher text, restores the plain text; for example, 65 XOR 42 = 107, then 107 XOR 42 = 65.</p>
+</blockquote>
+
+<p>The puzzle then continues on, giving us an encrypted message to solve. The password has three lowercase characters. The text contains common English words. Give the sum of all the ASCII characters of the original text.</p>
+
+<h3 id="starting-out">Starting out</h3>
+
+<p>The cipher contains a bunch of integers split with a comma. I’m assuming I need some sort of “integer” to ASCII function, which in rust is really plain and simple [1]:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">65u8</span> <span class="k">as</span> <span class="nb">char</span><span class="p">;</span>
+<span class="nd">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span> <span class="c1">// gives "A"</span>
+</code></pre></div></div>
+
+<p>First up, I’ll parse the entire file and load it entirely into memory (considering it’s only 4 Kilobyte in size, I’m fine with this). I’m splitting all the individual integers on a comma and turn them into a <code class="language-plaintext highlighter-rouge">u8</code>. This way I can easily cast them as <code class="language-plaintext highlighter-rouge">char</code> primitives.</p>
+
+<p>Before doing that last step, I have to brute force my way to find the right three letter lowercase password. All the lower case letters in ASCII range from 97 till 122. So my first brainless code looks like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">const</span> <span class="n">ASCII_MIN</span><span class="p">:</span><span class="nb">u8</span> <span class="o">=</span> <span class="mi">97</span><span class="p">;</span>
+<span class="k">const</span> <span class="n">ASCII_MAX</span><span class="p">:</span><span class="nb">u8</span> <span class="o">=</span> <span class="mi">122</span><span class="p">;</span>
+
+<span class="nd">#[derive(Debug,</span> <span class="nd">PartialEq)]</span>
+<span class="k">struct</span> <span class="nf">Password</span><span class="p">(</span><span class="nb">u8</span><span class="p">,</span> <span class="nb">u8</span><span class="p">,</span> <span class="nb">u8</span><span class="p">);</span>
+
+<span class="k">impl</span> <span class="nb">Iterator</span> <span class="k">for</span> <span class="n">Password</span> <span class="p">{</span>
+    <span class="k">type</span> <span class="n">Item</span> <span class="o">=</span> <span class="k">Self</span><span class="p">;</span>
+
+    <span class="k">fn</span> <span class="nf">next</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="k">self</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Option</span><span class="o">&lt;</span><span class="k">Self</span><span class="p">::</span><span class="n">Item</span><span class="o">&gt;</span> <span class="p">{</span>
+        <span class="c1">// Bad stink stink code</span>
+        <span class="k">if</span> <span class="k">self</span><span class="na">.2</span> <span class="o">&lt;</span> <span class="n">ASCII_MAX</span> <span class="p">{</span>
+            <span class="k">self</span><span class="na">.2</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="k">self</span><span class="na">.2</span> <span class="o">=</span> <span class="n">ASCII_MIN</span><span class="p">;</span>
+
+            <span class="k">if</span> <span class="k">self</span><span class="na">.1</span> <span class="o">&lt;</span> <span class="n">ASCII_MAX</span> <span class="p">{</span>
+                <span class="k">self</span><span class="na">.1</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="k">self</span><span class="na">.1</span> <span class="o">=</span> <span class="n">ASCII_MIN</span><span class="p">;</span>
+
+                <span class="k">if</span> <span class="k">self</span><span class="na">.0</span> <span class="o">&lt;</span> <span class="n">ASCII_MAX</span> <span class="p">{</span>
+                    <span class="k">self</span><span class="na">.0</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                    <span class="c1">// BORK</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+
+        <span class="nf">Some</span><span class="p">(</span><span class="nf">Password</span><span class="p">(</span><span class="k">self</span><span class="na">.0</span><span class="p">,</span> <span class="k">self</span><span class="na">.1</span><span class="p">,</span> <span class="k">self</span><span class="na">.2</span><span class="p">))</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>If we start out with <code class="language-plaintext highlighter-rouge">Password(97, 97, 97)</code> and just keep on calling <code class="language-plaintext highlighter-rouge">next()</code> we should get a nice iterator that will keep on adding 1 to the 2nd 97 value, and once it hits the max of 122, it will add 1 to the next value, resets the second one, and keeps on going. Obviously, my first attempt at this code looks like absolute shit, but it works according to the tests. After some refactoring, the code looks like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">const</span> <span class="n">ASCII_MIN</span><span class="p">:</span><span class="nb">u8</span> <span class="o">=</span> <span class="mi">97</span><span class="p">;</span>
+<span class="k">const</span> <span class="n">ASCII_MAX</span><span class="p">:</span><span class="nb">u8</span> <span class="o">=</span> <span class="mi">122</span><span class="p">;</span>
+
+<span class="nd">#[derive(Debug,</span> <span class="nd">PartialEq)]</span>
+<span class="k">struct</span> <span class="nf">Password</span><span class="p">(</span><span class="nb">u8</span><span class="p">,</span> <span class="nb">u8</span><span class="p">,</span> <span class="nb">u8</span><span class="p">);</span>
+
+<span class="nd">#[derive(Debug)]</span>
+<span class="k">enum</span> <span class="n">Action</span> <span class="p">{</span>
+    <span class="n">AddTo2</span><span class="p">,</span>
+    <span class="n">AddTo1</span><span class="p">,</span>
+    <span class="n">AddTo0</span><span class="p">,</span>
+    <span class="n">Max</span>
+<span class="p">}</span>
+
+<span class="k">impl</span> <span class="nb">Iterator</span> <span class="k">for</span> <span class="n">Password</span> <span class="p">{</span>
+    <span class="k">type</span> <span class="n">Item</span> <span class="o">=</span> <span class="k">Self</span><span class="p">;</span>
+
+    <span class="k">fn</span> <span class="nf">next</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="k">self</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Option</span><span class="o">&lt;</span><span class="k">Self</span><span class="p">::</span><span class="n">Item</span><span class="o">&gt;</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">action</span><span class="p">:</span> <span class="n">Action</span> <span class="o">=</span>
+            <span class="k">if</span> <span class="k">self</span><span class="na">.2</span> <span class="o">&lt;</span> <span class="n">ASCII_MAX</span> <span class="p">{</span>
+                <span class="nn">Action</span><span class="p">::</span><span class="n">AddTo2</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="k">self</span><span class="na">.1</span> <span class="o">&lt;</span> <span class="n">ASCII_MAX</span> <span class="p">{</span>
+                <span class="nn">Action</span><span class="p">::</span><span class="n">AddTo1</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="k">self</span><span class="na">.0</span> <span class="o">&lt;</span> <span class="n">ASCII_MAX</span> <span class="p">{</span>
+                <span class="nn">Action</span><span class="p">::</span><span class="n">AddTo0</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="nn">Action</span><span class="p">::</span><span class="n">Max</span>
+            <span class="p">};</span>
+
+        <span class="k">match</span> <span class="n">action</span> <span class="p">{</span>
+            <span class="nn">Action</span><span class="p">::</span><span class="n">AddTo2</span> <span class="k">=&gt;</span> <span class="p">{</span>
+                <span class="k">self</span><span class="na">.2</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+                <span class="nf">Some</span><span class="p">(</span><span class="nf">Password</span><span class="p">(</span><span class="k">self</span><span class="na">.0</span><span class="p">,</span> <span class="k">self</span><span class="na">.1</span><span class="p">,</span> <span class="k">self</span><span class="na">.2</span><span class="p">))</span>
+            <span class="p">}</span>
+            <span class="nn">Action</span><span class="p">::</span><span class="n">AddTo1</span> <span class="k">=&gt;</span> <span class="p">{</span>
+                <span class="k">self</span><span class="na">.1</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+                <span class="k">self</span><span class="na">.2</span> <span class="o">=</span> <span class="n">ASCII_MIN</span><span class="p">;</span>
+                <span class="nf">Some</span><span class="p">(</span><span class="nf">Password</span><span class="p">(</span><span class="k">self</span><span class="na">.0</span><span class="p">,</span> <span class="k">self</span><span class="na">.1</span><span class="p">,</span> <span class="k">self</span><span class="na">.2</span><span class="p">))</span>
+            <span class="p">},</span>
+            <span class="nn">Action</span><span class="p">::</span><span class="n">AddTo0</span> <span class="k">=&gt;</span> <span class="p">{</span>
+                <span class="k">self</span><span class="na">.0</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+                <span class="k">self</span><span class="na">.1</span> <span class="o">=</span> <span class="n">ASCII_MIN</span><span class="p">;</span>
+                <span class="k">self</span><span class="na">.2</span> <span class="o">=</span> <span class="n">ASCII_MIN</span><span class="p">;</span>
+                <span class="nf">Some</span><span class="p">(</span><span class="nf">Password</span><span class="p">(</span><span class="k">self</span><span class="na">.0</span><span class="p">,</span> <span class="k">self</span><span class="na">.1</span><span class="p">,</span> <span class="k">self</span><span class="na">.2</span><span class="p">))</span>
+            <span class="p">},</span>
+            <span class="nn">Action</span><span class="p">::</span><span class="n">Max</span> <span class="k">=&gt;</span> <span class="nb">None</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>I’m assuming there’s a really nice and easy way of doing this, but considering I’m not some mathematical genius, this is what I came up with (I will return to this).</p>
+
+<p>The next step is to try out every possible password until an English word will start forming in the text. Considering English is not my first language, I’m assuming the word ‘and’ or ‘the’ will be most likely present in the text. My money is on the word “and”. To achieve this I wrote the following:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="k">mut</span> <span class="n">password</span> <span class="o">=</span> <span class="nf">Password</span><span class="p">(</span><span class="n">ASCII_MIN</span><span class="p">,</span> <span class="n">ASCII_MIN</span><span class="p">,</span> <span class="n">ASCII_MIN</span> <span class="o">-</span> <span class="mi">1</span><span class="p">);</span>
+
+<span class="k">loop</span> <span class="p">{</span>
+    <span class="k">match</span> <span class="n">password</span><span class="nf">.next</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nf">Some</span><span class="p">(</span><span class="n">next_password</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">string</span> <span class="o">=</span> <span class="nf">parse_password</span><span class="p">(</span><span class="o">&amp;</span><span class="n">list</span><span class="p">,</span> <span class="n">next_password</span><span class="p">);</span>
+            <span class="k">if</span> <span class="n">string</span><span class="nf">.contains</span><span class="p">(</span><span class="s">"and"</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nd">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span> <span class="n">string</span><span class="p">);</span>
+                <span class="k">break</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">},</span>
+        <span class="nb">None</span> <span class="k">=&gt;</span> <span class="k">break</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The <code class="language-plaintext highlighter-rouge">parse_password</code> function looks as follows:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">parse_password</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="o">&amp;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="n">Password</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">String</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">result</span> <span class="o">=</span> <span class="nn">String</span><span class="p">::</span><span class="nf">from</span><span class="p">(</span><span class="s">""</span><span class="p">);</span>
+    <span class="k">let</span> <span class="n">pw</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="n">password</span><span class="na">.0</span><span class="p">,</span> <span class="n">password</span><span class="na">.1</span><span class="p">,</span> <span class="n">password</span><span class="na">.2</span><span class="p">];</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">text</span><span class="nf">.len</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">res</span> <span class="o">=</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">^</span> <span class="n">pw</span><span class="p">[</span><span class="n">i</span> <span class="o">%</span> <span class="n">pw</span><span class="nf">.len</span><span class="p">()];</span>
+        <span class="n">result</span><span class="nf">.push</span><span class="p">(</span><span class="n">res</span> <span class="k">as</span> <span class="nb">char</span><span class="p">);</span>
+    <span class="p">};</span>
+    <span class="n">result</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>However, after running my code I get a whole lot of gibberish:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>...$nn$nia:em{landv4!M:vmvm$in...
+               ---
+               But it has 'and'!
+</code></pre></div></div>
+
+<p>Checking for “the” comes up with a similar result:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>...yahcahi:xayctheg...
+               ---
+               It has "the"!
+</code></pre></div></div>
+
+<p>Perhaps I need to check if the word “and” is encapsulated with whitespace, so “ and “; as though it is in the middle of a sentence. That does the trick! I get the text:</p>
+
+<blockquote>
+  <p>An extract taken from the introduction of one of Euler’s most celebrated papers, “De summis serierum reciprocarum” [On the sums of series of reciprocals]: I have recently found, quite unexpectedly, an elegant expression for the entire sum of this series 1 + 1/4 + 1/9 + 1/16 + etc., which depends on the quadrature of the circle, so that if the true sum of this series is obtained, from it at once the quadrature of the circle follows. Namely, I have found that the sum of this series is a sixth part of the square of the perimeter of the circle whose diameter is 1; or by putting the sum of this series equal to s, it has the ratio sqrt(6) multiplied by s to 1 of the perimeter to the diameter. I will soon show that the sum of this series to be approximately 1.644934066842264364; and from multiplying this number by six, and then taking the square root, the number 3.141592653589793238 is indeed produced, which expresses the perimeter of a circle whose diameter is 1. Following again the same steps by which I had arrived at this sum, I have discovered that the sum of the series 1 + 1/16 + 1/81 + 1/256 + 1/625 + etc. also depends on the quadrature of the circle. Namely, the sum of this multiplied by 90 gives the biquadrate (fourth power) of the circumference of the perimeter of a circle whose diameter is 1. And by similar reasoning I have likewise been able to determine the sums of the subsequent series in which the exponents are even numbers.</p>
+</blockquote>
+
+<p>Calculating the sum of ASCII characters is rather easy in Rust:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">string</span><span class="nf">.as_bytes</span><span class="p">()</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.map</span><span class="p">(|</span><span class="n">x</span><span class="p">|</span> <span class="o">*</span><span class="n">x</span> <span class="k">as</span> <span class="nb">u64</span><span class="p">)</span><span class="nf">.sum</span><span class="p">()</span>
+</code></pre></div></div>
+
+<p>This returns 129448, which is the correct answer.</p>
+
+<hr />
+
+<h3 id="improvements">Improvements</h3>
+
+<p>I used a tuple type for Password, while I should’ve clearly used a vector. The solution with a vector goes something like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">const</span> <span class="n">ASCII_MIN</span><span class="p">:</span><span class="nb">u8</span> <span class="o">=</span> <span class="mi">97</span><span class="p">;</span>
+<span class="k">const</span> <span class="n">ASCII_MAX</span><span class="p">:</span><span class="nb">u8</span> <span class="o">=</span> <span class="mi">122</span><span class="p">;</span>
+
+<span class="nd">#[derive(Debug,</span> <span class="nd">PartialEq)]</span>
+<span class="k">struct</span> <span class="nf">Password</span><span class="p">(</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">);</span>
+
+<span class="k">impl</span> <span class="nb">Iterator</span> <span class="k">for</span> <span class="n">Password</span> <span class="p">{</span>
+    <span class="k">type</span> <span class="n">Item</span> <span class="o">=</span> <span class="k">Self</span><span class="p">;</span>
+
+    <span class="k">fn</span> <span class="nf">next</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="k">self</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Option</span><span class="o">&lt;</span><span class="k">Self</span><span class="p">::</span><span class="n">Item</span><span class="o">&gt;</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="k">self</span><span class="na">.0</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.all</span><span class="p">(|</span><span class="o">&amp;</span><span class="n">n</span><span class="p">|</span> <span class="n">n</span> <span class="o">==</span> <span class="n">ASCII_MAX</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nb">None</span>
+        <span class="p">}</span>
+
+        <span class="k">let</span> <span class="n">max</span> <span class="o">=</span> <span class="k">self</span><span class="na">.0</span><span class="nf">.len</span><span class="p">();</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="p">(</span><span class="mi">0</span><span class="o">..</span><span class="n">max</span><span class="p">)</span><span class="nf">.rev</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="k">self</span><span class="na">.0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">ASCII_MAX</span> <span class="p">{</span>
+                <span class="k">self</span><span class="na">.0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+                <span class="k">break</span><span class="p">;</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="k">self</span><span class="na">.0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">ASCII_MIN</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+
+        <span class="nf">Some</span><span class="p">(</span><span class="nf">Password</span><span class="p">(</span><span class="k">self</span><span class="na">.0</span><span class="nf">.clone</span><span class="p">()))</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Instead of passing three individual integers to Password, I can add a vector of integers. The <code class="language-plaintext highlighter-rouge">Iterator</code> took a little bit of trouble to implement, but the idea is to keep adding values from right → left. This simple algorithm will add 1 to the right-most value as long as it stays under 122. If it goes over, it will reset the value at that position back to the original value and increments the next right-most value. If all the values equal to 122, it will return a <code class="language-plaintext highlighter-rouge">None</code>. The loop will break if a value got added, because at most <code class="language-plaintext highlighter-rouge">next()</code> should increment a single value in the vector, and not do anything more.</p>
+
+<p>I could of course further improve this and not need the <code class="language-plaintext highlighter-rouge">.clone()</code>, to save some memory. This would work like such:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">next</span><span class="p">(</span><span class="n">vec</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Option</span><span class="o">&lt;&amp;</span><span class="k">mut</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;&gt;</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="n">vec</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.all</span><span class="p">(|</span><span class="o">&amp;</span><span class="n">n</span><span class="p">|</span> <span class="n">n</span> <span class="o">==</span> <span class="n">ASCII_MAX</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nb">None</span>
+    <span class="p">}</span>
+
+    <span class="k">let</span> <span class="n">max</span> <span class="o">=</span> <span class="n">vec</span><span class="nf">.len</span><span class="p">();</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="p">(</span><span class="mi">0</span><span class="o">..</span><span class="n">max</span><span class="p">)</span><span class="nf">.rev</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="n">vec</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">ASCII_MAX</span> <span class="p">{</span>
+            <span class="n">vec</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="k">break</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="n">vec</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">ASCII_MIN</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="nf">Some</span><span class="p">(</span><span class="n">vec</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>We just tweak <code class="language-plaintext highlighter-rouge">vec</code> directly in the <code class="language-plaintext highlighter-rouge">next()</code> method and move it to the returned <code class="language-plaintext highlighter-rouge">Option</code>. This saves an entire <code class="language-plaintext highlighter-rouge">.clone()</code>. When it comes down to speed or memory, the impact is negligible, especially since the vector only has three elements, but considering this is my own little code, I can optimize it to oblivion.</p>
+
+<h3 id="sources">Sources</h3>
+
+<p>[1] <a href="https://www.reddit.com/r/rust/comments/2veszg/u8_to_char_using_ascii_encoding/">reddit.com/r/rust/u8_to_char_using_ascii_encoding</a></p>
+
+
+
+  
+
+
+<p>
+  <strong>
+    The full solution is available on
+    <a target="_blank" href="https://codeberg.org/grdw/euler/src/branch/main/p0059">Codeberg</a>.
+  </strong>
+</p>
+
+
+<div class="complexity"><a class="complexity-1" href="/2022/09/16/project-euler-63-powerful-digit-counts.html">63</a><a class="complexity-1" href="/2022/09/16/project-euler-62-cubic-permutations.html">62</a><a class="complexity-3" href="/2022/09/12/project-euler-61-cyclical-figurate-numbers.html">61</a><a class="complexity-3" href="/2022/09/12/project-euler-60-prime-pair-sets.html">60</a><a class="complexity-2" href="/2022/09/12/project-euler-59-xor-decryption.html">59</a><a class="complexity-3" href="/2022/09/10/project-euler-57-square-root-convergents.html">57</a><a class="complexity-1" href="/2021/12/04/project-euler-56-powerful-digit-sum.html">56</a><a class="complexity-1" href="/2021/11/30/project-euler-55-lychrel-numbers.html">55</a><a class="complexity-1" href="/2021/11/28/project-euler-54-poker-hands.html">54</a><a class="complexity-3" href="/2021/11/28/project-euler-53-combinatoric-selections.html">53</a><a class="complexity-1" href="/2021/11/21/project-euler-52-permuted-multiples.html">52</a><a class="complexity-2" href="/2021/11/21/project-euler-51-prime-digit-replacements.html">51</a><a class="complexity-2" href="/2021/11/21/project-euler-50-consecutive-prime-sum.html">50</a><a class="complexity-3" href="/2021/11/19/project-euler-49-prime-permutations.html">49</a><a class="complexity-2" href="/2021/11/19/project-euler-48-self-powers.html">48</a><a class="complexity-1" href="/2021/11/18/project-euler-47-distinct-prime-factors.html">47</a><a class="complexity-1" href="/2021/11/15/project-euler-46-goldbachs-other-conjecture.html">46</a><a class="complexity-1" href="/2021/11/15/project-euler-45-triangular-pentagonal-and-hexagonal.html">45</a><a class="complexity-2" href="/2021/11/14/project-euler-44-pentagon-numbers.html">44</a><a class="complexity-2" href="/2021/11/14/project-euler-43-sub-string-divisibility.html">43</a><a class="complexity-1" href="/2021/11/13/project-euler-42-coded-triangle-numbers.html">42</a><a class="complexity-2" href="/2021/11/12/project-euler-41-pandigital-prime.html">41</a><a class="complexity-1" href="/2021/11/11/project-euler-40-champernownes-constant.html">40</a><a class="complexity-1" href="/2021/11/11/project-euler-39-integer-right-triangles.html">39</a><a class="complexity-1" href="/2021/11/10/project-euler-38-pandigital-multiples.html">38</a><a class="complexity-1" href="/2021/11/09/project-euler-37-truncatable-primes.html">37</a><a class="complexity-1" href="/2021/11/09/project-euler-36-double-base-palindromes.html">36</a><a class="complexity-1" href="/2021/11/09/project-euler-35-circular-primes.html">35</a><a class="complexity-1" href="/2021/11/08/project-euler-34-digit-factorials.html">34</a><a class="complexity-2" href="/2021/11/07/project-euler-33-digit-cancelling-fractions.html">33</a><a class="complexity-2" href="/2021/11/06/project-euler-32-pandigital-products.html">32</a><a class="complexity-3" href="/2021/11/06/project-euler-31-coin-sums.html">31</a><a class="complexity-1" href="/2021/11/05/project-euler-30-digit-fifth-powers.html">30</a><a class="complexity-2" href="/2021/11/04/project-euler-29-distinct-powers.html">29</a><a class="complexity-1" href="/2021/11/03/project-euler-28-number-spiral-diagonals.html">28</a><a class="complexity-1" href="/2021/11/02/project-euler-27-quadratic-primes.html">27</a><a class="complexity-2" href="/2021/11/01/project-euler-26-reciprocal-cycles.html">26</a><a class="complexity-1" href="/2021/10/31/project-euler-25-1000-digit-fibonacci-number.html">25</a><a class="complexity-2" href="/2021/10/30/project-euler-24-lexicographic-permutations.html">24</a><a class="complexity-3" href="/2021/10/30/project-euler-23-non-abundant-sums.html">23</a><a class="complexity-1" href="/2021/10/30/project-euler-22-names-scores.html">22</a><a class="complexity-1" href="/2021/10/29/project-euler-21-amicable-numbers.html">21</a><a class="complexity-1" href="/2021/10/29/project-euler-20-factorial-digit-sum.html">20</a><a class="complexity-1" href="/2021/10/28/project-euler-19-counting-sundays.html">19</a><a class="complexity-2" href="/2021/10/28/project-euler-18-maximum-path-sum-i.html">18</a><a class="complexity-1" href="/2021/10/27/project-euler-17-number-letter-counts.html">17</a><a class="complexity-3" href="/2021/10/26/project-euler-16-power-digit-sum.html">16</a><a class="complexity-2" href="/2021/10/25/project-euler-15-lattice-paths.html">15</a><a class="complexity-1" href="/2021/10/25/project-euler-14-longest-collatz-sequence.html">14</a><a class="complexity-2" href="/2021/10/24/project-euler-13-large-sum.html">13</a><a class="complexity-1" href="/2021/10/24/project-euler-12-highly-divisible-triangular-number.html">12</a><a class="complexity-2" href="/2021/10/24/project-euler-11-largest-product-in-a-grid.html">11</a><a class="complexity-1" href="/2021/10/24/project-euler-10-summation-of-primes.html">10</a><a class="complexity-2" href="/2021/10/23/project-euler-9-special-pythagorean-triplet.html">9</a><a class="complexity-1" href="/2021/10/23/project-euler-8-largest-product-in-a-series.html">8</a><a class="complexity-1" href="/2021/10/23/project-euler-7-10001st-prime.html">7</a><a class="complexity-1" href="/2021/10/23/project-euler-6-sum-square-difference.html">6</a><a class="complexity-1" href="/2021/10/23/project-euler-5-smallest-multiple.html">5</a><a class="complexity-1" href="/2021/10/23/project-euler-4-largest-palindrome-product.html">4</a><a class="complexity-2" href="/2021/10/23/project-euler-3-largest-prime-factor.html">3</a><a class="complexity-1" href="/2021/10/23/project-euler-2-even-fibonacci-numbers.html">2</a><a class="complexity-1" href="/2021/10/23/project-euler-1-multiples-of-3-or-5.html">1</a></div>
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Sep 12, 2022 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2022-09-12-project-euler-59-xor-decryption.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    
+    <meta name="description" content="Gerard'); DROP TABLE users;--
+"/>
+    <meta name="og:description" content="Gerard'); DROP TABLE users;--
+"/>
+    
+    
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1 id="header">About</h1>
+<h2 id="whoami">Whoami</h2>
+<p>The name grdw are all the unique consonants of my first name (Gerard), followed by the first character of my last name (Westerhof). I’ve been an engineer since 2013 and have contributed to a lot of projects in various shapes and sizes.</p>
+
+<h2 id="whoami-online">Whoami online</h2>
+<p class="links">
+  
+    <span>
+      <a href="https://codeberg.org/grdw" target="_blank" alt="codeberg">codeberg</a> | 
+    </span>
+  
+    <span>
+      <a href="https://bsky.app/profile/fietsband.bsky.social" target="_blank" alt="bluesky">bluesky</a> | 
+    </span>
+  
+    <span>
+      <a href="mailto:gerard@grdw.nl" target="_blank" alt="mail">mail</a> | 
+    </span>
+  
+    <span>
+      <a href="https://letterboxd.com/Fietsband" target="_blank" alt="letterboxd">letterboxd</a> | 
+    </span>
+  
+    <span>
+      <a href="https://bandcamp.com/gerard" target="_blank" alt="bandcamp">bandcamp</a> | 
+    </span>
+  
+    <span>
+      <a href="https://www.discogs.com/seller/LorikeetRecords/profile" target="_blank" alt="discogs">discogs</a> | 
+    </span>
+  
+    <span>
+      <a href="/feed.xml" target="_blank" alt="rss">rss</a>
+    </span>
+  
+</p>
+
+<h2 id="experience">Experience</h2>
+
+<div class="job">
+    <h3>Vandebron <span class="date">(March 2025 - Current)</span></h3>
+    <div class="projects">
+        
+        <h4>Project: Splitting up the monolith</h4>
+        <p>Helping with turning their custom shared component setup in a fully-fledged library setup and splitting up their single repo into separate GitHub repos, CI/CD included + packages.
+</p>
+        
+    </div>
+    <ul class="tags">
+    
+    <li>backend developer</li>
+    
+    <li>scala</li>
+    
+    <li>kotlin</li>
+    
+    </ul>
+</div>
+
+<div class="job">
+    <h3>WeTransfer <span class="date">(June 2018 - February 2025)</span></h3>
+    <div class="projects">
+        
+        <h4>Project: Zippy - Core WeTransfer</h4>
+        <p>A custom golang library for streamable zips. Based on the Ruby <a href="https://github.com/julik/zip_kit">zip-tricks/zip_kit</a> library. Also led to me to ask <a href="https://github.com/golang/go/issues/65569">a question the golang community</a> for opening up one of their functions to the public which was kindly met with a 'no'.
+</p>
+        
+        <h4>Project: MeTransfer — Core WeTransfer</h4>
+        <p>Hackathon project I led in 2022 for which I won a prize. The idea here was to use locally available networks to transfer files between a single users' phone and laptop in order to save on storage costs. Roughly 28% of Transfers send at WeTransfer were transfers of a user to themselves. This was build in less than a week and roughly based on an article I wrote <a href="/2022/10/03/how-to-copy-a-file-between-devices.html">"How to copy a file between devices?"</a> which was briefly featured on the front page of Hackernews in 2024. This project led to investigative work into WebRTC / ICE / STUN / TURN, and eventually to a proof of concept at the mobile team of WeTransfer.</p>
+        
+        <h4>Project: Decommissioning the old download-server — Backend core WeTransfer</h4>
+        <p>Assisting in turning off and replacing the old download-server which at the time had about ~500 req/s. Switched from Ruby to Golang.
+</p>
+        
+        <h4>Project: RichUrls — Backend for the Collect product</h4>
+        <p>A small service used to enrich links that are shared in a Collect board.
+</p>
+        
+        <h4>Project: Spaceship — Backend for the Collect product</h4>
+        <p>A backend for the Collect product at WeTransfer. I worked on this project for more than 2 years at WeTransfer. I helped to integrate the newly launched Android application. Furthermore, I introduced Operational Transform (OT) to help assist with syncing data across multiple users and multiple devices, saving tons of redundant syncing requests. I helped with onboarding Auth0, a new identity provider which was used across the organization.
+</p>
+        
+    </div>
+    <ul class="tags">
+    
+    <li>backend developer</li>
+    
+    <li>ruby</li>
+    
+    <li>golang</li>
+    
+    </ul>
+</div>
+
+<div class="job">
+    <h3>Quintel Intelligence <span class="date">(May 2014 - June 2018)</span></h3>
+    <div class="projects">
+        
+        <h4>Project: ETLocal — Local energy transition platform</h4>
+        <p>At Quintel Intelligence I helped lay the foundation for a service that can assist municipalities and provinces with their more localized energy transition questions. This took the national energy model and scaled it down to the appropriate level.
+</p>
+        
+    </div>
+    <ul class="tags">
+    
+    <li>fullstack developer</li>
+    
+    <li>ruby</li>
+    
+    <li>open source</li>
+    
+    </ul>
+</div>
+
+<div class="job">
+    <h3>Holder <span class="date">(September 2013 - May 2014)</span></h3>
+    <div class="projects">
+        
+        <h4>Project: Symbid / Gambitious — Online crowdfunding platform</h4>
+        <p>Building new features, maintaining the full stack at Holder.
+</p>
+        
+    </div>
+    <ul class="tags">
+    
+    <li>fullstack developer</li>
+    
+    <li>ruby on rails</li>
+    
+    </ul>
+</div>
+
+<div class="job">
+    <h3>Gridline <span class="date">(September 2011 - February 2012)</span></h3>
+    <div class="projects">
+        
+    </div>
+    <ul class="tags">
+    
+    <li>intern frontend</li>
+    
+    <li>javascript</li>
+    
+    <li>css</li>
+    
+    <li>html</li>
+    
+    </ul>
+</div>
+
+<div class="job">
+    <h3>Hogeschool van Amsterdam <span class="date">(September 2009 - September 2013)</span></h3>
+    <div class="projects">
+        
+    </div>
+    <ul class="tags">
+    
+    <li>student</li>
+    
+    <li>javascript</li>
+    
+    <li>css</li>
+    
+    <li>html</li>
+    
+    <li>actionscript 3.0</li>
+    
+    <li>C#</li>
+    
+    <li>C++</li>
+    
+    <li>C</li>
+    
+    <li>Java</li>
+    
+    <li>PHP</li>
+    
+    </ul>
+</div>
+
+<h3 id="privacy">Privacy</h3>
+<p>This website features no trackers except those that are enabled by
+third parties. I have no idea who is visiting, how many people are visiting,
+from where and why they are visiting. I sincerely don’t care about any
+of it. If you feel like checking the source code, you are free <a href="https://github.com/grdw/grdw" target="_blank">to do so</a>.</p>
+
+    </div>
+  </body>
+</html>

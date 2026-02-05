@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | How much smaller can you make a website?
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="How much smaller can you make a website?"/>
+    
+    
+    <meta name="description" content="Here is part two to “How small can you make a website?”. That adventure ended on me simply using Busybox, and calling it a day. However, what I was naturally curious about is compiling the whole server as a single Rust binary, which is what I did next:
+
+"/>
+    <meta name="og:description" content="Here is part two to “How small can you make a website?”. That adventure ended on me simply using Busybox, and calling it a day. However, what I was naturally curious about is compiling the whole server as a single Rust binary, which is what I did next:
+
+"/>
+    
+    
+    <meta name="og:image" content="https://home.grdw.nl/img/5/1.jpg"/>
+    
+    
+    <meta name="keywords" content="raspberry pi,linux,busybox,tiny core linux,rust"/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  How much smaller can you make a website?
+</h1>
+
+<ul class="tags">
+
+<li>raspberry pi</li>
+
+<li>linux</li>
+
+<li>busybox</li>
+
+<li>tiny core linux</li>
+
+<li>rust</li>
+
+</ul>
+
+
+
+<p>Here is part two to <a href="/2025/10/08/how-tiny-can-you-make-a-website.html">“How small can you make a website?”</a>. That adventure ended on me simply using Busybox, and calling it a day. However, what I was naturally curious about is compiling the whole server as a single Rust binary, which is what I did next:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">use</span> <span class="nn">std</span><span class="p">::</span><span class="nn">convert</span><span class="p">::</span><span class="n">Infallible</span><span class="p">;</span>
+<span class="k">use</span> <span class="nn">std</span><span class="p">::</span><span class="nn">net</span><span class="p">::</span><span class="n">SocketAddr</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nn">http_body_util</span><span class="p">::</span><span class="n">Full</span><span class="p">;</span>
+<span class="k">use</span> <span class="nn">hyper</span><span class="p">::</span><span class="nn">body</span><span class="p">::</span><span class="n">Bytes</span><span class="p">;</span>
+<span class="k">use</span> <span class="nn">hyper</span><span class="p">::</span><span class="nn">server</span><span class="p">::</span><span class="nn">conn</span><span class="p">::</span><span class="n">http1</span><span class="p">;</span>
+<span class="k">use</span> <span class="nn">hyper</span><span class="p">::</span><span class="nn">service</span><span class="p">::</span><span class="n">service_fn</span><span class="p">;</span>
+<span class="k">use</span> <span class="nn">hyper</span><span class="p">::{</span><span class="n">Request</span><span class="p">,</span> <span class="n">Response</span><span class="p">};</span>
+<span class="k">use</span> <span class="nn">hyper_util</span><span class="p">::</span><span class="nn">rt</span><span class="p">::</span><span class="n">TokioIo</span><span class="p">;</span>
+<span class="k">use</span> <span class="nn">tokio</span><span class="p">::</span><span class="nn">net</span><span class="p">::</span><span class="n">TcpListener</span><span class="p">;</span>
+
+<span class="nd">#[tokio::main]</span>
+<span class="k">async</span> <span class="k">fn</span> <span class="nf">main</span><span class="p">()</span> <span class="k">-&gt;</span> <span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span> <span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span> <span class="nn">std</span><span class="p">::</span><span class="nn">error</span><span class="p">::</span><span class="n">Error</span> <span class="o">+</span> <span class="nb">Send</span> <span class="o">+</span> <span class="nb">Sync</span><span class="o">&gt;&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">addr</span> <span class="o">=</span> <span class="nn">SocketAddr</span><span class="p">::</span><span class="nf">from</span><span class="p">(([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="mi">3000</span><span class="p">));</span>
+    <span class="k">let</span> <span class="n">listener</span> <span class="o">=</span> <span class="nn">TcpListener</span><span class="p">::</span><span class="nf">bind</span><span class="p">(</span><span class="n">addr</span><span class="p">)</span><span class="k">.await</span><span class="o">?</span><span class="p">;</span>
+
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="o">=</span> <span class="n">listener</span><span class="nf">.accept</span><span class="p">()</span><span class="k">.await</span><span class="o">?</span><span class="p">;</span>
+
+        <span class="k">let</span> <span class="n">io</span> <span class="o">=</span> <span class="nn">TokioIo</span><span class="p">::</span><span class="nf">new</span><span class="p">(</span><span class="n">stream</span><span class="p">);</span>
+
+        <span class="nn">tokio</span><span class="p">::</span><span class="nn">task</span><span class="p">::</span><span class="nf">spawn</span><span class="p">(</span><span class="k">async</span> <span class="k">move</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="k">let</span> <span class="nf">Err</span><span class="p">(</span><span class="n">err</span><span class="p">)</span> <span class="o">=</span> <span class="nn">http1</span><span class="p">::</span><span class="nn">Builder</span><span class="p">::</span><span class="nf">new</span><span class="p">()</span>
+                <span class="nf">.serve_connection</span><span class="p">(</span><span class="n">io</span><span class="p">,</span> <span class="nf">service_fn</span><span class="p">(</span><span class="n">hello</span><span class="p">))</span>
+                <span class="k">.await</span>
+            <span class="p">{</span>
+                <span class="nd">eprintln!</span><span class="p">(</span><span class="s">"Error serving connection: {:?}"</span><span class="p">,</span> <span class="n">err</span><span class="p">);</span>
+            <span class="p">}</span>
+        <span class="p">});</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">async</span> <span class="k">fn</span> <span class="nf">hello</span><span class="p">(</span><span class="n">_</span><span class="p">:</span> <span class="n">Request</span><span class="o">&lt;</span><span class="nn">hyper</span><span class="p">::</span><span class="nn">body</span><span class="p">::</span><span class="n">Incoming</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Result</span><span class="o">&lt;</span><span class="n">Response</span><span class="o">&lt;</span><span class="n">Full</span><span class="o">&lt;</span><span class="n">Bytes</span><span class="o">&gt;&gt;</span><span class="p">,</span> <span class="n">Infallible</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="nf">Ok</span><span class="p">(</span>
+        <span class="nn">Response</span><span class="p">::</span><span class="nf">new</span><span class="p">(</span>
+            <span class="nn">Full</span><span class="p">::</span><span class="nf">new</span><span class="p">(</span>
+                <span class="nn">Bytes</span><span class="p">::</span><span class="nf">from</span><span class="p">(</span>
+<span class="s">"&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;This is a small website&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec porttitor enim nisl, tincidunt mattis turpis consectetur eu. Nam non imperdiet nulla. Praesent ullamcorper elit a tristique facilisis. Suspendisse potenti. Aenean dapibus erat ac posuere eleifend. Nunc consectetur elementum metus, sit amet posuere augue dictum eget. Praesent ac ornare urna, vel interdum enim. Nunc aliquet dapibus sapien vel suscipit. Nulla vel elit placerat, sollicitudin enim at, iaculis risus. Cras pretium hendrerit leo, eget sodales ligula dapibus nec. In ac nisl non ligula consectetur accumsan in eu est. Sed porta laoreet porta. Aliquam euismod nisi imperdiet, ullamcorper quam non, posuere massa. Proin rutrum est vel consequat volutpat.
+    &lt;/p&gt;
+    &lt;!--.... 8 more paragraphs of lorum ipsum --&gt;
+    &lt;p&gt;
+      Duis sed bibendum lectus. Duis purus nibh, ultrices at velit vel, eleifend pharetra eros. Donec euismod scelerisque finibus. Morbi sodales at mi at iaculis. Praesent ornare consequat ante a sagittis. Maecenas ut vehicula metus. Sed tincidunt lacus eget odio ullamcorper, eu tempor ligula fringilla. Morbi quis eros et nunc dictum mattis eu sed purus. Sed venenatis, velit at iaculis congue, est purus blandit nulla, quis mattis nunc leo vitae ex.
+    &lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;"</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Because this still runs on the same Raspberry Pi B+ I had to compile it with an <code class="language-plaintext highlighter-rouge">arm7</code> linker. So in order to achieve that a couple of changes were required. First up, in this little Rust project, I had to add another compile target:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rustup target add armv7-unknown-linux-gnueabihf
+</code></pre></div></div>
+
+<p>Next I had to make some changes to <code class="language-plaintext highlighter-rouge">.cargo/config.toml</code>:</p>
+
+<div class="language-toml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">[target.armv7-unknown-linux-gnueabihf]</span>
+<span class="py">linker</span> <span class="p">=</span> <span class="s">"arm-linux-gnueabihf-gcc"</span>
+</code></pre></div></div>
+
+<p>Finally, I could compile a release build:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>cargo build <span class="nt">--release</span> <span class="nt">--target</span> armv7-unknown-linux-gnueabihf
+</code></pre></div></div>
+
+<p>This results in quite a small ±1.5MB binary. When copying it over to my old dusty Raspberry Pi B+, and sieging the server for a minute with 1000 concurrent connections like I did in my previous article, this is what ended up being the result:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Lifting the server siege...
+Transactions:                  90968 hits
+Availability:                 100.00 %
+Elapsed time:                  60.50 secs
+Data transferred:             540.22 MB
+Response time:                  0.66 secs
+Transaction rate:            1503.60 trans/sec
+Throughput:                     8.93 MB/sec
+Concurrency:                  989.45
+Successful transactions:       90968
+Failed transactions:               0
+Longest transaction:            5.91
+Shortest transaction:           0.01
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Armv7 Rust binary</th>
+      <th>Busybox</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Transactions</td>
+      <td>90968</td>
+      <td>46972</td>
+    </tr>
+    <tr>
+      <td>Availability</td>
+      <td>100.00%</td>
+      <td>99.99%</td>
+    </tr>
+    <tr>
+      <td>Data transferred</td>
+      <td>540.22MB</td>
+      <td>282.39 MB</td>
+    </tr>
+    <tr>
+      <td>Response time</td>
+      <td>0.66 secs</td>
+      <td>0.94 secs</td>
+    </tr>
+    <tr>
+      <td>Failed transactions</td>
+      <td>0</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>Longest transaction</td>
+      <td>5.91</td>
+      <td>57.70</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>When comparing that with the previous Busybox result, the dedicated binary naturally blows Busybox out of the water. However, what I wasn’t expecting was to what extent. It is able to process double the amount of transactions while barely breaking a sweat. Obviously the code example is absolutely ridiculous especially knowing that somebody else already build exactly what I want out of the box, and it’s called ‘<a href="https://static-web-server.net/getting-started/">static web server</a>’ (nice to just say what’s on the tin). After downloading the binary for <code class="language-plaintext highlighter-rouge">armv7-unknown-linux-gnueabihf</code> and copy/pasting my entire blog over, it’s time for another siege:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>static web server + blog</th>
+      <th>Armv7 Rust binary</th>
+      <th>Busybox</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Transactions</td>
+      <td>23956</td>
+      <td>90968</td>
+      <td>46972</td>
+    </tr>
+    <tr>
+      <td>Availability</td>
+      <td>100.00%</td>
+      <td>100.00%</td>
+      <td>99.99%</td>
+    </tr>
+    <tr>
+      <td>Data transferred</td>
+      <td>607.47MB</td>
+      <td>540.22MB</td>
+      <td>282.39 MB</td>
+    </tr>
+    <tr>
+      <td>Response time</td>
+      <td>2.26 secs</td>
+      <td>0.66 secs</td>
+      <td>0.94 secs</td>
+    </tr>
+    <tr>
+      <td>Failed transactions</td>
+      <td>0</td>
+      <td>0</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>Longest transaction</td>
+      <td>26.28</td>
+      <td>5.91</td>
+      <td>57.70</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>About that: the average response time of 2.26 secs is a bit rough for 1000 req/s and the biggest offender here is the main png image I have on the frontpage which is 80KB. With a tool called <code class="language-plaintext highlighter-rouge">pngquant</code> I can squeeze that png down to something smaller, and shrink it right down to 35KB. After doing so, we end up with these results:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>static web server</th>
+      <th>static web server (smaller png)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Transactions</td>
+      <td>23956</td>
+      <td>43838</td>
+    </tr>
+    <tr>
+      <td>Availability</td>
+      <td>100.00%</td>
+      <td>100.00%</td>
+    </tr>
+    <tr>
+      <td>Data transferred</td>
+      <td>607.47MB</td>
+      <td>517.43MB</td>
+    </tr>
+    <tr>
+      <td>Response time</td>
+      <td>2.26 secs</td>
+      <td>1.32 secs</td>
+    </tr>
+    <tr>
+      <td>Failed transactions</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Longest transaction</td>
+      <td>26.28</td>
+      <td>13.18</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>It’s fascinating that just shrinking one png down already has such a massive effect on the siege output. We almost doubled our overall transaction count while halfing our response time. It almost makes me think to start drawing out a funny little SVG and just throwing that into the HTML so siege does not have to download a single image; I will make a mental note of this. Obviously browsers will just cache the image, but I want to see higher numbers!</p>
+
+<p>In another article I’m going to add some more features (and I will probably end up ditching tinycorelinux for alpine), because namely I want:</p>
+
+<ul>
+  <li>An easy firewall setup through <code class="language-plaintext highlighter-rouge">ufw</code></li>
+  <li>An easy way of adding an SSL certificate by leveraging let’s encrypt</li>
+  <li>Logging + monitoring capabilities in a terminal</li>
+  <li>tmux</li>
+</ul>
+
+<p>… all so I can finally ditch GitHub pages and claim that I have the smallest, tiniest website running on some old dusty Raspberry Pi hardware.</p>
+
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Jan 27, 2026 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2026-01-27-how-tiny-can-you-make-a-website-part-2.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

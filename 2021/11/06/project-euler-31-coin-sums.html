@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Project Euler #31: Coin sums
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Project Euler #31: Coin sums"/>
+    
+    
+    <meta name="description" content="Introduction
+How many different ways can £2 be made using any number of coins?
+
+"/>
+    <meta name="og:description" content="Introduction
+How many different ways can £2 be made using any number of coins?
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Project Euler #31: Coin sums
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+  <p>
+  This article is part of a series where I'll be diving head first into the <a href="https://projecteuler.net/archives">Project Euler puzzles</a>. I want to document the challenge of solving such a puzzle and how I got to the answer. I want to prefix this by stating that I can't cheat for any of these challenges; with that I mean I can't look up any other implementations online. After the implementation, I will validate the answer by using <a href="https://github.com/nayuki/Project-Euler-solutions/blob/master/Answers.txt">this document</a> or a similar sheet.
+</p>
+
+<p>
+  In this article I'll be solving:
+  <a target="_blank" href="https://projecteuler.net/problem=31">Project Euler #31</a>.
+</p>
+
+
+
+<h3 id="introduction">Introduction</h3>
+<p>How many different ways can £2 be made using any number of coins?</p>
+
+<p>Upon reading the full puzzle, this feels like one of those classic combination with repetition problems. However, I’m assuming there’s a twist to the story. By converting all coin values to pence and by not even writing code, you can start listing them:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>200 x 1p
+198 x 1p + 2p
+196 x 1p + 2 x 2p
+195 x 1p + 1 x 5p
+...
+2 x 100p
+1 x 200p
+</code></pre></div></div>
+
+<p>To start off, I think we should start with a simpler problem and ask ourselves: in how many ways can I make 1p? There’s only 1 way, namely the 1p coin. What about 2p or 3p or 4p or 5p? This problem is getting increasingly more complicated the higher the total value becomes, so I’m going to look up some simple math equations which might help me. My first idea however was to use a cylinder: <code class="language-plaintext highlighter-rouge">[0, 0, 0, 0, 0, 0, 0, 0]</code> and see each value as n coins of value m. So 200p can be displayed as:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[0, 0, 0, 0, 0, 0, 0, 1] 1 of 200
+[0, 0, 0, 0, 0, 0, 2, 0] 2 of 100
+[0, 0, 0, 0, 0, 2, 1, 0] 1 of 100, 2 of 50
+[0, 0, 0, 0, 0, 4, 0, 0] 4 of 50
+... etc.
+[200, 0, 0, 0, 0, 0, 0, 0] 200 of 1
+</code></pre></div></div>
+
+<p>The maximum values of each of these are:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[200, 100, 40, 20, 10, 4, 2, 1] MAX
+</code></pre></div></div>
+
+<p>I’m not sure how that’s going to help me. Upon further research, I found a similar question on Stackexchange [1], however that question specifically mentions that the person only has 50 coins. Another question appears [2] which doesn’t mention a specific amount of coins. The key word that’s brought up after some searching is “partioning” [3] [4] [5]. At this point I just implemented a method from [5] which looks like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">coin_values</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">usize</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">usize</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">coins</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">usize</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span>
+        <span class="mi">200</span><span class="p">,</span>
+        <span class="mi">100</span><span class="p">,</span>
+        <span class="mi">50</span><span class="p">,</span>
+        <span class="mi">20</span><span class="p">,</span>
+        <span class="mi">10</span><span class="p">,</span>
+        <span class="mi">5</span><span class="p">,</span>
+        <span class="mi">2</span><span class="p">,</span>
+        <span class="mi">1</span>
+    <span class="p">];</span>
+
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">cylinder</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">;</span> <span class="n">value</span> <span class="o">+</span> <span class="mi">1</span><span class="p">];</span>
+    <span class="n">cylinder</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+
+    <span class="k">for</span> <span class="n">c</span> <span class="k">in</span> <span class="o">&amp;</span><span class="n">coins</span> <span class="p">{</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..=</span><span class="p">(</span><span class="n">value</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">cylinder</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="o">*</span><span class="n">c</span><span class="p">]</span> <span class="o">+=</span> <span class="n">cylinder</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">cylinder</span><span class="p">[</span><span class="n">value</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_problem_31</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">coin_values</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span> <span class="mi">73682</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>It’s the correct answer, but I have no clue how this works from a math point of view. I’m not sure if I’m supposed to understand how any of this works, in all honesty.</p>
+
+<h3 id="sources">Sources</h3>
+
+<p>[1] <a href="https://math.stackexchange.com/questions/3774377/how-many-combinations-possible-to-make-10-from-a-set-amount-of-coins">How many combinations possible to make $10 from a set</a></p>
+
+<p>[2] <a href="https://math.stackexchange.com/questions/3606321/how-many-combination-of-coins-add-up-to-20">How many combinations of coins add up to $20</a></p>
+
+<p>[3] <a href="https://en.wikipedia.org/wiki/Partition_%28number_theory%29">Partion (Number theory)</a></p>
+
+<p>[4] <a href="https://www.youtube.com/watch?v=3hc-Urx4S8g">Integer Partitioning with Dynamic Programming</a></p>
+
+<p>[5] <a href="https://math.stackexchange.com/questions/176363/keep-getting-generating-function-wrong-making-change-for-a-dollar/176397#176397">Change for a dollar</a></p>
+
+
+
+  
+
+
+<p>
+  <strong>
+    The full solution is available on
+    <a target="_blank" href="https://codeberg.org/grdw/euler/src/branch/main/p0031">Codeberg</a>.
+  </strong>
+</p>
+
+
+<div class="complexity"><a class="complexity-1" href="/2022/09/16/project-euler-63-powerful-digit-counts.html">63</a><a class="complexity-1" href="/2022/09/16/project-euler-62-cubic-permutations.html">62</a><a class="complexity-3" href="/2022/09/12/project-euler-61-cyclical-figurate-numbers.html">61</a><a class="complexity-3" href="/2022/09/12/project-euler-60-prime-pair-sets.html">60</a><a class="complexity-2" href="/2022/09/12/project-euler-59-xor-decryption.html">59</a><a class="complexity-3" href="/2022/09/10/project-euler-57-square-root-convergents.html">57</a><a class="complexity-1" href="/2021/12/04/project-euler-56-powerful-digit-sum.html">56</a><a class="complexity-1" href="/2021/11/30/project-euler-55-lychrel-numbers.html">55</a><a class="complexity-1" href="/2021/11/28/project-euler-54-poker-hands.html">54</a><a class="complexity-3" href="/2021/11/28/project-euler-53-combinatoric-selections.html">53</a><a class="complexity-1" href="/2021/11/21/project-euler-52-permuted-multiples.html">52</a><a class="complexity-2" href="/2021/11/21/project-euler-51-prime-digit-replacements.html">51</a><a class="complexity-2" href="/2021/11/21/project-euler-50-consecutive-prime-sum.html">50</a><a class="complexity-3" href="/2021/11/19/project-euler-49-prime-permutations.html">49</a><a class="complexity-2" href="/2021/11/19/project-euler-48-self-powers.html">48</a><a class="complexity-1" href="/2021/11/18/project-euler-47-distinct-prime-factors.html">47</a><a class="complexity-1" href="/2021/11/15/project-euler-46-goldbachs-other-conjecture.html">46</a><a class="complexity-1" href="/2021/11/15/project-euler-45-triangular-pentagonal-and-hexagonal.html">45</a><a class="complexity-2" href="/2021/11/14/project-euler-44-pentagon-numbers.html">44</a><a class="complexity-2" href="/2021/11/14/project-euler-43-sub-string-divisibility.html">43</a><a class="complexity-1" href="/2021/11/13/project-euler-42-coded-triangle-numbers.html">42</a><a class="complexity-2" href="/2021/11/12/project-euler-41-pandigital-prime.html">41</a><a class="complexity-1" href="/2021/11/11/project-euler-40-champernownes-constant.html">40</a><a class="complexity-1" href="/2021/11/11/project-euler-39-integer-right-triangles.html">39</a><a class="complexity-1" href="/2021/11/10/project-euler-38-pandigital-multiples.html">38</a><a class="complexity-1" href="/2021/11/09/project-euler-37-truncatable-primes.html">37</a><a class="complexity-1" href="/2021/11/09/project-euler-36-double-base-palindromes.html">36</a><a class="complexity-1" href="/2021/11/09/project-euler-35-circular-primes.html">35</a><a class="complexity-1" href="/2021/11/08/project-euler-34-digit-factorials.html">34</a><a class="complexity-2" href="/2021/11/07/project-euler-33-digit-cancelling-fractions.html">33</a><a class="complexity-2" href="/2021/11/06/project-euler-32-pandigital-products.html">32</a><a class="complexity-3" href="/2021/11/06/project-euler-31-coin-sums.html">31</a><a class="complexity-1" href="/2021/11/05/project-euler-30-digit-fifth-powers.html">30</a><a class="complexity-2" href="/2021/11/04/project-euler-29-distinct-powers.html">29</a><a class="complexity-1" href="/2021/11/03/project-euler-28-number-spiral-diagonals.html">28</a><a class="complexity-1" href="/2021/11/02/project-euler-27-quadratic-primes.html">27</a><a class="complexity-2" href="/2021/11/01/project-euler-26-reciprocal-cycles.html">26</a><a class="complexity-1" href="/2021/10/31/project-euler-25-1000-digit-fibonacci-number.html">25</a><a class="complexity-2" href="/2021/10/30/project-euler-24-lexicographic-permutations.html">24</a><a class="complexity-3" href="/2021/10/30/project-euler-23-non-abundant-sums.html">23</a><a class="complexity-1" href="/2021/10/30/project-euler-22-names-scores.html">22</a><a class="complexity-1" href="/2021/10/29/project-euler-21-amicable-numbers.html">21</a><a class="complexity-1" href="/2021/10/29/project-euler-20-factorial-digit-sum.html">20</a><a class="complexity-1" href="/2021/10/28/project-euler-19-counting-sundays.html">19</a><a class="complexity-2" href="/2021/10/28/project-euler-18-maximum-path-sum-i.html">18</a><a class="complexity-1" href="/2021/10/27/project-euler-17-number-letter-counts.html">17</a><a class="complexity-3" href="/2021/10/26/project-euler-16-power-digit-sum.html">16</a><a class="complexity-2" href="/2021/10/25/project-euler-15-lattice-paths.html">15</a><a class="complexity-1" href="/2021/10/25/project-euler-14-longest-collatz-sequence.html">14</a><a class="complexity-2" href="/2021/10/24/project-euler-13-large-sum.html">13</a><a class="complexity-1" href="/2021/10/24/project-euler-12-highly-divisible-triangular-number.html">12</a><a class="complexity-2" href="/2021/10/24/project-euler-11-largest-product-in-a-grid.html">11</a><a class="complexity-1" href="/2021/10/24/project-euler-10-summation-of-primes.html">10</a><a class="complexity-2" href="/2021/10/23/project-euler-9-special-pythagorean-triplet.html">9</a><a class="complexity-1" href="/2021/10/23/project-euler-8-largest-product-in-a-series.html">8</a><a class="complexity-1" href="/2021/10/23/project-euler-7-10001st-prime.html">7</a><a class="complexity-1" href="/2021/10/23/project-euler-6-sum-square-difference.html">6</a><a class="complexity-1" href="/2021/10/23/project-euler-5-smallest-multiple.html">5</a><a class="complexity-1" href="/2021/10/23/project-euler-4-largest-palindrome-product.html">4</a><a class="complexity-2" href="/2021/10/23/project-euler-3-largest-prime-factor.html">3</a><a class="complexity-1" href="/2021/10/23/project-euler-2-even-fibonacci-numbers.html">2</a><a class="complexity-1" href="/2021/10/23/project-euler-1-multiples-of-3-or-5.html">1</a></div>
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Nov 06, 2021 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2021-11-06-project-euler-31-coin-sums.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

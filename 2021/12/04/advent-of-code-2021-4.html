@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Advent of code 2021: Day 4
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Advent of code 2021: Day 4"/>
+    
+    
+    <meta name="description" content="Part 1: Bingo card reader
+I’m explained the game of bingo because I’m being attacked by a giant squid which wants to play bingo. There’s an input file, which at the top contains bingo numbers, and it follows by a set of bingo cards. To properly set up this puzzle, I split this file up in: numbers and bingo_cards.
+
+"/>
+    <meta name="og:description" content="Part 1: Bingo card reader
+I’m explained the game of bingo because I’m being attacked by a giant squid which wants to play bingo. There’s an input file, which at the top contains bingo numbers, and it follows by a set of bingo cards. To properly set up this puzzle, I split this file up in: numbers and bingo_cards.
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Advent of code 2021: Day 4
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+  <p>
+  This article is part of a series where I'll be diving head first into the <a href="https://adventofcode.com/2021">Advent of code 2021</a>. I'll be documenting the challenge of solving such a puzzle and how I got to the answer. I want to prefix this by stating that I can't cheat for any of these challenges; with that, I mean I can't look up any other implementations online.
+</p>
+
+<p>
+  In this article I'll be solving:
+  <a target="_blank" href="https://adventofcode.com/2021/day/4">Advent of code 2021: Day #4</a>.
+</p>
+
+
+
+<h3 id="part-1-bingo-card-reader">Part 1: Bingo card reader</h3>
+<p>I’m explained the game of bingo because I’m being attacked by a giant squid which wants to play bingo. There’s an input file, which at the top contains bingo numbers, and it follows by a set of bingo cards. To properly set up this puzzle, I split this file up in: <code class="language-plaintext highlighter-rouge">numbers</code> and <code class="language-plaintext highlighter-rouge">bingo_cards</code>.</p>
+
+<p>The first step is to make a little bingo card struct and implement various functions on this bingo card, like testing if the bingo card has a bingo and to mark of numbers etc. However, while building this I found out that the bingo cards are all “properly spaced” which makes the parsing rather difficult. Sometimes a number is split with a single space, and sometimes there are two spaces. To make it simpler for Rust, I decided to make every bingo card number split by a “single space”. To do this in vim:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Swap out all double spaces with single spaces:
+%s/  / /g
+
+Drop all the leading spaces:
+%s/^ //g
+</code></pre></div></div>
+
+<p>This way I can build a <code class="language-plaintext highlighter-rouge">BingoCard</code> instance like such:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nd">#[derive(Debug)]</span>
+<span class="k">struct</span> <span class="nf">Square</span><span class="p">(</span><span class="nb">u8</span><span class="p">,</span> <span class="nb">bool</span><span class="p">);</span>
+
+<span class="k">struct</span> <span class="n">BingoCard</span> <span class="p">{</span>
+    <span class="n">points</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Square</span><span class="o">&gt;&gt;</span>
+<span class="p">}</span>
+
+<span class="k">impl</span> <span class="n">BingoCard</span> <span class="p">{</span>
+    <span class="k">fn</span> <span class="nf">from_str</span><span class="p">(</span><span class="n">card</span><span class="p">:</span> <span class="o">&amp;</span><span class="nb">str</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="n">BingoCard</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">points</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Square</span><span class="o">&gt;&gt;</span> <span class="o">=</span> <span class="n">card</span>
+            <span class="nf">.split</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">)</span>
+            <span class="nf">.map</span><span class="p">(|</span><span class="n">row</span><span class="p">|</span> <span class="p">{</span>
+                <span class="n">row</span><span class="nf">.split</span><span class="p">(</span><span class="s">" "</span><span class="p">)</span><span class="nf">.map</span><span class="p">(|</span><span class="n">n</span><span class="p">|</span> <span class="p">{</span>
+                    <span class="nf">Square</span><span class="p">(</span><span class="n">n</span><span class="py">.parse</span><span class="p">::</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">()</span><span class="nf">.unwrap</span><span class="p">(),</span> <span class="k">false</span><span class="p">)</span>
+                <span class="p">})</span><span class="nf">.collect</span><span class="p">()</span>
+            <span class="p">})</span>
+            <span class="nf">.collect</span><span class="p">();</span>
+
+        <span class="n">BingoCard</span> <span class="p">{</span> <span class="n">points</span><span class="p">:</span> <span class="n">points</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The first method to implement on <code class="language-plaintext highlighter-rouge">BingoCard</code> is the ability to be able to cross off squares. That method is fairly simple:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cs"># on struct BingoCard:</span>
+<span class="k">pub</span> <span class="k">fn</span> <span class="nf">cross</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="k">self</span><span class="p">,</span> <span class="n">digit</span><span class="p">:</span> <span class="nb">u8</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="k">in</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="k">self</span><span class="py">.points</span> <span class="p">{</span>
+        <span class="k">for</span> <span class="n">square</span> <span class="k">in</span> <span class="n">row</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="n">square</span><span class="na">.0</span> <span class="o">==</span> <span class="n">digit</span> <span class="p">{</span>
+                <span class="n">square</span><span class="nf">.mark</span><span class="p">();</span>
+                <span class="k">break</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cs"># on sturct Square:</span>
+<span class="k">pub</span> <span class="k">fn</span> <span class="nf">mark</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="k">self</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">self</span><span class="na">.1</span> <span class="o">=</span> <span class="k">true</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The next method to write is to check which card has a bingo! The puzzle specifies that only horizontal and vertical rows count as a bingo, and I can ignore diagonal (for now). I build a very simple <code class="language-plaintext highlighter-rouge">is_bingo</code> method, nothing crazy optimized or anything, considering there are only 25 squares:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">pub</span> <span class="k">fn</span> <span class="nf">is_bingo</span><span class="p">(</span><span class="o">&amp;</span><span class="k">self</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">bool</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">is_bingo</span> <span class="o">=</span> <span class="k">false</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">len</span> <span class="o">=</span> <span class="k">self</span><span class="py">.points</span><span class="nf">.len</span><span class="p">();</span>
+
+    <span class="c1">// Horizontal bingo</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="k">in</span> <span class="o">&amp;</span><span class="k">self</span><span class="py">.points</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="n">row</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.all</span><span class="p">(|</span><span class="n">n</span><span class="p">|</span> <span class="n">n</span><span class="na">.1</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">is_bingo</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+            <span class="k">break</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// Vertical bingo</span>
+    <span class="k">while</span> <span class="n">len</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="k">self</span><span class="py">.points</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.all</span><span class="p">(|</span><span class="n">row</span><span class="p">|</span> <span class="n">row</span><span class="p">[</span><span class="n">len</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="na">.1</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">is_bingo</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+            <span class="k">break</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="n">len</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="p">}</span>
+
+    <span class="n">is_bingo</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The first step in this process is to find the board which has the first bingo, which we can reasonably solve. The second step is to find the sum of all unmarked numbers, which is also not too complicated to make a method for considering our setup:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cs"># in BingoCard struct:</span>
+<span class="k">pub</span> <span class="k">fn</span> <span class="nf">sum_unmarked</span><span class="p">(</span><span class="o">&amp;</span><span class="k">self</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u16</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">total_sum</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="k">for</span> <span class="n">row</span> <span class="k">in</span> <span class="o">&amp;</span><span class="k">self</span><span class="py">.points</span> <span class="p">{</span>
+        <span class="k">for</span> <span class="n">square</span> <span class="k">in</span> <span class="n">row</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="o">!</span><span class="n">square</span><span class="na">.1</span> <span class="p">{</span>
+                <span class="n">total_sum</span> <span class="o">+=</span> <span class="n">square</span><span class="na">.0</span> <span class="k">as</span> <span class="nb">u16</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">total_sum</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Time to stitch all moving parts together:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">'outer</span><span class="p">:</span> <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="p">(</span><span class="n">bingo_numbers</span><span class="nf">.len</span><span class="p">()</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">round</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">bingo_numbers</span><span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="mi">5</span><span class="o">..</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">5</span><span class="p">];</span>
+
+    <span class="k">for</span> <span class="n">bingo_number</span> <span class="k">in</span> <span class="n">round</span> <span class="p">{</span>
+        <span class="k">for</span> <span class="n">bingo_card</span> <span class="k">in</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="n">bingo_cards</span> <span class="p">{</span>
+            <span class="n">bingo_card</span><span class="nf">.cross</span><span class="p">(</span><span class="o">*</span><span class="n">bingo_number</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">for</span> <span class="n">bingo_card</span> <span class="k">in</span> <span class="o">&amp;</span><span class="n">bingo_cards</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="n">bingo_card</span><span class="nf">.is_bingo</span><span class="p">()</span> <span class="p">{</span>
+            <span class="nd">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span> <span class="n">bingo_card</span><span class="p">);</span>
+            <span class="k">break</span> <span class="nv">'outer</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Each round a set of 5 numbers are picked and crossed off the bingo card, after each round we check which card has the first bingo. The card I get is the card which looks like:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>6 26 69 27 75
+61 33 88 38 20
+9 56 70 98 82
+80 76 55 66 29
+97 84 42 77 73
+</code></pre></div></div>
+
+<p>This card has a horizontal bingo on the bottom row. We need to know the number that caused the bingo, meaning we can just as well loop over each number individually - instead of in sets of 5. We can reduce the above code down to:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">'outer</span><span class="p">:</span> <span class="k">for</span> <span class="n">bingo_number</span> <span class="k">in</span> <span class="o">&amp;</span><span class="n">bingo_numbers</span> <span class="p">{</span>
+    <span class="k">for</span> <span class="n">bingo_card</span> <span class="k">in</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="n">bingo_cards</span> <span class="p">{</span>
+        <span class="n">bingo_card</span><span class="nf">.cross</span><span class="p">(</span><span class="o">*</span><span class="n">bingo_number</span><span class="p">);</span>
+
+        <span class="k">if</span> <span class="n">bingo_card</span><span class="nf">.is_bingo</span><span class="p">()</span> <span class="p">{</span>
+            <span class="nd">println!</span><span class="p">(</span>
+                <span class="s">"{:?}"</span><span class="p">,</span>
+                <span class="n">bingo_card</span><span class="nf">.sum_unmarked</span><span class="p">()</span> <span class="o">*</span> <span class="o">*</span><span class="n">bingo_number</span> <span class="k">as</span> <span class="nb">u16</span>
+            <span class="p">);</span>
+
+            <span class="k">break</span> <span class="nv">'outer</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>I’m not spoiling the answer, but I got the right answer. That’s another star! ⭐️.</p>
+
+<h3 id="part-2-let-the-squid-win">Part 2: Let the squid win</h3>
+<p>The second part of the puzzle is to let the squid win and test which bingo card gets the slowest bingo. Isn’t this technically running the full numbers, but without the break at the end? Not entirely, you have to ‘ditch’ bingo cards which were winners before by marking them as winning cards. I’ve done this by adding a boolean field to <code class="language-plaintext highlighter-rouge">BingoCard</code> called <code class="language-plaintext highlighter-rouge">has_won</code>. The loop goes something like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="k">mut</span> <span class="n">points</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+<span class="k">for</span> <span class="n">bingo_number</span> <span class="k">in</span> <span class="n">bingo_numbers</span> <span class="p">{</span>
+    <span class="k">for</span> <span class="n">bingo_card</span> <span class="k">in</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="n">bingo_cards</span> <span class="p">{</span>
+        <span class="n">bingo_card</span><span class="nf">.cross</span><span class="p">(</span><span class="o">*</span><span class="n">bingo_number</span><span class="p">);</span>
+
+        <span class="k">if</span> <span class="n">bingo_card</span><span class="nf">.is_bingo</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">bingo_card</span><span class="py">.has_won</span> <span class="p">{</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="n">bingo_card</span><span class="nf">.sum_unmarked</span><span class="p">()</span> <span class="o">*</span> <span class="o">*</span><span class="n">bingo_number</span> <span class="k">as</span> <span class="nb">u32</span><span class="p">;</span>
+            <span class="n">bingo_card</span><span class="nf">.win</span><span class="p">();</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">points</span>
+</code></pre></div></div>
+
+<p>Firstly, you’ll notice that I changed the <code class="language-plaintext highlighter-rouge">sum_unmarked()</code> to a u32 because I experienced some overflow troubles. The idea is to test if the bingo card is a previous winner and set it as a winning bingo card by using the <code class="language-plaintext highlighter-rouge">win()</code> method. Nothing too exceptional.</p>
+
+<p>Again, no spoilers, but it got me to the correct answer and to my next star! ⭐️</p>
+
+
+
+  
+
+
+
+<div class="complexity"><a class="complexity-1" href="/2021/12/17/advent-of-code-2021-17.html">17</a><a class="complexity-4" href="/2021/12/16/advent-of-code-2021-16.html">16</a><a class="complexity-3" href="/2021/12/15/advent-of-code-2021-15.html">15</a><a class="complexity-2" href="/2021/12/14/advent-of-code-2021-14.html">14</a><a class="complexity-1" href="/2021/12/13/advent-of-code-2021-13.html">13</a><a class="complexity-3" href="/2021/12/12/advent-of-code-2021-12.html">12</a><a class="complexity-2" href="/2021/12/11/advent-of-code-2021-11.html">11</a><a class="complexity-1" href="/2021/12/10/advent-of-code-2021-10.html">10</a><a class="complexity-2" href="/2021/12/09/advent-of-code-2021-9.html">9</a><a class="complexity-3" href="/2021/12/08/advent-of-code-2021-8.html">8</a><a class="complexity-1" href="/2021/12/07/advent-of-code-2021-7.html">7</a><a class="complexity-5" href="/2021/12/06/advent-of-code-2021-6.html">6</a><a class="complexity-1" href="/2021/12/05/advent-of-code-2021-5.html">5</a><a class="complexity-1" href="/2021/12/04/advent-of-code-2021-4.html">4</a><a class="complexity-2" href="/2021/12/03/advent-of-code-2021-3.html">3</a><a class="complexity-1" href="/2021/12/02/advent-of-code-2021-2.html">2</a><a class="complexity-1" href="/2021/12/01/advent-of-code-2021-1.html">1</a></div>
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Dec 04, 2021 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2021-12-04-advent-of-code-2021-4.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

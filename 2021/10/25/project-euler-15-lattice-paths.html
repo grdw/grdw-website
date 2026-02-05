@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Project Euler #15: Lattice paths
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Project Euler #15: Lattice paths"/>
+    
+    
+    <meta name="description" content="Introduction
+This puzzle is called “Lattice paths” (no, not lettuce paths). The puzzle talks about a grid of 2x2 and how there are only 6 distinct ways of moving from the top left to the bottom right. How many ways are there for a 20x20 grid?
+
+"/>
+    <meta name="og:description" content="Introduction
+This puzzle is called “Lattice paths” (no, not lettuce paths). The puzzle talks about a grid of 2x2 and how there are only 6 distinct ways of moving from the top left to the bottom right. How many ways are there for a 20x20 grid?
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Project Euler #15: Lattice paths
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+  <p>
+  This article is part of a series where I'll be diving head first into the <a href="https://projecteuler.net/archives">Project Euler puzzles</a>. I want to document the challenge of solving such a puzzle and how I got to the answer. I want to prefix this by stating that I can't cheat for any of these challenges; with that I mean I can't look up any other implementations online. After the implementation, I will validate the answer by using <a href="https://github.com/nayuki/Project-Euler-solutions/blob/master/Answers.txt">this document</a> or a similar sheet.
+</p>
+
+<p>
+  In this article I'll be solving:
+  <a target="_blank" href="https://projecteuler.net/problem=15">Project Euler #15</a>.
+</p>
+
+
+
+<h3 id="introduction">Introduction</h3>
+<p>This puzzle is called “Lattice paths” (no, not lettuce paths). The puzzle talks about a grid of 2x2 and how there are only 6 distinct ways of moving from the top left to the bottom right. How many ways are there for a 20x20 grid?</p>
+
+<p>To draw out the example a bit more:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>A 2x2 grid has 9 grid points:
+
+A B C
+D E F
+G H I
+
+All 6 possible routes to go from A -&gt; I:
+A B C F I
+A B E F I
+A B E H I
+A D E F I
+A D E H I
+A D G H I
+</code></pre></div></div>
+
+<p>What if we took an even simpler example like a 1x1 grid?</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>A 1x1 grid which has 4 grid points:
+
+A B
+C D
+
+You can go from A -&gt; D in these routes:
+A C D
+A B D
+</code></pre></div></div>
+
+<p>I don’t see it quite yet…
+Let me take a bit more complex example with a 3x3 grid:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>A 3x3 grid which has 16 grid points:
+
+A B C D
+E F G H
+I J K L
+M N O P
+
+You can go from A -&gt; P in these routes:
+
+?
+</code></pre></div></div>
+
+<p>Now I’m not going to actually list them all quite yet, since that would be a little too much work, but I do already see a pattern emerge by doing this. For each grid length we see that there are (n + 1) ^ 2 grid points. So for 20 we’ll have (20 + 1) ^ 2 = 441 grid points.</p>
+
+<p>Let’s go back to the example of a 2x2 by grid. In which other way can we visualize the routes, knowing we can only go down and to the right?</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>A B C
+D E F
+G H I
+
+As a tree of all the routes:
+
+    C
+   / \
+  B   F
+ / \ / \
+A   E   I
+ \ / \ /
+  D   H
+   \ /
+    G
+</code></pre></div></div>
+
+<p>That’s interesting, so it looks like a diamond. I’m not sure what that even means, and I’m sure there are some math geniuses out there that will immediately see the answer, however I don’t see it quite yet. Is it as easy as: from the root node A, it can only pick two routes B and D which themselves only have two routes, so 3 x 2 = 6?</p>
+
+<p>Let’s check how many routes there are for the 3x3 grid using a tree:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>A 3x3 plane which has 16 grid points:
+
+A B C D
+E F G H
+I J K L
+M N O P
+
+You can go from A -&gt; P in these routes:
+
+      D
+     / \
+    C   H
+   / \ / \
+  B   G   L
+ / \ / \ / \
+A   F   K   P
+ \ / \ / \ /
+  E   J   O
+   \ / \ /
+    I   N
+     \ /
+      M
+
+A B C D H L P
+A B C G H L P
+A B C G K L P
+A B C G K O P
+A B F G K L P
+A B F G K O P
+A B F G H L P
+A B F J N O P
+A B F J K O P
+A B F J K L P
+etc.
+</code></pre></div></div>
+
+<p>There are 10 routes x 2 = 20 routes for a grid that’s 3x3.</p>
+
+<p>Some data for the various grid sizes:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Size:  | Routes | Amount of grid lines
+-------|--------|---------------------
+1      | 2      | 4
+2      | 6      | 12
+3      | 20     | 24
+20     | ?      | ?
+</code></pre></div></div>
+
+<p>If I divide the amount of grid lines, by the size of the grid, this is what I get:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4 / 1 = 4   2*2
+12 / 2 = 6  2*3
+24 / 3 = 8  2*4
+</code></pre></div></div>
+
+<p>There’s a pretty clear pattern here, namely <code class="language-plaintext highlighter-rouge">((size + 1) * 2) * size</code> gives me the amount of gridlines to a grid. Simplified, this becomes: <code class="language-plaintext highlighter-rouge">2 * size + 2 * size^2</code>. If we give an example for the number 20, that’s:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2 * 20 + 2 * 20^2
+40 + 2 * 400
+40 + 800
+840
+</code></pre></div></div>
+
+<p>Now, another pattern that emerges here is that the previous amount of gridlines + (<code class="language-plaintext highlighter-rouge">2*4</code>) happens to result in 20. Is it really that easy? Let’s find out.</p>
+
+<h3 id="rabbit-hole-number-1">Rabbit hole number #1</h3>
+<p>I start with a while loop that counts back from the given grid size <code class="language-plaintext highlighter-rouge">n</code> to a minimum of 2. Using the TDD approach my code looks like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">problem_15</span><span class="p">(</span><span class="k">mut</span> <span class="n">n</span><span class="p">:</span> <span class="nb">i32</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">i32</span> <span class="p">{</span>
+    <span class="k">while</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="p">{</span>
+        <span class="nd">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span> <span class="n">n</span><span class="p">);</span>
+        <span class="n">n</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="p">}</span>
+    <span class="mi">0</span>
+<span class="p">}</span><span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_problem_15</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mi">6</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="mi">20</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="mi">20</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>To make the first 2 cases succeed I’ll apply my new found logic:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">problem_15</span><span class="p">(</span><span class="k">mut</span> <span class="n">n</span><span class="p">:</span> <span class="nb">i32</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">i32</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">c</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span><span class="p">;</span>
+    <span class="k">while</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">2</span> <span class="p">{</span>
+        <span class="n">c</span> <span class="o">+=</span> <span class="n">n</span> <span class="o">*</span> <span class="mi">4</span><span class="p">;</span>
+        <span class="n">n</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="p">}</span>
+    <span class="n">c</span>
+<span class="p">}</span><span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_problem_15</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mi">6</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="mi">20</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="mi">870</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>After executing the code, the answer is right there. There are 870 possible routes for a 20x20 matrix. To validate if that’s correct I’ll check the answer with the sheet and it seems that this is super incorrect. I’m off by quite a lot actually. The actual correct answer seems to be 137846528820.</p>
+
+<h3 id="rabbit-hole-number-2">Rabbit hole number #2</h3>
+<p>Judging by the number I’m assuming factorials come into play one way or the other but I can’t really see it yet. Knowing the answer to the problem, I can at least update my test:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">problem_15</span><span class="p">(</span><span class="k">mut</span> <span class="n">n</span><span class="p">:</span> <span class="nb">u64</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u64</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="n">c</span>
+<span class="p">}</span><span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_problem_15</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mi">6</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="mi">20</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="mi">137846528820</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>To get a proper understanding of the problem, I feel like I have to actually read up on Lattice paths to get an idea of what they are [1]. Reading through the Wikipedia article, it pretty much just gives us the answer to our problem: use the binomial coefficient. Turns out I wasn’t that far off with my factorials. I’m not much of a mathematician, so I have to look up what the binomial coefficient is exactly. For the math noobs among us, me included, the method looks like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>n! / r!(n - r)!
+</code></pre></div></div>
+
+<p>For a Lattice path, according to the Wikipedia article, you calculate it by taking a coordinate (x + y) over (x). To be clear about it: <code class="language-plaintext highlighter-rouge">n = (x + y)</code> and <code class="language-plaintext highlighter-rouge">r = x</code>. Because we’re on a square grid and we’ll always be moving from the top-left corner to the bottom-right corner, our <code class="language-plaintext highlighter-rouge">n</code> equals to <code class="language-plaintext highlighter-rouge">x * 2</code>. The code now looks like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">fact</span><span class="p">(</span><span class="k">mut</span> <span class="n">n</span><span class="p">:</span> <span class="nb">u64</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u64</span> <span class="p">{</span>
+    <span class="k">match</span> <span class="n">n</span> <span class="p">{</span>
+        <span class="mi">0</span> <span class="k">=&gt;</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="mi">1</span> <span class="k">=&gt;</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">_</span> <span class="k">=&gt;</span> <span class="nf">fact</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span> <span class="nf">problem_15</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">u64</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u64</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">n</span> <span class="o">=</span> <span class="n">k</span> <span class="o">*</span> <span class="mi">2</span><span class="p">;</span>
+
+    <span class="nf">fact</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nf">fact</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="nf">fact</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">k</span><span class="p">))</span>
+<span class="p">}</span><span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_problem_15</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mi">6</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="mi">20</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="mi">137846528820</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_factorial</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">fact</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mi">2</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">fact</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="mi">6</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">fact</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="mi">24</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>This code however doesn’t work because it will overflow. Most likely having to do with the fact that we have a <code class="language-plaintext highlighter-rouge">fact(40)</code> to calculate, which simply doesn’t fit in a 64-bit integer in rust. So let’s try to get rid of it and simplify the <code class="language-plaintext highlighter-rouge">problem_15</code> method:</p>
+
+<p>First I’m squashing down the <code class="language-plaintext highlighter-rouge">let n</code> into the method:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">problem_15</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">u64</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u64</span> <span class="p">{</span>
+    <span class="nf">fact</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nf">fact</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="nf">fact</span><span class="p">((</span><span class="n">k</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="n">k</span><span class="p">))</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>With my minor math skills I can see that “(something * 2) - something” is the same as “one of something” so:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">problem_15</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">u64</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u64</span> <span class="p">{</span>
+    <span class="nf">fact</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nf">fact</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="nf">fact</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>After applying this I’m a bit stuck because I don’t know how to simplify factorials. After some searching I found a link on how to simplify factorials [2] however it is not quite what I’m looking for. I need something a bit simpler, so according to the dummies article [3] I can do the following:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Let's write the function problem_15 down like this:
+
+(n * 2)!
+---------
+(n! * n!)
+
+Let's imagine n = 3:
+
+(3 * 2)!
+---------
+(3! * 3!)
+
+That becomes:
+
+6!
+---------
+(3! * 3!)
+
+Writing that out it becomes:
+
+6 * 5 * 4 * 3 * 2 * 1
+---------------------
+3 * 2 * 1 * 3 * 2 * 1
+
+Simplified:
+
+6 * 5 * 4
+---------
+3 * 2 * 1
+
+I can drop one n! if I only calculate the factorial of 6
+up till three numbers.
+</code></pre></div></div>
+
+<p>Knowing that this is true, this will make my code a lot simpler. Taking the grid size as <code class="language-plaintext highlighter-rouge">k</code> I have to multiply that number by 2 and create two “factorials” for lack of a better term (which we’ll call <code class="language-plaintext highlighter-rouge">o</code> and <code class="language-plaintext highlighter-rouge">p</code>) from <code class="language-plaintext highlighter-rouge">k</code> and <code class="language-plaintext highlighter-rouge">n</code>. If I then divide the result <code class="language-plaintext highlighter-rouge">o</code> by <code class="language-plaintext highlighter-rouge">p</code> I should get the correct answer:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">problem_15</span><span class="p">(</span><span class="k">mut</span> <span class="n">k</span><span class="p">:</span> <span class="nb">u64</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u64</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">n</span> <span class="o">=</span> <span class="n">k</span> <span class="o">*</span> <span class="mi">2</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">o</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">p</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+
+    <span class="k">while</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="n">o</span> <span class="o">*=</span> <span class="n">n</span><span class="p">;</span>
+        <span class="n">p</span> <span class="o">*=</span> <span class="n">k</span><span class="p">;</span>
+        <span class="n">n</span> <span class="o">-=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="n">k</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="p">}</span>
+
+    <span class="n">o</span> <span class="o">/</span> <span class="n">p</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_problem_15</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mi">6</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="mi">20</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="mi">137846528820</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Fortunately this cleans up my code, but unfortunately rust still ‘overflows’ and tells me that there isn’t enough space on a <code class="language-plaintext highlighter-rouge">u64</code> integer to run this calculation. However, I figured out recently that there is such a thing as a <code class="language-plaintext highlighter-rouge">u128</code> in rust, which fortunately does fit, giving me the <em>actual</em> right answer this time:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">problem_15</span><span class="p">(</span><span class="k">mut</span> <span class="n">k</span><span class="p">:</span> <span class="nb">u128</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u128</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">n</span> <span class="o">=</span> <span class="n">k</span> <span class="o">*</span> <span class="mi">2</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">o</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">p</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+
+    <span class="k">while</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="n">o</span> <span class="o">*=</span> <span class="n">n</span><span class="p">;</span>
+        <span class="n">p</span> <span class="o">*=</span> <span class="n">k</span><span class="p">;</span>
+        <span class="n">n</span> <span class="o">-=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="n">k</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="p">}</span>
+
+    <span class="n">o</span> <span class="o">/</span> <span class="n">p</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_problem_15</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mi">6</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="mi">20</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="mi">137846528820</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="conclusion">Conclusion</h3>
+<p>I really started off the wrong foot, and I should’ve just started by reading the Wikipedia article about Lattice paths. That would’ve probably saved me a lot of time on actually trying to figure this out in my head. I did learn some new things though, and I’m glad that rust actually does have a 128-bit integer which will probably become useful in future Euler exercises or any other coding challenges.</p>
+
+<hr />
+
+<h3 id="small-improvement-on-my-answer">Small improvement on my answer</h3>
+
+<p>For a grid where size equals 3, the way to calculate the number of routes is done like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>6 * 5 * 4
+---------
+3 * 2 * 1
+</code></pre></div></div>
+
+<p>I just noticed that it’s the same as this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>5 * 4
+----- * 2
+2 * 1
+</code></pre></div></div>
+
+<p>All I noticed is that the first fracture will always result in 2 no matter which number.</p>
+
+<p>This way I can improve my answer a tiny bit saving a single loop cycle:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">problem_15</span><span class="p">(</span><span class="k">mut</span> <span class="n">k</span><span class="p">:</span> <span class="nb">u128</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u128</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">n</span> <span class="o">=</span> <span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">o</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">p</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+
+    <span class="k">while</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="n">o</span> <span class="o">*=</span> <span class="n">n</span><span class="p">;</span>
+        <span class="n">p</span> <span class="o">*=</span> <span class="n">k</span><span class="p">;</span>
+        <span class="n">n</span> <span class="o">-=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="n">k</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="p">}</span>
+
+    <span class="p">(</span><span class="n">o</span> <span class="o">/</span> <span class="n">p</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_problem_15</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mi">6</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="mi">20</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_15</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="mi">137846528820</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>It still won’t fit on a 64-bit integer, but it’s a tiny bit faster.</p>
+
+<h3 id="sources">Sources</h3>
+
+<p>[1] <a href="https://en.wikipedia.orgi/wiki/Lattice_path" target="_blank">Wikipedia/Lattice path</a></p>
+
+<p>[2] <a href="https://www.chilimath.com/lessons/intermediate-algebra/simplifying-factorials-with-variables/" target="_blank">Chilimath/simplifying factorials</a></p>
+
+<p>[3] <a href="https://www.dummies.com/education/math/algebra/how-to-simplify-factorial-expressions/" target="_blank">Dummies/how to simplify factorial expressions</a></p>
+
+
+
+  
+
+
+<p>
+  <strong>
+    The full solution is available on
+    <a target="_blank" href="https://codeberg.org/grdw/euler/src/branch/main/p0015">Codeberg</a>.
+  </strong>
+</p>
+
+
+<div class="complexity"><a class="complexity-1" href="/2022/09/16/project-euler-63-powerful-digit-counts.html">63</a><a class="complexity-1" href="/2022/09/16/project-euler-62-cubic-permutations.html">62</a><a class="complexity-3" href="/2022/09/12/project-euler-61-cyclical-figurate-numbers.html">61</a><a class="complexity-3" href="/2022/09/12/project-euler-60-prime-pair-sets.html">60</a><a class="complexity-2" href="/2022/09/12/project-euler-59-xor-decryption.html">59</a><a class="complexity-3" href="/2022/09/10/project-euler-57-square-root-convergents.html">57</a><a class="complexity-1" href="/2021/12/04/project-euler-56-powerful-digit-sum.html">56</a><a class="complexity-1" href="/2021/11/30/project-euler-55-lychrel-numbers.html">55</a><a class="complexity-1" href="/2021/11/28/project-euler-54-poker-hands.html">54</a><a class="complexity-3" href="/2021/11/28/project-euler-53-combinatoric-selections.html">53</a><a class="complexity-1" href="/2021/11/21/project-euler-52-permuted-multiples.html">52</a><a class="complexity-2" href="/2021/11/21/project-euler-51-prime-digit-replacements.html">51</a><a class="complexity-2" href="/2021/11/21/project-euler-50-consecutive-prime-sum.html">50</a><a class="complexity-3" href="/2021/11/19/project-euler-49-prime-permutations.html">49</a><a class="complexity-2" href="/2021/11/19/project-euler-48-self-powers.html">48</a><a class="complexity-1" href="/2021/11/18/project-euler-47-distinct-prime-factors.html">47</a><a class="complexity-1" href="/2021/11/15/project-euler-46-goldbachs-other-conjecture.html">46</a><a class="complexity-1" href="/2021/11/15/project-euler-45-triangular-pentagonal-and-hexagonal.html">45</a><a class="complexity-2" href="/2021/11/14/project-euler-44-pentagon-numbers.html">44</a><a class="complexity-2" href="/2021/11/14/project-euler-43-sub-string-divisibility.html">43</a><a class="complexity-1" href="/2021/11/13/project-euler-42-coded-triangle-numbers.html">42</a><a class="complexity-2" href="/2021/11/12/project-euler-41-pandigital-prime.html">41</a><a class="complexity-1" href="/2021/11/11/project-euler-40-champernownes-constant.html">40</a><a class="complexity-1" href="/2021/11/11/project-euler-39-integer-right-triangles.html">39</a><a class="complexity-1" href="/2021/11/10/project-euler-38-pandigital-multiples.html">38</a><a class="complexity-1" href="/2021/11/09/project-euler-37-truncatable-primes.html">37</a><a class="complexity-1" href="/2021/11/09/project-euler-36-double-base-palindromes.html">36</a><a class="complexity-1" href="/2021/11/09/project-euler-35-circular-primes.html">35</a><a class="complexity-1" href="/2021/11/08/project-euler-34-digit-factorials.html">34</a><a class="complexity-2" href="/2021/11/07/project-euler-33-digit-cancelling-fractions.html">33</a><a class="complexity-2" href="/2021/11/06/project-euler-32-pandigital-products.html">32</a><a class="complexity-3" href="/2021/11/06/project-euler-31-coin-sums.html">31</a><a class="complexity-1" href="/2021/11/05/project-euler-30-digit-fifth-powers.html">30</a><a class="complexity-2" href="/2021/11/04/project-euler-29-distinct-powers.html">29</a><a class="complexity-1" href="/2021/11/03/project-euler-28-number-spiral-diagonals.html">28</a><a class="complexity-1" href="/2021/11/02/project-euler-27-quadratic-primes.html">27</a><a class="complexity-2" href="/2021/11/01/project-euler-26-reciprocal-cycles.html">26</a><a class="complexity-1" href="/2021/10/31/project-euler-25-1000-digit-fibonacci-number.html">25</a><a class="complexity-2" href="/2021/10/30/project-euler-24-lexicographic-permutations.html">24</a><a class="complexity-3" href="/2021/10/30/project-euler-23-non-abundant-sums.html">23</a><a class="complexity-1" href="/2021/10/30/project-euler-22-names-scores.html">22</a><a class="complexity-1" href="/2021/10/29/project-euler-21-amicable-numbers.html">21</a><a class="complexity-1" href="/2021/10/29/project-euler-20-factorial-digit-sum.html">20</a><a class="complexity-1" href="/2021/10/28/project-euler-19-counting-sundays.html">19</a><a class="complexity-2" href="/2021/10/28/project-euler-18-maximum-path-sum-i.html">18</a><a class="complexity-1" href="/2021/10/27/project-euler-17-number-letter-counts.html">17</a><a class="complexity-3" href="/2021/10/26/project-euler-16-power-digit-sum.html">16</a><a class="complexity-2" href="/2021/10/25/project-euler-15-lattice-paths.html">15</a><a class="complexity-1" href="/2021/10/25/project-euler-14-longest-collatz-sequence.html">14</a><a class="complexity-2" href="/2021/10/24/project-euler-13-large-sum.html">13</a><a class="complexity-1" href="/2021/10/24/project-euler-12-highly-divisible-triangular-number.html">12</a><a class="complexity-2" href="/2021/10/24/project-euler-11-largest-product-in-a-grid.html">11</a><a class="complexity-1" href="/2021/10/24/project-euler-10-summation-of-primes.html">10</a><a class="complexity-2" href="/2021/10/23/project-euler-9-special-pythagorean-triplet.html">9</a><a class="complexity-1" href="/2021/10/23/project-euler-8-largest-product-in-a-series.html">8</a><a class="complexity-1" href="/2021/10/23/project-euler-7-10001st-prime.html">7</a><a class="complexity-1" href="/2021/10/23/project-euler-6-sum-square-difference.html">6</a><a class="complexity-1" href="/2021/10/23/project-euler-5-smallest-multiple.html">5</a><a class="complexity-1" href="/2021/10/23/project-euler-4-largest-palindrome-product.html">4</a><a class="complexity-2" href="/2021/10/23/project-euler-3-largest-prime-factor.html">3</a><a class="complexity-1" href="/2021/10/23/project-euler-2-even-fibonacci-numbers.html">2</a><a class="complexity-1" href="/2021/10/23/project-euler-1-multiples-of-3-or-5.html">1</a></div>
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Oct 25, 2021 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2021-10-25-project-euler-15-lattice-paths.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Scala and Zio: Humble Beginnings
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Scala and Zio: Humble Beginnings"/>
+    
+    
+    <meta name="description" content="Introduction
+
+"/>
+    <meta name="og:description" content="Introduction
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Scala and Zio: Humble Beginnings
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+
+<h2 id="introduction">Introduction</h2>
+
+<p>Zio is a framework for Scala, to be more precise - and I’m quoting from the front-page of the website - it’s a “type-safe, composable asynchronous and concurrent” framework for Scala. So what can you do with it? Well, with Zio you can literally build anything you want. A web service, check! A little command line application, check! Kafka consumers, Kafka producers, SQS clients, gRPC servers; let all things be Zio! It’s the Swiss-army knife of the Scala world.</p>
+
+<p>This blog post is describing some of my experiences with learning Zio and Scala, and some of the hurdles I met (and am still meeting). This article is roughly split into four sections: setup, a hello-world example, solving the Day 1 puzzle of the Advent Of Code 2019, and a conclusion block in the end.</p>
+
+<h2 id="setup">Setup</h2>
+
+<p>First up I needed Scala on my computer so I installed <code class="language-plaintext highlighter-rouge">sdkman</code> [1] to help with installing a specific Scala version. Considering most of the code I’m writing in this post uses Scala 2, I ran:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>sdk <span class="nb">install </span>scala 2.13.16
+</code></pre></div></div>
+
+<p>.. and I’m off to the races.</p>
+
+<h3 id="setting-up-a-zio-project">Setting up a Zio project</h3>
+
+<p>For setting up a Zio project I went to the place where you can learn about Zio: <a href="https://zio.dev/">zio.dev</a>. I’m met with one of those standard websites for any framework to any programming language, and I click on “Overview”. It tells me in order to setup Zio I need to put the following in my <code class="language-plaintext highlighter-rouge">build.sbt</code>:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">libraryDependencies</span> <span class="o">+=</span> <span class="s">"dev.zio"</span> <span class="o">%%</span> <span class="s">"zio"</span> <span class="o">%</span> <span class="s">"2.1.18"</span>
+</code></pre></div></div>
+
+<p>And if I want to use “streams”, whatever those might be, it tells me to include another similar looking line*, which I’m ignoring for now.</p>
+
+<p>My initial gut reaction to this is: what in the bleep is a <code class="language-plaintext highlighter-rouge">build.sbt</code>? The author of this text assumes I’m using <code class="language-plaintext highlighter-rouge">sbt</code> for my project and not anything else like <code class="language-plaintext highlighter-rouge">gradle</code>. So, there are no alternatives in this case according to the author of setting up Zio if I have to purely take the documentation’s word. It also doesn’t give me a full example of what such a <code class="language-plaintext highlighter-rouge">build.sbt</code> must look like, so I make a directory called <code class="language-plaintext highlighter-rouge">hello-world</code> and a blank <code class="language-plaintext highlighter-rouge">build.sbt</code> and copy/paste that single line into it, just as it’s described in the documentation.</p>
+
+<p>Naturally I still have to install <code class="language-plaintext highlighter-rouge">sbt</code>, and I execute a bunch of steps [2] to do so:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># To install the correct JDK:</span>
+sdk <span class="nb">install </span>java 17.0.15-tem
+
+<span class="c"># To install sbt</span>
+sdk <span class="nb">install </span>sbt
+</code></pre></div></div>
+
+<p>It would be nice if the Zio docs linked to this bit of setup to make it a bit more clear for the newbies. Regardless, after all of that is done I can type:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>sbt
+<span class="c"># And you're greeted with:</span>
+sbt:hello-world&gt;
+</code></pre></div></div>
+
+<p>For fun I type: <code class="language-plaintext highlighter-rouge">run</code> and see a <code class="language-plaintext highlighter-rouge">RuntimeException</code>. Essentially all I have is a <code class="language-plaintext highlighter-rouge">build.sbt</code> in a folder called <code class="language-plaintext highlighter-rouge">hello-world</code> with not a single line of Scala in it.</p>
+
+<p>What it does generate after doing the above, are two folders <code class="language-plaintext highlighter-rouge">project</code> and <code class="language-plaintext highlighter-rouge">target</code> which contain a whole slew of files which I’m also ignoring right now for my own sanity.</p>
+
+<h2 id="hello-world">“Hello, World”</h2>
+
+<p>To write some basic Zio code and make a boring “Hello, World” I first create a <code class="language-plaintext highlighter-rouge">Main.scala</code> file in the <code class="language-plaintext highlighter-rouge">hello-world</code> folder and fill it out with even less Zio code than the example on the “Overview” page. What I ended up with is this:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># output of tree -L 1 .</span>
+<span class="nb">.</span>
+├── build.sbt
+├── Main.scala
+├── project
+└── target
+</code></pre></div></div>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Contents of Main.scala</span>
+<span class="k">import</span> <span class="nn">zio._</span>
+<span class="k">import</span> <span class="nn">zio.Console._</span>
+
+<span class="k">object</span> <span class="nc">HelloWorld</span> <span class="k">extends</span> <span class="nc">ZIOAppDefault</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">run</span> <span class="k">=</span> <span class="nf">printLine</span><span class="o">(</span><span class="s">"Hello, World"</span><span class="o">)</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Contents of build.sbt</span>
+<span class="n">libraryDependencies</span> <span class="o">+=</span> <span class="s">"dev.zio"</span> <span class="o">%%</span> <span class="s">"zio"</span> <span class="o">%</span> <span class="s">"2.1.18"</span>
+</code></pre></div></div>
+
+<p>Opening up <code class="language-plaintext highlighter-rouge">sbt</code>, I can finally type <code class="language-plaintext highlighter-rouge">run</code> without any errors, and it correctly returns <code class="language-plaintext highlighter-rouge">Hello, World</code>.  Beautiful.</p>
+
+<p>Immediately a couple of things already strike me. I’m extending from something called <code class="language-plaintext highlighter-rouge">ZIOAppDefault</code> and I’ve no idea what that is. This is where source inspection comes in handy and having your editor be a useful tool. I’ve setup my editor (<code class="language-plaintext highlighter-rouge">nvim</code>) with <code class="language-plaintext highlighter-rouge">metals</code> [3] so I can type <code class="language-plaintext highlighter-rouge">gD</code> to get the definition of what is under my cursor. I can also use a smaller pop-out window with <code class="language-plaintext highlighter-rouge">K</code>.</p>
+
+<p>It turns out <code class="language-plaintext highlighter-rouge">ZIOAppDefault</code> extends from another trait called <code class="language-plaintext highlighter-rouge">ZIOApp</code> , which extends from many other things; turtles all the way down. This is absolutely not interesting for the sake of this article, but good to be aware of.</p>
+
+<p>What <em>is</em> interesting to mention is that <code class="language-plaintext highlighter-rouge">printLine()</code> is not the standard Scala <code class="language-plaintext highlighter-rouge">println()</code>, so to make the code break I swap them out:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Contents of Main.scala</span>
+<span class="k">import</span> <span class="nn">zio._</span>
+<span class="k">import</span> <span class="nn">zio.Console._</span>
+
+<span class="k">object</span> <span class="nc">HelloWorld</span> <span class="k">extends</span> <span class="nc">ZIOAppDefault</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">run</span> <span class="k">=</span> <span class="nf">println</span><span class="o">(</span><span class="s">"Hello, World"</span><span class="o">)</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>All of a sudden the return type to <code class="language-plaintext highlighter-rouge">run()</code> is incorrect, because <code class="language-plaintext highlighter-rouge">println</code> returns a void - or <code class="language-plaintext highlighter-rouge">Unit</code> as it is called in Scala - while <code class="language-plaintext highlighter-rouge">run()</code> expects a <code class="language-plaintext highlighter-rouge">ZIO[Any, Any, Any]</code>. Type inference is the devil, especially when learning a new language or framework; I want my code to be as explicit as possible. Also having learned Rust and Golang you <em>always</em> explicitly state your return types, so for the sake of being a good boy scout I will also do that with any future Scala code I write. The type I get suggested from my editor is: <code class="language-plaintext highlighter-rouge">ZIO[Any, Any, Any]</code> so I will use that:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Contents of Main.scala</span>
+<span class="k">import</span> <span class="nn">zio._</span>
+<span class="k">import</span> <span class="nn">zio.Console._</span>
+
+<span class="k">object</span> <span class="nc">HelloWorld</span> <span class="k">extends</span> <span class="nc">ZIOAppDefault</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">run</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">Any</span>, <span class="kt">Any</span>, <span class="kt">Any</span><span class="o">]</span> <span class="k">=</span>
+    <span class="nf">printLine</span><span class="o">(</span><span class="s">"Hello, World"</span><span class="o">)</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>Now my obvious issue is that <code class="language-plaintext highlighter-rouge">Any</code> is too vague, so looking up the definition of <code class="language-plaintext highlighter-rouge">printLine()</code> it should actually be: <code class="language-plaintext highlighter-rouge">ZIO[Any, IOException, Unit]</code>. When using that as my type I get the following error: <code class="language-plaintext highlighter-rouge">Not found IOException</code>. After looking up under which namespace <code class="language-plaintext highlighter-rouge">IOException</code> lives, I can make the full example:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Contents of Main.scala</span>
+<span class="k">import</span> <span class="nn">zio._</span>
+<span class="k">import</span> <span class="nn">zio.Console._</span>
+<span class="k">import</span> <span class="nn">java.io.IOException</span>
+
+<span class="k">object</span> <span class="nc">HelloWorld</span> <span class="k">extends</span> <span class="nc">ZIOAppDefault</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">run</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">Any</span>, <span class="kt">IOException</span>, <span class="kt">Unit</span><span class="o">]</span> <span class="k">=</span>
+    <span class="nf">printLine</span><span class="o">(</span><span class="s">"Hello, World"</span><span class="o">)</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>… and that’s how you do <code class="language-plaintext highlighter-rouge">Hello, World</code>?</p>
+
+<p>Well, we can optimize this further. Notice those underscores in the imports from zio? This means that I import <em>everything</em> that lives under that namespace, which is of course way too much for something as plain as “Hello, World”. All I’m using is <code class="language-plaintext highlighter-rouge">ZIO</code> and <code class="language-plaintext highlighter-rouge">ZIOAppDefault</code>, and of course <code class="language-plaintext highlighter-rouge">printLine</code>. <code class="language-plaintext highlighter-rouge">Unit</code> and <code class="language-plaintext highlighter-rouge">Any</code> are always present to Scala so you don’t have to explicitly import them. To be as explicit as I can be, I end up with the following code:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Contents of Main.scala</span>
+<span class="k">import</span> <span class="nn">zio.</span><span class="o">{</span> <span class="nc">ZIO</span><span class="o">,</span> <span class="nc">ZIOAppDefault</span> <span class="o">}</span>
+<span class="k">import</span> <span class="nn">zio.Console.printLine</span>
+<span class="k">import</span> <span class="nn">java.io.IOException</span>
+
+<span class="k">object</span> <span class="nc">HelloWorld</span> <span class="k">extends</span> <span class="nc">ZIOAppDefault</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">run</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">Any</span>, <span class="kt">IOException</span>, <span class="kt">Unit</span><span class="o">]</span> <span class="k">=</span>
+    <span class="nf">printLine</span><span class="o">(</span><span class="s">"Hello, World"</span><span class="o">)</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>… and finally I have what I would call an acceptable “Hello, World” in Zio.</p>
+
+<h2 id="solving-aoc-2019-part-1">Solving AOC 2019 part 1</h2>
+<p>As a good benchmark, and learning exercise, to see what a framework or language has under its belt, I’ll try to solve one of the many Advent Of Code puzzles. I haven’t done all of them yet so I’ll try and solve the day 1 puzzle of the Advent Of Code 2019 with Zio [4]. For this I want to achieve a couple of things:</p>
+
+<ul>
+  <li>Use TDD (Test driven development)</li>
+  <li>Using basic file IO</li>
+  <li>Being able to do <code class="language-plaintext highlighter-rouge">sbt 'run 1 1 input'</code> to indicate which day to run (1 till 25), which part to run (1 or 2) and which file to read for input. So, make use of command line arguments.</li>
+</ul>
+
+<h3 id="project-setup-struggles">Project setup struggles</h3>
+<p>I start my project again similarly as the “Hello, World” example above, by making a <code class="language-plaintext highlighter-rouge">build.sbt</code> and dunking in that single dependency line. Of course I want to have access to testing, so I also import all the libraries the documentation says I need to import under ‘Reference -&gt; Testing -&gt; Installation’ [5]. The full <code class="language-plaintext highlighter-rouge">build.sbt</code> looks like such:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">libraryDependencies</span> <span class="o">+=</span> <span class="s">"dev.zio"</span> <span class="o">%%</span> <span class="s">"zio"</span> <span class="o">%</span> <span class="s">"2.1.18"</span>
+
+<span class="n">libraryDependencies</span> <span class="o">++=</span> <span class="nc">Seq</span><span class="o">(</span>
+  <span class="s">"dev.zio"</span> <span class="o">%%</span> <span class="s">"zio-test"</span>          <span class="o">%</span> <span class="s">"2.1.18"</span> <span class="o">%</span> <span class="nc">Test</span><span class="o">,</span>
+  <span class="s">"dev.zio"</span> <span class="o">%%</span> <span class="s">"zio-test-sbt"</span>      <span class="o">%</span> <span class="s">"2.1.18"</span> <span class="o">%</span> <span class="nc">Test</span><span class="o">,</span>
+  <span class="s">"dev.zio"</span> <span class="o">%%</span> <span class="s">"zio-test-magnolia"</span> <span class="o">%</span> <span class="s">"2.1.18"</span> <span class="o">%</span> <span class="nc">Test</span>
+<span class="o">)</span>
+</code></pre></div></div>
+
+<p>The first basic point that I can make is: “do I <em>really</em> need all of these libraries?”. And the answer to that is: no, if you keep it all very basic. However, that’s not what the documentation states.</p>
+
+<p>The bigger hurdle I encounter is again in the documentation, because I’m not sure what to do next because the Zio docs don’t specify if the tests need to live inside of the code that you’re testing <em>or</em> if this is supposed to be put into a separate file? I’m going to assume Zio is not as cool as Rust, and assume it’s a separate file, so my folder structure becomes something like this:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">.</span>
+├── build.sbt
+├── Main.scala
+├── MainSpec.scala
+├── project
+└── target
+</code></pre></div></div>
+
+<p>However, this doesn’t work because of the <code class="language-plaintext highlighter-rouge">% Test</code>-bits that are stated in the test dependencies. After some Googling it turns out that <code class="language-plaintext highlighter-rouge">% Test</code> implies that these dependencies are only available to tests that live in <code class="language-plaintext highlighter-rouge">src/test/scala</code> [6]. The reason for this is pretty obvious, it’s to make sure that once you compile the code, you don’t accidentally bloat your final compiled code with any test code. Again, it would have been nice if Zio specifies this in their documentation, or link to this detail in the sbt documentation. After changing stuff around my folder structure starts to look like this:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">.</span>
+├── build.sbt
+├── Main.scala
+└── src
+    └── <span class="nb">test</span>
+        └── scala
+            └── MainSpec.scala
+</code></pre></div></div>
+
+<p>However, this still doesn’t quite look that nice, so after some fiddling I settle on the following folder structure (also to maybe one day solve the other AOC 2019 problems):</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">.</span>
+├── build.sbt
+└── src
+    ├── main
+    │   └── scala
+    │       └── aoc2019
+    │           ├── DayOne.scala
+    │           └── Main.scala
+    └── <span class="nb">test</span>
+        └── scala
+            └── aoc2019
+                └── DayOneSpec.scala
+
+</code></pre></div></div>
+
+<p>This seems to be a somewhat okay setup for now. The layers of folders I have to set up is quite jarring, but remembering Java from the good ‘ol college days, I’m not quite sure if there’s a way around this. After declaring the package names everywhere as <code class="language-plaintext highlighter-rouge">aoc2019</code> I’m properly setup to attempt the first puzzle of the Advent of Code 2019. While doing all of this, the feature I miss from <code class="language-plaintext highlighter-rouge">sbt</code> is to do <code class="language-plaintext highlighter-rouge">sbt new name-of-thing</code> and it just spewing out a similar folder structure to the thing above, but it seems like that’s all based around custom third-party templates it needs to fetch from some GitHub repo, instead of having a very strongly opinionated one-size-fits all solution, kind of like I’m used to from doing <code class="language-plaintext highlighter-rouge">cargo new</code> in Rust.</p>
+
+<p>Regardless, the first thing I do is write some basic boilerplate in <code class="language-plaintext highlighter-rouge">Main.scala</code>, <code class="language-plaintext highlighter-rouge">DayOne.scala</code> and in <code class="language-plaintext highlighter-rouge">DayOneSpec.scala</code>:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// ./src/main/scala/aoc2019/Main.scala</span>
+<span class="k">package</span> <span class="nn">aoc2019</span>
+
+<span class="k">import</span> <span class="nn">zio.</span><span class="o">{</span><span class="nc">ZIO</span><span class="o">,</span> <span class="nc">ZIOAppDefault</span><span class="o">}</span>
+
+<span class="k">object</span> <span class="nc">Solutions</span> <span class="k">extends</span> <span class="nc">ZIOAppDefault</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">run</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">Any</span>, <span class="kt">Any</span>, <span class="kt">Any</span><span class="o">]</span> <span class="k">=</span>
+    <span class="nv">DayOne</span><span class="o">.</span><span class="py">solution</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// ./src/main/scala/aoc2019/DayOne.scala</span>
+<span class="k">package</span> <span class="nn">aoc2019</span>
+
+<span class="k">import</span> <span class="nn">zio.ZIO</span>
+
+<span class="k">object</span> <span class="nc">DayOne</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">solution</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">Any</span>, <span class="kt">Any</span>, <span class="kt">Any</span><span class="o">]</span> <span class="k">=</span>
+    <span class="nv">ZIO</span><span class="o">.</span><span class="py">succeed</span><span class="o">(</span><span class="s">"placeholder"</span><span class="o">)</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// ./src/test/scala/aoc2019/DayOneSpec.scala</span>
+<span class="k">package</span> <span class="nn">aoc2019</span>
+
+<span class="k">import</span> <span class="nn">zio._</span>
+<span class="k">import</span> <span class="nn">zio.test._</span>
+<span class="k">import</span> <span class="nn">zio.test.Assertion._</span>
+
+<span class="k">object</span> <span class="nc">DayOneSpec</span> <span class="k">extends</span> <span class="nc">ZIOSpecDefault</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">spec</span> <span class="k">=</span> <span class="nf">suite</span><span class="o">(</span><span class="s">"DayOneSpec"</span><span class="o">)(</span>
+    <span class="nf">test</span><span class="o">(</span><span class="s">"gives the correct solution"</span><span class="o">)</span> <span class="o">{</span>
+      <span class="k">for</span> <span class="o">{</span>
+        <span class="n">output</span>      <span class="k">&lt;-</span> <span class="nv">DayOne</span><span class="o">.</span><span class="py">solution</span>
+      <span class="o">}</span> <span class="k">yield</span> <span class="nf">assertTrue</span><span class="o">(</span><span class="n">output</span> <span class="o">==</span> <span class="s">"placeholder"</span><span class="o">)</span>
+    <span class="o">}</span>
+  <span class="o">)</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>Running <code class="language-plaintext highlighter-rouge">test</code> in <code class="language-plaintext highlighter-rouge">sbt</code> gives a green light, so my TDD-setup is complete. Of course I need to get rid of those pesky underscores in the imports of my test suite, and naturally be explicit in my type declaration for <code class="language-plaintext highlighter-rouge">def spec</code>. Because naturally, I have to stay somewhat true to the “Hello, World” adventure I went through. After being more explicit with my imports the code looks like this:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">package</span> <span class="nn">aoc2019</span>
+
+<span class="k">import</span> <span class="nn">zio.test.ZIOSpecDefault</span>
+<span class="k">import</span> <span class="nn">zio.test.assertTrue</span>
+
+<span class="c1">// ... rest of code</span>
+</code></pre></div></div>
+
+<p>The next challenge is assigning an explicit type to <code class="language-plaintext highlighter-rouge">def spec</code> so I can end up with:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">spec</span><span class="k">:</span> <span class="kt">SomeType</span>
+</code></pre></div></div>
+
+<p>The type of the <code class="language-plaintext highlighter-rouge">suite()</code> function is <code class="language-plaintext highlighter-rouge">Spec[suiteConstructor.OutEnvironment, suiteContructor.OutError]</code>. Now I’m thinking: what is <code class="language-plaintext highlighter-rouge">suiteConstructor</code>? Well it’s an <code class="language-plaintext highlighter-rouge">implicit</code>, the full definition of <code class="language-plaintext highlighter-rouge">suite()</code> actually looks like this:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">suite</span><span class="o">[</span><span class="kt">In</span><span class="o">](</span><span class="n">label</span><span class="k">:</span> <span class="kt">String</span><span class="o">)(</span><span class="n">specs</span><span class="k">:</span> <span class="kt">In*</span><span class="o">)(</span><span class="k">implicit</span>
+    <span class="n">suiteConstructor</span><span class="k">:</span> <span class="kt">SuiteConstructor</span><span class="o">[</span><span class="kt">In</span><span class="o">],</span>
+    <span class="n">sourceLocation</span><span class="k">:</span> <span class="kt">SourceLocation</span><span class="o">,</span>
+    <span class="n">trace</span><span class="k">:</span> <span class="kt">Trace</span>
+  <span class="o">)</span><span class="k">:</span> <span class="kt">Spec</span><span class="o">[</span><span class="kt">suiteConstructor.OutEnvironment</span>, <span class="kt">suiteConstructor.OutError</span><span class="o">]</span> <span class="k">=</span>
+    <span class="nv">zio</span><span class="o">.</span><span class="py">test</span><span class="o">.</span><span class="py">suite</span><span class="o">(</span><span class="n">label</span><span class="o">)(</span><span class="n">specs</span><span class="k">:</span> <span class="k">_</span><span class="kt">*</span><span class="o">)</span>
+</code></pre></div></div>
+
+<blockquote>
+  <h3 id="tangent-parenthesis-and-implicits">Tangent: parenthesis and implicits</h3>
+  <p>… and this brings me to the most annoying Scala-feature: implicits. I already mentioned that I’d like to be as explicit as possible, and it just so happens that the definition of this feature is the literal antonym of explicit. Just look at that method, it has not one set of parenthesis, it has three. This actually makes me wonder if Scala has a limit to how many parenthesis a function can actually have. Turns out it hasn’t got a limit and this is perfectly street legal:</p>
+
+  <div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">sillyConcat</span><span class="o">(</span><span class="n">a</span><span class="k">:</span> <span class="kt">String</span><span class="o">)(</span><span class="n">b</span><span class="k">:</span> <span class="kt">String</span><span class="o">)(</span><span class="n">c</span><span class="k">:</span> <span class="kt">String</span><span class="o">)(</span><span class="n">d</span><span class="k">:</span> <span class="kt">String</span><span class="o">)(</span><span class="n">e</span><span class="k">:</span> <span class="kt">String</span><span class="o">)(</span><span class="n">f</span><span class="k">:</span> <span class="kt">String</span><span class="o">)(</span><span class="n">g</span><span class="k">:</span> <span class="kt">String</span><span class="o">)(</span><span class="n">h</span><span class="k">:</span> <span class="kt">String</span><span class="o">)</span><span class="k">:</span> <span class="kt">String</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span> <span class="o">+</span> <span class="n">d</span> <span class="o">+</span> <span class="n">e</span> <span class="o">+</span> <span class="n">f</span> <span class="o">+</span> <span class="n">g</span> <span class="o">+</span> <span class="n">h</span>
+<span class="nf">sillyConcat</span><span class="o">(</span><span class="s">"a"</span><span class="o">)(</span><span class="s">"b"</span><span class="o">)(</span><span class="s">"c"</span><span class="o">)(</span><span class="s">"d"</span><span class="o">)(</span><span class="s">"e"</span><span class="o">)(</span><span class="s">"f"</span><span class="o">)(</span><span class="s">"g"</span><span class="o">)(</span><span class="s">"h"</span><span class="o">)</span>
+</code></pre></div>  </div>
+
+  <p>Whoever came up with this design, I love it. It’s so ridiculous and over the top that it puts a smile on my face. Why you wouldn’t just write it like such and just keep it vanilla is beyond me:</p>
+
+  <div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">sillyConcat</span><span class="o">(</span><span class="n">a</span><span class="k">:</span> <span class="kt">String</span><span class="o">,</span> <span class="n">b</span><span class="k">:</span> <span class="kt">String</span><span class="o">,</span> <span class="n">c</span><span class="k">:</span> <span class="kt">String</span><span class="o">,</span> <span class="n">d</span><span class="k">:</span> <span class="kt">String</span><span class="o">,</span> <span class="n">e</span><span class="k">:</span> <span class="kt">String</span><span class="o">,</span> <span class="n">f</span><span class="k">:</span> <span class="kt">String</span><span class="o">,</span> <span class="n">g</span><span class="k">:</span> <span class="kt">String</span><span class="o">,</span> <span class="n">h</span><span class="k">:</span> <span class="kt">String</span><span class="o">)</span><span class="k">:</span> <span class="kt">String</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span> <span class="o">+</span> <span class="n">d</span> <span class="o">+</span> <span class="n">e</span> <span class="o">+</span> <span class="n">f</span> <span class="o">+</span> <span class="n">g</span> <span class="o">+</span> <span class="n">h</span>
+<span class="nf">sillyConcat</span><span class="o">(</span><span class="s">"a"</span><span class="o">,</span> <span class="s">"b"</span><span class="o">,</span> <span class="s">"c"</span><span class="o">,</span> <span class="s">"d"</span><span class="o">,</span> <span class="s">"e"</span><span class="o">,</span> <span class="s">"f"</span><span class="o">,</span> <span class="s">"g"</span><span class="o">,</span> <span class="s">"h"</span><span class="o">)</span>
+</code></pre></div>  </div>
+
+  <p>With that silliness out of the way, it’s time to talk implicits. An implicit allows you to define a ‘contextual parameter’ so that you can write multiple functions of the same name for various types of objects. Other programming languages will just say: just write multiple functions with different sounding names, or implement the same function <em>per type</em> but Scala takes a detour and with implicits does exactly the same, but in such a way that it becomes incredibly obscure to the reader what the code is actually doing because looking at the <code class="language-plaintext highlighter-rouge">suite</code> example from earlier, I’m not actually calling the third bracket <code class="language-plaintext highlighter-rouge">()</code> when setting up my tests. Coming from professionally writing Golang this is almost the complete reverse design philosophy.</p>
+</blockquote>
+
+<p>With that tangent out of the way, I don’t see a way of setting the type of <code class="language-plaintext highlighter-rouge">def spec: ...</code> without really banging my head against the wall multiple times in a row, so I’m leaving it as is, purely because it is test code after all and it’s probably not worth the effort.</p>
+
+<h3 id="command-line-args">Command line args</h3>
+
+<p>One of the first things I want to add to my Advent Of Code 2019 <code class="language-plaintext highlighter-rouge">Main.scala</code> is the ability to have command line arguments in order to run a solution for a certain day and a certain part. For this to work I must use <code class="language-plaintext highlighter-rouge">ZIOAppArgs</code>. An example goes roughly like this:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">package</span> <span class="nn">aoc2019</span>
+
+<span class="k">import</span> <span class="nn">zio.</span><span class="o">{</span><span class="nc">ZIO</span><span class="o">,</span> <span class="nc">ZIOAppArgs</span><span class="o">,</span> <span class="nc">ZIOAppDefault</span><span class="o">}</span>
+<span class="k">import</span> <span class="nn">zio.Console.printLine</span>
+
+<span class="k">object</span> <span class="nc">Solutions</span> <span class="k">extends</span> <span class="nc">ZIOAppDefault</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">run</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">Any</span>, <span class="kt">Any</span>, <span class="kt">Any</span><span class="o">]</span> <span class="k">=</span>
+    <span class="k">for</span> <span class="o">{</span>
+      <span class="n">args</span> <span class="k">&lt;-</span> <span class="nv">ZIOAppArgs</span><span class="o">.</span><span class="py">getArgs</span>
+      <span class="k">_</span> <span class="k">&lt;-</span> <span class="nf">printLine</span><span class="o">(</span><span class="n">s</span><span class="s">"Received arguments: ${args.mkString("</span><span class="o">,</span> <span class="s">")}"</span><span class="o">)</span>
+    <span class="o">}</span> <span class="nf">yield</span><span class="o">()</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>This will merely take the arguments and print them to the screen. The downside however is the above code-example doesn’t work. Instead what I get back is this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[error]
+[error] ──── ZIO APP ERROR ───────────────────────────────────────────────────
+[error]
+[error]  Your effect requires a service that is not in the environment.
+[error]  Please provide a layer for the following type:
+[error]
+[error]    1. zio.ZIOAppArgs
+[error]
+[error]  Call your effect's provide method with the layers you need.
+[error]  You can read more about layers and providing services here:
+[error]
+[error]    https://zio.dev/reference/contextual/
+[error]
+[error] ──────────────────────────────────────────────────────────────────────
+[error]
+[error]       args &lt;- ZIOAppArgs.getArgs
+[error]            ^
+[error] one error found
+[error] (Compile / compileIncremental) Compilation failed
+</code></pre></div></div>
+
+<p><img src="/img/4/confused.gif" alt="confused" /></p>
+
+<p>A couple of questions:</p>
+
+<ul>
+  <li>What is ‘provide method’?</li>
+  <li>What are layers?</li>
+</ul>
+
+<p>Following the link [7] I’d imagine that Zio’s documentation would hand me a shovel to dig me out of the mess I just made, but instead I’m met with a wall of text that only mentions the ‘provide method’ once.</p>
+
+<p>What I imagine is throwing the error is the fact that I described my type for <code class="language-plaintext highlighter-rouge">run</code> as <code class="language-plaintext highlighter-rouge">ZIO[Any, Any, Any]</code> and that I should probably be a bit more explicit. Literally changing this into <code class="language-plaintext highlighter-rouge">ZIO[ZIOAppArgs, Any, Any]</code> already resolves the error. Nice going with the error-handling there buddy, just say that my types don’t match instead of throwing the wrong book at me.</p>
+
+<p>After some more fiddling and doing some heavy-leaning on auto-completion I get this beauty:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">package</span> <span class="nn">aoc2019</span>
+
+<span class="k">import</span> <span class="nn">zio.</span><span class="o">{</span>
+  <span class="nc">Chunk</span><span class="o">,</span>
+  <span class="nc">IO</span><span class="o">,</span>
+  <span class="nc">Task</span><span class="o">,</span>
+  <span class="nc">ZIO</span><span class="o">,</span>
+  <span class="nc">ZIOAppArgs</span><span class="o">,</span>
+  <span class="nc">ZIOAppDefault</span>
+<span class="o">}</span>
+<span class="k">import</span> <span class="nn">zio.Console.printLine</span>
+<span class="k">import</span> <span class="nn">java.io.Serializable</span>
+
+<span class="k">object</span> <span class="nc">Solutions</span> <span class="k">extends</span> <span class="nc">ZIOAppDefault</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">validateArgs</span><span class="o">(</span><span class="n">args</span><span class="k">:</span> <span class="kt">Chunk</span><span class="o">[</span><span class="kt">String</span><span class="o">])</span><span class="k">:</span> <span class="kt">IO</span><span class="o">[</span><span class="kt">String</span>, <span class="o">(</span><span class="kt">Int</span>, <span class="kt">Int</span>, <span class="kt">String</span><span class="o">)]</span> <span class="k">=</span>
+    <span class="nv">args</span><span class="o">.</span><span class="py">toList</span> <span class="k">match</span> <span class="o">{</span>
+      <span class="k">case</span> <span class="n">dayStr</span> <span class="o">::</span> <span class="n">partStr</span> <span class="o">::</span> <span class="n">input</span> <span class="o">::</span> <span class="nc">Nil</span> <span class="k">=&gt;</span>
+        <span class="k">for</span> <span class="o">{</span>
+          <span class="n">day</span>  <span class="k">&lt;-</span> <span class="nv">ZIO</span><span class="o">.</span><span class="py">attempt</span><span class="o">(</span><span class="nv">dayStr</span><span class="o">.</span><span class="py">toInt</span><span class="o">).</span><span class="py">orElseFail</span><span class="o">(</span><span class="s">"Day must be an integer"</span><span class="o">)</span>
+          <span class="k">_</span>    <span class="k">&lt;-</span> <span class="nv">ZIO</span><span class="o">.</span><span class="py">fail</span><span class="o">(</span><span class="s">"Day must be between 1 and 25."</span><span class="o">).</span><span class="py">unless</span><span class="o">(</span><span class="n">day</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="n">day</span> <span class="o">&lt;=</span> <span class="mi">25</span><span class="o">)</span>
+
+          <span class="n">part</span> <span class="k">&lt;-</span> <span class="nv">ZIO</span><span class="o">.</span><span class="py">attempt</span><span class="o">(</span><span class="nv">partStr</span><span class="o">.</span><span class="py">toInt</span><span class="o">).</span><span class="py">orElseFail</span><span class="o">(</span><span class="s">"Part must be an integer"</span><span class="o">)</span>
+          <span class="k">_</span>    <span class="k">&lt;-</span> <span class="nv">ZIO</span><span class="o">.</span><span class="py">fail</span><span class="o">(</span><span class="s">"Part must be between 1 and 2."</span><span class="o">).</span><span class="py">unless</span><span class="o">(</span><span class="n">part</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="n">part</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="o">)</span>
+
+        <span class="o">}</span> <span class="nf">yield</span> <span class="o">(</span><span class="n">day</span><span class="o">,</span> <span class="n">part</span><span class="o">,</span> <span class="n">input</span><span class="o">)</span>
+      <span class="k">case</span> <span class="k">_</span> <span class="k">=&gt;</span>
+        <span class="nv">ZIO</span><span class="o">.</span><span class="py">fail</span><span class="o">(</span><span class="s">"Usage: run &lt;1-25&gt; &lt;1-2&gt; &lt;path-to-input&gt;"</span><span class="o">)</span>
+    <span class="o">}</span>
+
+  <span class="k">def</span> <span class="nf">runAoc</span><span class="o">(</span><span class="n">day</span><span class="k">:</span> <span class="kt">Int</span><span class="o">,</span> <span class="n">part</span><span class="k">:</span> <span class="kt">Int</span><span class="o">,</span> <span class="n">input</span><span class="k">:</span> <span class="kt">String</span><span class="o">)</span><span class="k">:</span> <span class="kt">Task</span><span class="o">[</span><span class="kt">Int</span><span class="o">]</span> <span class="k">=</span>
+    <span class="n">day</span> <span class="k">match</span> <span class="o">{</span>
+      <span class="k">case</span> <span class="mi">1</span> <span class="k">=&gt;</span> <span class="nv">DayOne</span><span class="o">.</span><span class="py">solution</span><span class="o">(</span><span class="n">part</span><span class="o">,</span> <span class="n">input</span><span class="o">)</span>
+      <span class="k">case</span> <span class="k">_</span> <span class="k">=&gt;</span> <span class="o">???</span>
+    <span class="o">}</span>
+
+  <span class="k">def</span> <span class="nf">run</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">ZIOAppArgs</span>, <span class="kt">Serializable</span>, <span class="kt">Any</span><span class="o">]</span> <span class="k">=</span>
+    <span class="k">for</span> <span class="o">{</span>
+      <span class="n">args</span>              <span class="k">&lt;-</span> <span class="nv">ZIOAppArgs</span><span class="o">.</span><span class="py">getArgs</span>
+      <span class="n">validatedArgs</span>     <span class="k">&lt;-</span> <span class="nf">validateArgs</span><span class="o">(</span><span class="n">args</span><span class="o">).</span><span class="py">mapError</span><span class="o">(</span><span class="n">err</span> <span class="k">=&gt;</span> <span class="n">s</span><span class="s">"$err"</span><span class="o">)</span>
+      <span class="o">(</span><span class="n">day</span><span class="o">,</span> <span class="n">part</span><span class="o">,</span> <span class="n">input</span><span class="o">)</span> <span class="k">=</span> <span class="n">validatedArgs</span>
+      <span class="n">result</span>            <span class="k">&lt;-</span> <span class="nf">runAoc</span><span class="o">(</span><span class="n">day</span><span class="o">,</span> <span class="n">part</span><span class="o">,</span> <span class="n">input</span><span class="o">)</span>
+      <span class="k">_</span>                 <span class="k">&lt;-</span> <span class="nf">printLine</span><span class="o">(</span><span class="n">s</span><span class="s">"⭐ d$day p$part: $result"</span><span class="o">)</span>
+    <span class="o">}</span> <span class="nf">yield</span><span class="o">()</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>It has some type validation for the arguments, and routes these arguments to a specific Advent Of Code solution for a specific day and a specific part. However, it looks like hot trash. Can that for-comprehension go any further horizontally? It also has one of my least favorite features of any programming language, logic <em>at the end of a long line of code</em>. In Ruby you can conjure up this lovely joke:</p>
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">a_very_long_method_name_with_a_single_arg</span><span class="p">(</span><span class="n">explicit_arg</span><span class="p">:)</span>
+  <span class="mi">1</span> <span class="o">+</span> <span class="n">explicit_arg</span>
+<span class="k">end</span>
+
+<span class="k">def</span> <span class="nf">nananana</span>
+ <span class="kp">false</span>
+<span class="k">end</span>
+
+<span class="n">a_very_long_method_name_with_a_single_arg</span><span class="p">(</span><span class="ss">explicit_arg: </span><span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">nananana</span>
+</code></pre></div></div>
+
+<p>Notice the <code class="language-plaintext highlighter-rouge">if false</code> at the end? I probably didn’t make my method name long enough to prove the point, but assume there’s some blocks of modules and classes around this so it’s indented 4 times at least (use your imagination a little). The amount of times I spend being confused and running my code over and over and over, only to realize that all the way at the end of my screen somebody decided to dump some logic and that’s the reason why a method didn’t run has at least been worth a few weeks of salary.</p>
+
+<p>So seeing a line like this is giving me the wrong type of goosebumps:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">ZIO</span><span class="o">.</span><span class="py">fail</span><span class="o">(</span><span class="s">"Day must be between 1 and 25."</span><span class="o">).</span><span class="py">unless</span><span class="o">(</span><span class="n">day</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="n">day</span> <span class="o">&lt;=</span> <span class="mi">25</span><span class="o">)</span>
+</code></pre></div></div>
+
+<p>It ain’t pretty. Perhaps I should invest in one of those 100” ultra-wide, 8K screens so I can at least scroll far enough horizontally instead of working from a laptop screen all the time.</p>
+
+<p>How to make this nicer? Well, ideally I want something like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># pseudo-code:
+
+args = getArguments
+day, part, input = parse(args)
+if validDay(day) &amp;&amp; validPart(part) {
+  runAoc(day, part, input)
+} else {
+  throw Error()
+}
+</code></pre></div></div>
+
+<p>After quite some frustrations with ZIO types and to make <code class="language-plaintext highlighter-rouge">parseArguments</code> work with any of the <code class="language-plaintext highlighter-rouge">URIO</code>, <code class="language-plaintext highlighter-rouge">IO</code>, <code class="language-plaintext highlighter-rouge">Task</code> types, I just settled on some plain and simple Scala in order to not <em>have</em> to deal with those:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">package</span> <span class="nn">aoc2019</span>
+
+<span class="k">import</span> <span class="nn">zio.</span><span class="o">{</span>
+  <span class="nc">Chunk</span><span class="o">,</span>
+  <span class="nc">Task</span><span class="o">,</span>
+  <span class="nc">ZIO</span><span class="o">,</span>
+  <span class="nc">ZIOAppArgs</span><span class="o">,</span>
+  <span class="nc">ZIOAppDefault</span>
+<span class="o">}</span>
+<span class="k">import</span> <span class="nn">zio.Console.printLine</span>
+<span class="k">import</span> <span class="nn">java.io.Serializable</span>
+
+<span class="k">object</span> <span class="nc">Solutions</span> <span class="k">extends</span> <span class="nc">ZIOAppDefault</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">runAoc</span><span class="o">(</span><span class="n">day</span><span class="k">:</span> <span class="kt">Int</span><span class="o">,</span> <span class="n">part</span><span class="k">:</span> <span class="kt">Int</span><span class="o">,</span> <span class="n">input</span><span class="k">:</span> <span class="kt">String</span><span class="o">)</span><span class="k">:</span> <span class="kt">Task</span><span class="o">[</span><span class="kt">Int</span><span class="o">]</span> <span class="k">=</span>
+    <span class="n">day</span> <span class="k">match</span> <span class="o">{</span>
+      <span class="k">case</span> <span class="mi">1</span> <span class="k">=&gt;</span> <span class="nv">DayOne</span><span class="o">.</span><span class="py">solution</span><span class="o">(</span><span class="n">part</span><span class="o">,</span> <span class="n">input</span><span class="o">)</span>
+      <span class="k">case</span> <span class="k">_</span> <span class="k">=&gt;</span> <span class="o">???</span>
+    <span class="o">}</span>
+
+  <span class="k">def</span> <span class="nf">parseArguments</span><span class="o">(</span><span class="n">args</span><span class="k">:</span> <span class="kt">Chunk</span><span class="o">[</span><span class="kt">String</span><span class="o">])</span><span class="k">:</span> <span class="o">(</span><span class="kt">Int</span><span class="o">,</span> <span class="kt">Int</span><span class="o">,</span> <span class="nc">String</span><span class="o">)</span> <span class="k">=</span>
+    <span class="nv">args</span><span class="o">.</span><span class="py">toVector</span> <span class="k">match</span> <span class="o">{</span>
+      <span class="k">case</span> <span class="n">dayStr</span> <span class="o">+:</span> <span class="n">partStr</span> <span class="o">+:</span> <span class="n">input</span> <span class="o">+:</span> <span class="nc">Nil</span> <span class="k">=&gt;</span>
+        <span class="o">(</span><span class="nv">dayStr</span><span class="o">.</span><span class="py">toInt</span><span class="o">,</span> <span class="nv">partStr</span><span class="o">.</span><span class="py">toInt</span><span class="o">,</span> <span class="n">input</span><span class="o">)</span>
+      <span class="k">case</span> <span class="k">_</span> <span class="k">=&gt;</span>
+        <span class="k">throw</span> <span class="k">new</span> <span class="nc">IllegalArgumentException</span><span class="o">(</span>
+            <span class="s">"Usage: run &lt;1-25&gt; &lt;1-2&gt; &lt;path-to-input&gt;"</span>
+        <span class="o">)</span>
+    <span class="o">}</span>
+
+  <span class="k">def</span> <span class="nf">run</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">ZIOAppArgs</span>, <span class="kt">Serializable</span>, <span class="kt">Any</span><span class="o">]</span> <span class="k">=</span>
+    <span class="k">for</span> <span class="o">{</span>
+      <span class="n">args</span>   <span class="k">&lt;-</span> <span class="nv">ZIOAppArgs</span><span class="o">.</span><span class="py">getArgs</span>
+      <span class="o">(</span><span class="n">day</span><span class="o">,</span> <span class="n">part</span><span class="o">,</span> <span class="n">input</span><span class="o">)</span> <span class="k">=</span> <span class="nf">parseArguments</span><span class="o">(</span><span class="n">args</span><span class="o">)</span>
+
+      <span class="k">_</span>      <span class="k">&lt;-</span> <span class="nc">ZIO</span>
+                 <span class="o">.</span><span class="py">fail</span><span class="o">(</span><span class="s">"Day must be between 1 and 25."</span><span class="o">)</span>
+                 <span class="o">.</span><span class="py">unless</span><span class="o">(</span><span class="n">day</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="n">day</span> <span class="o">&lt;=</span> <span class="mi">25</span><span class="o">)</span>
+
+      <span class="k">_</span>      <span class="k">&lt;-</span> <span class="nc">ZIO</span>
+                 <span class="o">.</span><span class="py">fail</span><span class="o">(</span><span class="s">"Part must be between 1 and 2."</span><span class="o">)</span>
+                 <span class="o">.</span><span class="py">unless</span><span class="o">(</span><span class="n">part</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="n">part</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="o">)</span>
+
+      <span class="n">result</span> <span class="k">&lt;-</span> <span class="nf">runAoc</span><span class="o">(</span><span class="n">day</span><span class="o">,</span> <span class="n">part</span><span class="o">,</span> <span class="n">input</span><span class="o">)</span>
+      <span class="k">_</span>      <span class="k">&lt;-</span> <span class="nf">printLine</span><span class="o">(</span><span class="n">s</span><span class="s">"⭐ d$day p$part: $result"</span><span class="o">)</span>
+    <span class="o">}</span> <span class="nf">yield</span><span class="o">()</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>This still has the <code class="language-plaintext highlighter-rouge">unless()</code>’s at the end of the <code class="language-plaintext highlighter-rouge">ZIO.fail("")</code> lines, but this already looks a lot more readable with the use of some line-breaks. For the keen reader, it also does not throw a nice error any more if a user does something like <code class="language-plaintext highlighter-rouge">sbt 'run dog cat input'</code> because <em>I’m</em> the user, and I’m fine if that blows up in my face.</p>
+
+<blockquote>
+  <h3 id="tangent-zios-scope">Tangent: Zio’s scope</h3>
+  <p>What I will say is that I have no clue if this counts as ‘it being written in Zio’ because I’m essentially just parsing the command line arguments with pure Scala and not with Zio. Obviously that’s an inherently confusing statement because Zio <em>is written in</em> Scala, so “what do you mean by this?” I hear you thinking. Well the biggest problem I have so far with Zio is the public interface. What is the public interface of Zio? Because it has decided to wrap very basic functionality like <code class="language-plaintext highlighter-rouge">printLine</code> instead of suggesting to do something like this:</p>
+
+  <div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">ZIO</span><span class="o">.</span><span class="py">succeed</span><span class="o">(</span><span class="nf">println</span><span class="o">(</span><span class="s">"Hello, World"</span><span class="o">))</span>
+</code></pre></div>  </div>
+
+  <p>It almost causes me to think Zio can be seen in the same limelight as something like processing [8] where every bit of Scala code can be wrapped up inside a nice Zio box. So mentally it becomes this:</p>
+
+  <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌────────────────────┐
+│     ┌─────────────┐│
+│     │       ┌────┐││
+│zio  │scala  │java│││
+│     │       └────┘││
+│     └─────────────┘│
+└────────────────────┘
+</code></pre></div>  </div>
+
+  <p>Rather than what it should be:</p>
+
+  <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌────────────────────┐
+│             ┌─────┐│
+│zio + scala  │java ││
+│             └─────┘│
+└────────────────────┘
+</code></pre></div>  </div>
+
+  <p>Of course it <em>is</em> the latter, but the scope of Zio is so enormous that it almost starts to slip and slide into the above image at points.</p>
+</blockquote>
+
+<h3 id="actually-solving-the-advent-of-code-day-1">Actually solving the Advent Of Code Day 1.</h3>
+
+<p>Well it turns out that’s not even that hard with Zio, and after not really struggling all that much and relying again on a lot of auto-completion I ended up with this:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">package</span> <span class="nn">aoc2019</span>
+
+<span class="k">import</span> <span class="nn">zio.</span><span class="o">{</span><span class="nc">Task</span><span class="o">,</span> <span class="nc">ZIO</span><span class="o">}</span>
+
+<span class="k">object</span> <span class="nc">DayOne</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">solution</span><span class="o">(</span><span class="n">part</span><span class="k">:</span> <span class="kt">Int</span><span class="o">,</span> <span class="n">input</span><span class="k">:</span> <span class="kt">String</span><span class="o">)</span><span class="k">:</span> <span class="kt">Task</span><span class="o">[</span><span class="kt">Int</span><span class="o">]</span> <span class="k">=</span>
+    <span class="nv">ZIO</span><span class="o">.</span><span class="py">readFile</span><span class="o">(</span><span class="n">input</span><span class="o">)</span>
+      <span class="o">.</span><span class="py">flatMap</span><span class="o">(</span><span class="n">content</span> <span class="k">=&gt;</span> <span class="nv">ZIO</span><span class="o">.</span><span class="py">succeed</span><span class="o">(</span>
+        <span class="n">content</span>
+          <span class="o">.</span><span class="py">lines</span><span class="o">()</span>
+          <span class="o">.</span><span class="py">mapToInt</span><span class="o">(</span><span class="n">digit</span> <span class="k">=&gt;</span>
+            <span class="n">part</span> <span class="k">match</span> <span class="o">{</span>
+              <span class="k">case</span> <span class="mi">1</span> <span class="k">=&gt;</span> <span class="nf">totalMass</span><span class="o">(</span><span class="nv">digit</span><span class="o">.</span><span class="py">toInt</span><span class="o">)</span>
+              <span class="k">case</span> <span class="mi">2</span> <span class="k">=&gt;</span> <span class="nf">wishfulTotalMass</span><span class="o">(</span><span class="nv">digit</span><span class="o">.</span><span class="py">toInt</span><span class="o">)</span>
+              <span class="k">case</span> <span class="k">_</span> <span class="k">=&gt;</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">IllegalArgumentException</span><span class="o">(</span><span class="s">"Invalid part specified"</span><span class="o">)</span>
+            <span class="o">}</span>
+          <span class="o">)</span>
+          <span class="o">.</span><span class="py">sum</span><span class="o">()</span>
+      <span class="o">))</span>
+      <span class="o">.</span><span class="py">orElseFail</span><span class="o">(</span><span class="k">new</span> <span class="nc">Exception</span><span class="o">(</span><span class="s">"Failed to read input file"</span><span class="o">))</span>
+
+  <span class="k">def</span> <span class="nf">totalMass</span><span class="o">(</span><span class="n">mass</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)</span><span class="k">:</span> <span class="kt">Int</span> <span class="o">=</span> <span class="n">mass</span> <span class="o">/</span> <span class="mi">3</span> <span class="o">-</span> <span class="mi">2</span>
+
+  <span class="k">def</span> <span class="nf">wishfulTotalMass</span><span class="o">(</span><span class="n">mass</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)</span><span class="k">:</span> <span class="kt">Int</span> <span class="o">=</span> <span class="o">{</span>
+    <span class="k">var</span> <span class="n">totalFuel</span> <span class="k">=</span> <span class="mi">0</span>
+    <span class="k">var</span> <span class="n">currentMass</span> <span class="k">=</span> <span class="n">mass</span>
+    <span class="nf">while</span> <span class="o">(</span><span class="n">currentMass</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+      <span class="n">currentMass</span> <span class="k">=</span> <span class="nf">totalMass</span><span class="o">(</span><span class="n">currentMass</span><span class="o">)</span>
+      <span class="nf">if</span> <span class="o">(</span><span class="n">currentMass</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="o">)</span> <span class="n">totalFuel</span> <span class="o">+=</span> <span class="n">currentMass</span>
+    <span class="o">}</span>
+    <span class="k">return</span> <span class="n">totalFuel</span>
+  <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>Let’s zoom in on the <code class="language-plaintext highlighter-rouge">solution()</code> function because the other two aren’t really that interesting. The <code class="language-plaintext highlighter-rouge">solution()</code> function starts with:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">ZIO</span><span class="o">.</span><span class="py">readFile</span><span class="o">(</span><span class="n">input</span><span class="o">)</span>
+</code></pre></div></div>
+
+<p>Now this of course reads the complete file in memory which for the Advent Of Code is usually fine considering the input files are quite small, but in real life this is a massive code stink. Imagine you have a 100GB file; good luck loading that into memory. Now you’d hope Zio would have a nice and easy way of letting you make a file-pointer and read a file line-by-line, but this is yet another one of those examples where the internet just doesn’t have any decent tutorials or examples for. So with AI being the hippest thing around, this is what ChatGPT manages to conjure up if I ask it:</p>
+
+<p>“Write a small program in Scala/Zio that reads a file line by line”</p>
+
+<p>This is what it returns:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="nn">zio._</span>
+<span class="k">import</span> <span class="nn">zio.stream._</span>
+<span class="k">import</span> <span class="nn">java.nio.file.Paths</span>
+
+<span class="k">object</span> <span class="nc">FileReaderApp</span> <span class="k">extends</span> <span class="nc">ZIOAppDefault</span> <span class="o">{</span>
+
+  <span class="c1">// Path to the file you want to read</span>
+  <span class="k">val</span> <span class="nv">filePath</span> <span class="k">=</span> <span class="nv">Paths</span><span class="o">.</span><span class="py">get</span><span class="o">(</span><span class="s">"example.txt"</span><span class="o">)</span>
+
+  <span class="k">val</span> <span class="nv">readFile</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">Any</span>, <span class="kt">Throwable</span>, <span class="kt">Unit</span><span class="o">]</span> <span class="k">=</span>
+    <span class="nc">ZStream</span>
+      <span class="o">.</span><span class="py">fromPath</span><span class="o">(</span><span class="n">filePath</span><span class="o">)</span>           <span class="c1">// Create a stream from the file path</span>
+      <span class="o">.</span><span class="py">via</span><span class="o">(</span><span class="nv">ZPipeline</span><span class="o">.</span><span class="py">utf8Decode</span><span class="o">)</span>    <span class="c1">// Decode bytes to UTF-8</span>
+      <span class="o">.</span><span class="py">via</span><span class="o">(</span><span class="nv">ZPipeline</span><span class="o">.</span><span class="py">splitLines</span><span class="o">)</span>    <span class="c1">// Split the stream into lines</span>
+      <span class="o">.</span><span class="py">foreach</span><span class="o">(</span><span class="n">line</span> <span class="k">=&gt;</span> <span class="nv">ZIO</span><span class="o">.</span><span class="py">debug</span><span class="o">(</span><span class="n">s</span><span class="s">"Line: $line"</span><span class="o">))</span> <span class="c1">// Process each line</span>
+
+  <span class="k">def</span> <span class="nf">run</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">ZIOAppArgs</span> <span class="kt">with</span> <span class="kt">Scope</span>, <span class="kt">Any</span>, <span class="kt">Any</span><span class="o">]</span> <span class="k">=</span>
+    <span class="nv">readFile</span><span class="o">.</span><span class="py">catchAll</span><span class="o">(</span><span class="n">e</span> <span class="k">=&gt;</span> <span class="nv">ZIO</span><span class="o">.</span><span class="py">logError</span><span class="o">(</span><span class="n">s</span><span class="s">"Error reading file: ${e.getMessage}"</span><span class="o">))</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>Without testing for correctness, what’s immediately apparent is that it needs quite some boilerplate and some random Java internal, for something this straight-forward. If I ask our dearest friend ChatGPT to instead give me the exact same code but in pure Scala this time, so without Zio, I get:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="nn">scala.io.Source</span>
+<span class="k">import</span> <span class="nn">scala.util.</span><span class="o">{</span><span class="nc">Try</span><span class="o">,</span> <span class="nc">Using</span><span class="o">}</span>
+
+<span class="k">object</span> <span class="nc">FileReaderApp</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">main</span><span class="o">(</span><span class="n">args</span><span class="k">:</span> <span class="kt">Array</span><span class="o">[</span><span class="kt">String</span><span class="o">])</span><span class="k">:</span> <span class="kt">Unit</span> <span class="o">=</span> <span class="o">{</span>
+    <span class="k">val</span> <span class="nv">fileName</span> <span class="k">=</span> <span class="s">"example.txt"</span> <span class="c1">// Replace with your file path</span>
+
+    <span class="k">val</span> <span class="nv">result</span> <span class="k">=</span> <span class="nc">Using</span><span class="o">(</span><span class="nv">Source</span><span class="o">.</span><span class="py">fromFile</span><span class="o">(</span><span class="n">fileName</span><span class="o">))</span> <span class="o">{</span> <span class="n">source</span> <span class="k">=&gt;</span>
+      <span class="nf">for</span> <span class="o">(</span><span class="n">line</span> <span class="k">&lt;-</span> <span class="nv">source</span><span class="o">.</span><span class="py">getLines</span><span class="o">())</span> <span class="o">{</span>
+        <span class="nf">println</span><span class="o">(</span><span class="n">s</span><span class="s">"Line: $line"</span><span class="o">)</span>
+      <span class="o">}</span>
+    <span class="o">}</span>
+
+    <span class="nv">result</span><span class="o">.</span><span class="py">failed</span><span class="o">.</span><span class="py">foreach</span> <span class="o">{</span> <span class="n">e</span> <span class="k">=&gt;</span>
+      <span class="nv">Console</span><span class="o">.</span><span class="py">err</span><span class="o">.</span><span class="py">println</span><span class="o">(</span><span class="n">s</span><span class="s">"Error reading file: ${e.getMessage}"</span><span class="o">)</span>
+    <span class="o">}</span>
+  <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>Again not testing for correctness, this is what I imagine these things look like knowing how to make this in Ruby and Golang. Also by comparing the two you must notice that I now need an entire separate library in Zio called <code class="language-plaintext highlighter-rouge">zio-streams</code>, *the one I willfully ignored in my “Hello, World” example, while with just Scala I just rely on some imports from the standard library. Now as an extra step I ask ChatGPT to wrap the above inside of Zio:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="nn">zio._</span>
+<span class="k">import</span> <span class="nn">scala.io.Source</span>
+<span class="k">import</span> <span class="nn">scala.util.Using</span>
+
+<span class="k">object</span> <span class="nc">FileReaderWrappedInZio</span> <span class="k">extends</span> <span class="nc">ZIOAppDefault</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">readFileLineByLine</span><span class="o">(</span><span class="n">fileName</span><span class="k">:</span> <span class="kt">String</span><span class="o">)</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">Any</span>, <span class="kt">Throwable</span>, <span class="kt">Unit</span><span class="o">]</span> <span class="k">=</span>
+    <span class="nv">ZIO</span><span class="o">.</span><span class="py">attemptBlocking</span> <span class="o">{</span>
+      <span class="nc">Using</span><span class="o">(</span><span class="nv">Source</span><span class="o">.</span><span class="py">fromFile</span><span class="o">(</span><span class="n">fileName</span><span class="o">))</span> <span class="o">{</span> <span class="n">source</span> <span class="k">=&gt;</span>
+        <span class="nf">for</span> <span class="o">(</span><span class="n">line</span> <span class="k">&lt;-</span> <span class="nv">source</span><span class="o">.</span><span class="py">getLines</span><span class="o">())</span> <span class="o">{</span>
+          <span class="nf">println</span><span class="o">(</span><span class="n">s</span><span class="s">"Line: $line"</span><span class="o">)</span>
+        <span class="o">}</span>
+      <span class="o">}.</span><span class="py">get</span> <span class="c1">// Throws if the Using block failed</span>
+    <span class="o">}</span>
+
+  <span class="k">override</span> <span class="k">def</span> <span class="nf">run</span><span class="k">:</span> <span class="kt">ZIO</span><span class="o">[</span><span class="kt">ZIOAppArgs</span> <span class="kt">with</span> <span class="kt">Scope</span>, <span class="kt">Any</span>, <span class="kt">Any</span><span class="o">]</span> <span class="k">=</span>
+    <span class="nf">readFileLineByLine</span><span class="o">(</span><span class="s">"example.txt"</span><span class="o">)</span>
+      <span class="o">.</span><span class="py">catchAll</span><span class="o">(</span><span class="n">e</span> <span class="k">=&gt;</span> <span class="nv">ZIO</span><span class="o">.</span><span class="py">logError</span><span class="o">(</span><span class="n">s</span><span class="s">"Error reading file: ${e.getMessage}"</span><span class="o">))</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>… and this further proves my point I made earlier of the blurriness of Scala and Zio, and what Zio is actually trying to be.</p>
+
+<h3 id="actually-actually-solving-the-advent-of-code-day-1">Actually actually solving the Advent Of Code Day 1.</h3>
+
+<p>To continue on with the <code class="language-plaintext highlighter-rouge">solution()</code> function I’ve reduced it to the following:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">ZIO</span><span class="o">.</span><span class="py">readFile</span><span class="o">(</span><span class="n">input</span><span class="o">)</span>
+  <span class="o">.</span><span class="py">flatMap</span><span class="o">(</span><span class="n">content</span> <span class="k">=&gt;</span> <span class="nv">ZIO</span><span class="o">.</span><span class="py">succeed</span><span class="o">(</span>
+    <span class="n">content</span>
+      <span class="o">.</span><span class="py">lines</span><span class="o">()</span>
+      <span class="o">.</span><span class="py">mapToInt</span><span class="o">(</span><span class="nc">_digit</span> <span class="k">=&gt;</span> <span class="mi">1</span><span class="o">)</span>
+      <span class="o">.</span><span class="py">sum</span><span class="o">()</span>
+  <span class="o">))</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">flatMap</code> is essentially saying ‘use the result of the previous effect, which in this case is the content it read from the input path, and do something with it to return another result’. In the code example it just sums the line length in a very convoluted way, and wraps it in nice and green Zio-wrapping paper (<code class="language-plaintext highlighter-rouge">ZIO.succeed</code>). Of course the actual code tests which mapping function to use based on the part we’re trying to solve, and that’s day 1 done, and I get two stars for my trouble.</p>
+
+<h2 id="concluding">Concluding</h2>
+<p>I would like to conclude this article by raising some points that I’ve noticed so far a few months into the Scala and Zio journey. They’re in order from serious to less serious:</p>
+
+<ul>
+  <li>Learning Scala and Zio hand-in-hand can be quite jarring. The flaky documentation of Zio and the amount that’s implied throughout the documentation is quite frustrating for beginners. This does not only go for actual code, but also for things like assumptions in setup, folder structures, etc.</li>
+  <li>The error-handling can be outright confusing. A tremendous help would be having code-examples that are executable by the Scala REPL, or simply by copy/pasting them around in your own code-base, so that you know what Zio would expect you to do.</li>
+  <li>Because Zio is functional in nature, it seems that the public interface has ‘everything’ which makes it so that every bit of Scala code can become Zio wrapping paper. This scares me because if popularity starts to dwindle a massive project like Zio <em>can</em> and will start to show cracks because it essentially has to support <em>everything</em>.</li>
+  <li>Never thought I would’ve so much fun writing “Hello, World”.</li>
+  <li>Just to really make Scala struggle I want to know how many parenthesis are too many parenthesis:</li>
+</ul>
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Store in function_hell.rb</span>
+<span class="n">size</span> <span class="o">=</span> <span class="mi">500</span>
+<span class="no">File</span><span class="p">.</span><span class="nf">open</span><span class="p">(</span><span class="s2">"function.scala"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">do</span> <span class="o">|</span><span class="n">file</span><span class="o">|</span>
+  <span class="n">f</span> <span class="o">=</span> <span class="s2">"object functionHell {</span><span class="se">\n</span><span class="s2">"</span>
+  <span class="n">f</span> <span class="o">+=</span> <span class="s2">"  def main(args: Array[String]): Unit = {</span><span class="se">\n</span><span class="s2">"</span>
+  <span class="n">f</span> <span class="o">+=</span> <span class="s2">"    println(f"</span>
+  <span class="n">size</span><span class="p">.</span><span class="nf">times</span><span class="p">.</span><span class="nf">map</span> <span class="k">do</span> <span class="o">|</span><span class="n">i</span><span class="o">|</span>
+    <span class="n">f</span> <span class="o">+=</span> <span class="s2">"(</span><span class="si">#{</span><span class="n">i</span><span class="si">}</span><span class="s2">)"</span>
+  <span class="k">end</span>
+  <span class="n">f</span> <span class="o">+=</span> <span class="s2">")</span><span class="se">\n</span><span class="s2">"</span>
+  <span class="n">f</span> <span class="o">+=</span> <span class="s2">"  }</span><span class="se">\n\n</span><span class="s2">"</span>
+  <span class="n">f</span> <span class="o">+=</span> <span class="s2">"  def f"</span>
+  <span class="n">size</span><span class="p">.</span><span class="nf">times</span><span class="p">.</span><span class="nf">map</span> <span class="k">do</span> <span class="o">|</span><span class="n">i</span><span class="o">|</span>
+    <span class="n">f</span> <span class="o">+=</span> <span class="s2">"(x</span><span class="si">#{</span><span class="n">i</span><span class="si">}</span><span class="s2">: Int)"</span>
+  <span class="k">end</span>
+
+  <span class="n">f</span> <span class="o">+=</span> <span class="s2">": Int =</span><span class="se">\n</span><span class="s2">    "</span>
+  <span class="n">size</span><span class="p">.</span><span class="nf">times</span><span class="p">.</span><span class="nf">map</span> <span class="k">do</span> <span class="o">|</span><span class="n">i</span><span class="o">|</span>
+    <span class="n">f</span> <span class="o">+=</span> <span class="s2">"x</span><span class="si">#{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">f</span> <span class="o">+=</span> <span class="s2">" + "</span> <span class="k">unless</span> <span class="n">i</span> <span class="o">==</span> <span class="n">size</span> <span class="o">-</span> <span class="mi">1</span>
+  <span class="k">end</span>
+  <span class="n">f</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">}</span><span class="se">\n</span><span class="s2">"</span>
+
+  <span class="n">file</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="k">end</span>
+</code></pre></div></div>
+
+<p>To run:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ruby function_hell.rb &amp;&amp; scalac function.scala &amp;&amp; scala functionHell
+</code></pre></div></div>
+
+<p>… and a big fat <code class="language-plaintext highlighter-rouge">java.lang.StackOverflowError</code> for my troubles. After tweaking the <code class="language-plaintext highlighter-rouge">size</code> a bunch it seems the upper limit is 179 parenthesis. Just to show you the beauty of a function I made:</p>
+
+<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">object</span> <span class="nc">functionHell</span> <span class="o">{</span>
+  <span class="k">def</span> <span class="nf">main</span><span class="o">(</span><span class="n">args</span><span class="k">:</span> <span class="kt">Array</span><span class="o">[</span><span class="kt">String</span><span class="o">])</span><span class="k">:</span> <span class="kt">Unit</span> <span class="o">=</span> <span class="o">{</span>
+    <span class="nf">println</span><span class="o">(</span><span class="nf">f</span><span class="o">(</span><span class="mi">0</span><span class="o">)(</span><span class="mi">1</span><span class="o">)(</span><span class="mi">2</span><span class="o">)(</span><span class="mi">3</span><span class="o">)(</span><span class="mi">4</span><span class="o">)(</span><span class="mi">5</span><span class="o">)(</span><span class="mi">6</span><span class="o">)(</span><span class="mi">7</span><span class="o">)(</span><span class="mi">8</span><span class="o">)(</span><span class="mi">9</span><span class="o">)(</span><span class="mi">10</span><span class="o">)(</span><span class="mi">11</span><span class="o">)(</span><span class="mi">12</span><span class="o">)(</span><span class="mi">13</span><span class="o">)(</span><span class="mi">14</span><span class="o">)(</span><span class="mi">15</span><span class="o">)(</span><span class="mi">16</span><span class="o">)(</span><span class="mi">17</span><span class="o">)(</span><span class="mi">18</span><span class="o">)(</span><span class="mi">19</span><span class="o">)(</span><span class="mi">20</span><span class="o">)(</span><span class="mi">21</span><span class="o">)(</span><span class="mi">22</span><span class="o">)(</span><span class="mi">23</span><span class="o">)(</span><span class="mi">24</span><span class="o">)(</span><span class="mi">25</span><span class="o">)(</span><span class="mi">26</span><span class="o">)(</span><span class="mi">27</span><span class="o">)(</span><span class="mi">28</span><span class="o">)(</span><span class="mi">29</span><span class="o">)(</span><span class="mi">30</span><span class="o">)(</span><span class="mi">31</span><span class="o">)(</span><span class="mi">32</span><span class="o">)(</span><span class="mi">33</span><span class="o">)(</span><span class="mi">34</span><span class="o">)(</span><span class="mi">35</span><span class="o">)(</span><span class="mi">36</span><span class="o">)(</span><span class="mi">37</span><span class="o">)(</span><span class="mi">38</span><span class="o">)(</span><span class="mi">39</span><span class="o">)(</span><span class="mi">40</span><span class="o">)(</span><span class="mi">41</span><span class="o">)(</span><span class="mi">42</span><span class="o">)(</span><span class="mi">43</span><span class="o">)(</span><span class="mi">44</span><span class="o">)(</span><span class="mi">45</span><span class="o">)(</span><span class="mi">46</span><span class="o">)(</span><span class="mi">47</span><span class="o">)(</span><span class="mi">48</span><span class="o">)(</span><span class="mi">49</span><span class="o">)(</span><span class="mi">50</span><span class="o">)(</span><span class="mi">51</span><span class="o">)(</span><span class="mi">52</span><span class="o">)(</span><span class="mi">53</span><span class="o">)(</span><span class="mi">54</span><span class="o">)(</span><span class="mi">55</span><span class="o">)(</span><span class="mi">56</span><span class="o">)(</span><span class="mi">57</span><span class="o">)(</span><span class="mi">58</span><span class="o">)(</span><span class="mi">59</span><span class="o">)(</span><span class="mi">60</span><span class="o">)(</span><span class="mi">61</span><span class="o">)(</span><span class="mi">62</span><span class="o">)(</span><span class="mi">63</span><span class="o">)(</span><span class="mi">64</span><span class="o">)(</span><span class="mi">65</span><span class="o">)(</span><span class="mi">66</span><span class="o">)(</span><span class="mi">67</span><span class="o">)(</span><span class="mi">68</span><span class="o">)(</span><span class="mi">69</span><span class="o">)(</span><span class="mi">70</span><span class="o">)(</span><span class="mi">71</span><span class="o">)(</span><span class="mi">72</span><span class="o">)(</span><span class="mi">73</span><span class="o">)(</span><span class="mi">74</span><span class="o">)(</span><span class="mi">75</span><span class="o">)(</span><span class="mi">76</span><span class="o">)(</span><span class="mi">77</span><span class="o">)(</span><span class="mi">78</span><span class="o">)(</span><span class="mi">79</span><span class="o">)(</span><span class="mi">80</span><span class="o">)(</span><span class="mi">81</span><span class="o">)(</span><span class="mi">82</span><span class="o">)(</span><span class="mi">83</span><span class="o">)(</span><span class="mi">84</span><span class="o">)(</span><span class="mi">85</span><span class="o">)(</span><span class="mi">86</span><span class="o">)(</span><span class="mi">87</span><span class="o">)(</span><span class="mi">88</span><span class="o">)(</span><span class="mi">89</span><span class="o">)(</span><span class="mi">90</span><span class="o">)(</span><span class="mi">91</span><span class="o">)(</span><span class="mi">92</span><span class="o">)(</span><span class="mi">93</span><span class="o">)(</span><span class="mi">94</span><span class="o">)(</span><span class="mi">95</span><span class="o">)(</span><span class="mi">96</span><span class="o">)(</span><span class="mi">97</span><span class="o">)(</span><span class="mi">98</span><span class="o">)(</span><span class="mi">99</span><span class="o">)(</span><span class="mi">100</span><span class="o">)(</span><span class="mi">101</span><span class="o">)(</span><span class="mi">102</span><span class="o">)(</span><span class="mi">103</span><span class="o">)(</span><span class="mi">104</span><span class="o">)(</span><span class="mi">105</span><span class="o">)(</span><span class="mi">106</span><span class="o">)(</span><span class="mi">107</span><span class="o">)(</span><span class="mi">108</span><span class="o">)(</span><span class="mi">109</span><span class="o">)(</span><span class="mi">110</span><span class="o">)(</span><span class="mi">111</span><span class="o">)(</span><span class="mi">112</span><span class="o">)(</span><span class="mi">113</span><span class="o">)(</span><span class="mi">114</span><span class="o">)(</span><span class="mi">115</span><span class="o">)(</span><span class="mi">116</span><span class="o">)(</span><span class="mi">117</span><span class="o">)(</span><span class="mi">118</span><span class="o">)(</span><span class="mi">119</span><span class="o">)(</span><span class="mi">120</span><span class="o">)(</span><span class="mi">121</span><span class="o">)(</span><span class="mi">122</span><span class="o">)(</span><span class="mi">123</span><span class="o">)(</span><span class="mi">124</span><span class="o">)(</span><span class="mi">125</span><span class="o">)(</span><span class="mi">126</span><span class="o">)(</span><span class="mi">127</span><span class="o">)(</span><span class="mi">128</span><span class="o">)(</span><span class="mi">129</span><span class="o">)(</span><span class="mi">130</span><span class="o">)(</span><span class="mi">131</span><span class="o">)(</span><span class="mi">132</span><span class="o">)(</span><span class="mi">133</span><span class="o">)(</span><span class="mi">134</span><span class="o">)(</span><span class="mi">135</span><span class="o">)(</span><span class="mi">136</span><span class="o">)(</span><span class="mi">137</span><span class="o">)(</span><span class="mi">138</span><span class="o">)(</span><span class="mi">139</span><span class="o">)(</span><span class="mi">140</span><span class="o">)(</span><span class="mi">141</span><span class="o">)(</span><span class="mi">142</span><span class="o">)(</span><span class="mi">143</span><span class="o">)(</span><span class="mi">144</span><span class="o">)(</span><span class="mi">145</span><span class="o">)(</span><span class="mi">146</span><span class="o">)(</span><span class="mi">147</span><span class="o">)(</span><span class="mi">148</span><span class="o">)(</span><span class="mi">149</span><span class="o">)(</span><span class="mi">150</span><span class="o">)(</span><span class="mi">151</span><span class="o">)(</span><span class="mi">152</span><span class="o">)(</span><span class="mi">153</span><span class="o">)(</span><span class="mi">154</span><span class="o">)(</span><span class="mi">155</span><span class="o">)(</span><span class="mi">156</span><span class="o">)(</span><span class="mi">157</span><span class="o">)(</span><span class="mi">158</span><span class="o">)(</span><span class="mi">159</span><span class="o">)(</span><span class="mi">160</span><span class="o">)(</span><span class="mi">161</span><span class="o">)(</span><span class="mi">162</span><span class="o">)(</span><span class="mi">163</span><span class="o">)(</span><span class="mi">164</span><span class="o">)(</span><span class="mi">165</span><span class="o">)(</span><span class="mi">166</span><span class="o">)(</span><span class="mi">167</span><span class="o">)(</span><span class="mi">168</span><span class="o">)(</span><span class="mi">169</span><span class="o">)(</span><span class="mi">170</span><span class="o">)(</span><span class="mi">171</span><span class="o">)(</span><span class="mi">172</span><span class="o">)(</span><span class="mi">173</span><span class="o">)(</span><span class="mi">174</span><span class="o">)(</span><span class="mi">175</span><span class="o">)(</span><span class="mi">176</span><span class="o">)(</span><span class="mi">177</span><span class="o">)(</span><span class="mi">178</span><span class="o">))</span>
+  <span class="o">}</span>
+
+  <span class="k">def</span> <span class="nf">f</span><span class="o">(</span><span class="n">x0</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x1</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x2</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x3</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x4</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x5</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x6</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x7</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x8</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x9</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x10</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x11</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x12</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x13</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x14</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x15</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x16</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x17</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x18</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x19</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x20</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x21</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x22</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x23</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x24</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x25</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x26</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x27</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x28</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x29</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x30</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x31</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x32</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x33</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x34</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x35</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x36</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x37</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x38</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x39</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x40</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x41</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x42</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x43</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x44</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x45</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x46</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x47</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x48</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x49</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x50</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x51</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x52</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x53</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x54</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x55</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x56</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x57</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x58</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x59</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x60</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x61</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x62</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x63</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x64</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x65</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x66</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x67</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x68</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x69</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x70</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x71</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x72</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x73</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x74</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x75</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x76</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x77</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x78</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x79</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x80</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x81</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x82</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x83</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x84</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x85</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x86</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x87</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x88</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x89</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x90</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x91</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x92</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x93</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x94</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x95</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x96</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x97</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x98</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x99</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x100</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x101</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x102</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x103</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x104</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x105</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x106</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x107</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x108</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x109</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x110</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x111</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x112</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x113</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x114</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x115</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x116</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x117</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x118</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x119</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x120</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x121</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x122</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x123</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x124</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x125</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x126</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x127</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x128</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x129</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x130</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x131</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x132</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x133</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x134</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x135</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x136</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x137</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x138</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x139</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x140</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x141</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x142</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x143</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x144</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x145</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x146</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x147</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x148</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x149</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x150</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x151</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x152</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x153</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x154</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x155</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x156</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x157</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x158</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x159</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x160</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x161</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x162</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x163</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x164</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x165</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x166</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x167</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x168</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x169</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x170</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x171</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x172</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x173</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x174</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x175</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x176</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x177</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)(</span><span class="n">x178</span><span class="k">:</span> <span class="kt">Int</span><span class="o">)</span><span class="k">:</span> <span class="kt">Int</span> <span class="o">=</span>
+    <span class="n">x0</span> <span class="o">+</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">x2</span> <span class="o">+</span> <span class="n">x3</span> <span class="o">+</span> <span class="n">x4</span> <span class="o">+</span> <span class="n">x5</span> <span class="o">+</span> <span class="n">x6</span> <span class="o">+</span> <span class="n">x7</span> <span class="o">+</span> <span class="n">x8</span> <span class="o">+</span> <span class="n">x9</span> <span class="o">+</span> <span class="n">x10</span> <span class="o">+</span> <span class="n">x11</span> <span class="o">+</span> <span class="n">x12</span> <span class="o">+</span> <span class="n">x13</span> <span class="o">+</span> <span class="n">x14</span> <span class="o">+</span> <span class="n">x15</span> <span class="o">+</span> <span class="n">x16</span> <span class="o">+</span> <span class="n">x17</span> <span class="o">+</span> <span class="n">x18</span> <span class="o">+</span> <span class="n">x19</span> <span class="o">+</span> <span class="n">x20</span> <span class="o">+</span> <span class="n">x21</span> <span class="o">+</span> <span class="n">x22</span> <span class="o">+</span> <span class="n">x23</span> <span class="o">+</span> <span class="n">x24</span> <span class="o">+</span> <span class="n">x25</span> <span class="o">+</span> <span class="n">x26</span> <span class="o">+</span> <span class="n">x27</span> <span class="o">+</span> <span class="n">x28</span> <span class="o">+</span> <span class="n">x29</span> <span class="o">+</span> <span class="n">x30</span> <span class="o">+</span> <span class="n">x31</span> <span class="o">+</span> <span class="n">x32</span> <span class="o">+</span> <span class="n">x33</span> <span class="o">+</span> <span class="n">x34</span> <span class="o">+</span> <span class="n">x35</span> <span class="o">+</span> <span class="n">x36</span> <span class="o">+</span> <span class="n">x37</span> <span class="o">+</span> <span class="n">x38</span> <span class="o">+</span> <span class="n">x39</span> <span class="o">+</span> <span class="n">x40</span> <span class="o">+</span> <span class="n">x41</span> <span class="o">+</span> <span class="n">x42</span> <span class="o">+</span> <span class="n">x43</span> <span class="o">+</span> <span class="n">x44</span> <span class="o">+</span> <span class="n">x45</span> <span class="o">+</span> <span class="n">x46</span> <span class="o">+</span> <span class="n">x47</span> <span class="o">+</span> <span class="n">x48</span> <span class="o">+</span> <span class="n">x49</span> <span class="o">+</span> <span class="n">x50</span> <span class="o">+</span> <span class="n">x51</span> <span class="o">+</span> <span class="n">x52</span> <span class="o">+</span> <span class="n">x53</span> <span class="o">+</span> <span class="n">x54</span> <span class="o">+</span> <span class="n">x55</span> <span class="o">+</span> <span class="n">x56</span> <span class="o">+</span> <span class="n">x57</span> <span class="o">+</span> <span class="n">x58</span> <span class="o">+</span> <span class="n">x59</span> <span class="o">+</span> <span class="n">x60</span> <span class="o">+</span> <span class="n">x61</span> <span class="o">+</span> <span class="n">x62</span> <span class="o">+</span> <span class="n">x63</span> <span class="o">+</span> <span class="n">x64</span> <span class="o">+</span> <span class="n">x65</span> <span class="o">+</span> <span class="n">x66</span> <span class="o">+</span> <span class="n">x67</span> <span class="o">+</span> <span class="n">x68</span> <span class="o">+</span> <span class="n">x69</span> <span class="o">+</span> <span class="n">x70</span> <span class="o">+</span> <span class="n">x71</span> <span class="o">+</span> <span class="n">x72</span> <span class="o">+</span> <span class="n">x73</span> <span class="o">+</span> <span class="n">x74</span> <span class="o">+</span> <span class="n">x75</span> <span class="o">+</span> <span class="n">x76</span> <span class="o">+</span> <span class="n">x77</span> <span class="o">+</span> <span class="n">x78</span> <span class="o">+</span> <span class="n">x79</span> <span class="o">+</span> <span class="n">x80</span> <span class="o">+</span> <span class="n">x81</span> <span class="o">+</span> <span class="n">x82</span> <span class="o">+</span> <span class="n">x83</span> <span class="o">+</span> <span class="n">x84</span> <span class="o">+</span> <span class="n">x85</span> <span class="o">+</span> <span class="n">x86</span> <span class="o">+</span> <span class="n">x87</span> <span class="o">+</span> <span class="n">x88</span> <span class="o">+</span> <span class="n">x89</span> <span class="o">+</span> <span class="n">x90</span> <span class="o">+</span> <span class="n">x91</span> <span class="o">+</span> <span class="n">x92</span> <span class="o">+</span> <span class="n">x93</span> <span class="o">+</span> <span class="n">x94</span> <span class="o">+</span> <span class="n">x95</span> <span class="o">+</span> <span class="n">x96</span> <span class="o">+</span> <span class="n">x97</span> <span class="o">+</span> <span class="n">x98</span> <span class="o">+</span> <span class="n">x99</span> <span class="o">+</span> <span class="n">x100</span> <span class="o">+</span> <span class="n">x101</span> <span class="o">+</span> <span class="n">x102</span> <span class="o">+</span> <span class="n">x103</span> <span class="o">+</span> <span class="n">x104</span> <span class="o">+</span> <span class="n">x105</span> <span class="o">+</span> <span class="n">x106</span> <span class="o">+</span> <span class="n">x107</span> <span class="o">+</span> <span class="n">x108</span> <span class="o">+</span> <span class="n">x109</span> <span class="o">+</span> <span class="n">x110</span> <span class="o">+</span> <span class="n">x111</span> <span class="o">+</span> <span class="n">x112</span> <span class="o">+</span> <span class="n">x113</span> <span class="o">+</span> <span class="n">x114</span> <span class="o">+</span> <span class="n">x115</span> <span class="o">+</span> <span class="n">x116</span> <span class="o">+</span> <span class="n">x117</span> <span class="o">+</span> <span class="n">x118</span> <span class="o">+</span> <span class="n">x119</span> <span class="o">+</span> <span class="n">x120</span> <span class="o">+</span> <span class="n">x121</span> <span class="o">+</span> <span class="n">x122</span> <span class="o">+</span> <span class="n">x123</span> <span class="o">+</span> <span class="n">x124</span> <span class="o">+</span> <span class="n">x125</span> <span class="o">+</span> <span class="n">x126</span> <span class="o">+</span> <span class="n">x127</span> <span class="o">+</span> <span class="n">x128</span> <span class="o">+</span> <span class="n">x129</span> <span class="o">+</span> <span class="n">x130</span> <span class="o">+</span> <span class="n">x131</span> <span class="o">+</span> <span class="n">x132</span> <span class="o">+</span> <span class="n">x133</span> <span class="o">+</span> <span class="n">x134</span> <span class="o">+</span> <span class="n">x135</span> <span class="o">+</span> <span class="n">x136</span> <span class="o">+</span> <span class="n">x137</span> <span class="o">+</span> <span class="n">x138</span> <span class="o">+</span> <span class="n">x139</span> <span class="o">+</span> <span class="n">x140</span> <span class="o">+</span> <span class="n">x141</span> <span class="o">+</span> <span class="n">x142</span> <span class="o">+</span> <span class="n">x143</span> <span class="o">+</span> <span class="n">x144</span> <span class="o">+</span> <span class="n">x145</span> <span class="o">+</span> <span class="n">x146</span> <span class="o">+</span> <span class="n">x147</span> <span class="o">+</span> <span class="n">x148</span> <span class="o">+</span> <span class="n">x149</span> <span class="o">+</span> <span class="n">x150</span> <span class="o">+</span> <span class="n">x151</span> <span class="o">+</span> <span class="n">x152</span> <span class="o">+</span> <span class="n">x153</span> <span class="o">+</span> <span class="n">x154</span> <span class="o">+</span> <span class="n">x155</span> <span class="o">+</span> <span class="n">x156</span> <span class="o">+</span> <span class="n">x157</span> <span class="o">+</span> <span class="n">x158</span> <span class="o">+</span> <span class="n">x159</span> <span class="o">+</span> <span class="n">x160</span> <span class="o">+</span> <span class="n">x161</span> <span class="o">+</span> <span class="n">x162</span> <span class="o">+</span> <span class="n">x163</span> <span class="o">+</span> <span class="n">x164</span> <span class="o">+</span> <span class="n">x165</span> <span class="o">+</span> <span class="n">x166</span> <span class="o">+</span> <span class="n">x167</span> <span class="o">+</span> <span class="n">x168</span> <span class="o">+</span> <span class="n">x169</span> <span class="o">+</span> <span class="n">x170</span> <span class="o">+</span> <span class="n">x171</span> <span class="o">+</span> <span class="n">x172</span> <span class="o">+</span> <span class="n">x173</span> <span class="o">+</span> <span class="n">x174</span> <span class="o">+</span> <span class="n">x175</span> <span class="o">+</span> <span class="n">x176</span> <span class="o">+</span> <span class="n">x177</span> <span class="o">+</span> <span class="n">x178</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>This outputs 15931, and I’m really hoping that this feature of having 179 parenthesis came as a request from a developer within the Scala community. Hopefully Scala 3 allows more parenthesis.</p>
+
+<h3 id="sources">Sources</h3>
+
+<ol>
+  <li><a href="https://sdkman.io/sdks#scala">sdkman</a></li>
+  <li><a href="https://www.scala-sbt.org/1.x/docs/Setup.html">sbt</a></li>
+  <li><a href="https://github.com/scalameta/nvim-metals">nvim-metals</a></li>
+  <li><a href="https://adventofcode.com/2019/day/1">aoc 2019 day 1</a></li>
+  <li><a href="https://zio.dev/reference/test/installation">zio-test</a></li>
+  <li><a href="https://www.scala-sbt.org/1.x/docs/Testing.html">sbt-testing</a></li>
+  <li><a href="https://zio.dev/reference/contextual/">zio contextual</a></li>
+  <li><a href="https://processing.org/">processing</a></li>
+</ol>
+
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: May 24, 2025 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2025-05-24-scala-and-zio-humble-beginnings.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

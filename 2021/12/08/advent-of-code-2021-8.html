@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Advent of code 2021: Day 8
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Advent of code 2021: Day 8"/>
+    
+    
+    <meta name="description" content="Part 1
+A whale is giving our little submarine a bad time and while escaping, our four-digit seven segment display breaks down. The puzzle explains how to render the numbers and what exactly is wrong (see description by following the link, it’s quite a lot to chew on). The input we’ll be receiving looks like this:
+
+"/>
+    <meta name="og:description" content="Part 1
+A whale is giving our little submarine a bad time and while escaping, our four-digit seven segment display breaks down. The puzzle explains how to render the numbers and what exactly is wrong (see description by following the link, it’s quite a lot to chew on). The input we’ll be receiving looks like this:
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Advent of code 2021: Day 8
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+  <p>
+  This article is part of a series where I'll be diving head first into the <a href="https://adventofcode.com/2021">Advent of code 2021</a>. I'll be documenting the challenge of solving such a puzzle and how I got to the answer. I want to prefix this by stating that I can't cheat for any of these challenges; with that, I mean I can't look up any other implementations online.
+</p>
+
+<p>
+  In this article I'll be solving:
+  <a target="_blank" href="https://adventofcode.com/2021/day/8">Advent of code 2021: Day #8</a>.
+</p>
+
+
+
+<h3 id="part-1">Part 1</h3>
+<p>A whale is giving our little submarine a bad time and while escaping, our four-digit seven segment display breaks down. The puzzle explains how to render the numbers and what exactly is wrong (see description by following the link, it’s quite a lot to chew on). The input we’ll be receiving looks like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>cedgfb cdfbe gcdfa fbcad dab cefabd cdfgeb eafb cagedb ab | cdfeb fcadb cdfeb cdbaf
+</code></pre></div></div>
+
+<p>The first part of the code problem is simple enough, how many instances of <code class="language-plaintext highlighter-rouge">1</code>, <code class="language-plaintext highlighter-rouge">4</code>, <code class="language-plaintext highlighter-rouge">7</code> and <code class="language-plaintext highlighter-rouge">8</code> are in the final part, so after the <code class="language-plaintext highlighter-rouge">|</code>.</p>
+
+<p>Those are the numbers that can be formed with a unique length of letters (1 takes 2 letters, 4 takes 4 letters, 7 takes 3 letters and 8 takes 7 letters). Resolving this is fairly simple:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">unique_segments</span><span class="p">(</span><span class="n">input</span><span class="p">:</span> <span class="o">&amp;</span><span class="nb">Vec</span><span class="o">&lt;&amp;</span><span class="nb">str</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u32</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">valid_lengths</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="k">for</span> <span class="n">measurement</span> <span class="k">in</span> <span class="n">input</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">parsed</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;&amp;</span><span class="nb">str</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">measurement</span><span class="nf">.split</span><span class="p">(</span><span class="s">" | "</span><span class="p">)</span><span class="nf">.collect</span><span class="p">();</span>
+        <span class="k">let</span> <span class="n">digits</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;&amp;</span><span class="nb">str</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">parsed</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="nf">.split</span><span class="p">(</span><span class="s">" "</span><span class="p">)</span><span class="nf">.collect</span><span class="p">();</span>
+
+        <span class="k">for</span> <span class="n">d</span> <span class="k">in</span> <span class="o">&amp;</span><span class="n">digits</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="n">valid_lengths</span><span class="nf">.contains</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="nf">.len</span><span class="p">())</span> <span class="p">{</span>
+                <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="n">count</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="part-2-the-juicy-bit">Part 2: The juicy bit</h3>
+<p>Through deduction, you can determine the layout of the broken seven segment display. In the example above, the puzzle reasons that it should return <code class="language-plaintext highlighter-rouge">deafgbc</code> as the layout. With that, you can resolve that the digits behind the <code class="language-plaintext highlighter-rouge">|</code> equal to 5353. The puzzle asks to take your input of 200 measurements and sum the 200 4-digit numbers behind the <code class="language-plaintext highlighter-rouge">|</code>. The way I approached it is as follows:</p>
+
+<ul>
+  <li>Make a list of all possible permutations of the group <code class="language-plaintext highlighter-rouge">{a,b,c,d,e,f,g}</code>.</li>
+  <li>Reduce that group down by testing if each possible number can be formed on the display.</li>
+</ul>
+
+<p>If everything is okay, we should only get 1 valid permutation. The first thing I thought of was to assume the display is a single array, which looks like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  0
+1   2
+  3
+4   5
+  6
+</code></pre></div></div>
+
+<p>To form a number on the display, these would be the sections:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">const</span> <span class="n">POS</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">'static</span> <span class="p">[</span><span class="o">&amp;</span><span class="k">'static</span><span class="p">[</span><span class="nb">usize</span><span class="p">]]</span> <span class="o">=</span> <span class="o">&amp;</span><span class="p">[</span>
+    <span class="o">&amp;</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">],</span>   <span class="c1">// 0</span>
+    <span class="o">&amp;</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">],</span>           <span class="c1">// 1</span>
+    <span class="o">&amp;</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">6</span><span class="p">],</span>     <span class="c1">// 2</span>
+    <span class="o">&amp;</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">],</span>     <span class="c1">// 3</span>
+    <span class="o">&amp;</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">],</span>       <span class="c1">// 4</span>
+    <span class="o">&amp;</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">],</span>     <span class="c1">// 5</span>
+    <span class="o">&amp;</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">],</span>   <span class="c1">// 6</span>
+    <span class="o">&amp;</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">],</span>         <span class="c1">// 7</span>
+    <span class="o">&amp;</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">],</span> <span class="c1">// 8</span>
+    <span class="o">&amp;</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]</span>    <span class="c1">// 9</span>
+<span class="p">];</span>
+</code></pre></div></div>
+
+<p>We can use Heap’s algorithm (like we used in many Euler puzzles before) to generate all possible permutations of <code class="language-plaintext highlighter-rouge">{a,b,c,d,e,f,g}</code>. The way to reduce them down is by using the <code class="language-plaintext highlighter-rouge">retain()</code>-method on these permutations with a certain predicate. The way I test if a permutation is valid, is by doing:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">valid_perm</span><span class="p">(</span><span class="n">chars</span><span class="p">:</span> <span class="o">&amp;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">char</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="o">&amp;</span><span class="nb">str</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">bool</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">map</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">usize</span><span class="o">&gt;&gt;</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span>
+        <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="nd">vec!</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span>
+        <span class="nd">vec!</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span>
+        <span class="nd">vec!</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">],</span>
+        <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">9</span><span class="p">],</span>
+    <span class="p">];</span>
+
+    <span class="k">let</span> <span class="n">ind</span> <span class="o">=</span> <span class="n">val</span><span class="nf">.len</span><span class="p">()</span> <span class="o">-</span> <span class="mi">2</span><span class="p">;</span>
+
+    <span class="c1">// in case an 8 is present</span>
+    <span class="k">if</span> <span class="n">ind</span> <span class="o">==</span> <span class="mi">5</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="k">true</span>
+    <span class="p">}</span>
+
+    <span class="k">match</span> <span class="n">map</span><span class="nf">.get</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nf">Some</span><span class="p">(</span><span class="n">positions</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="p">{</span>
+            <span class="n">positions</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.any</span><span class="p">(|</span><span class="n">p</span><span class="p">|</span> <span class="p">{</span>
+                <span class="k">let</span> <span class="n">perms</span> <span class="o">=</span> <span class="nf">heap</span><span class="p">(</span><span class="n">POS</span><span class="p">[</span><span class="o">*</span><span class="n">p</span><span class="p">]</span><span class="nf">.to_vec</span><span class="p">());</span>
+
+                <span class="n">perms</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.any</span><span class="p">(|</span><span class="n">c</span><span class="p">|</span> <span class="p">{</span>
+                    <span class="k">let</span> <span class="n">string</span><span class="p">:</span> <span class="nb">String</span> <span class="o">=</span> <span class="n">c</span>
+                        <span class="nf">.into_iter</span><span class="p">()</span>
+                        <span class="nf">.map</span><span class="p">(|</span><span class="n">n</span><span class="p">|</span> <span class="n">chars</span><span class="p">[</span><span class="o">*</span><span class="n">n</span><span class="p">])</span>
+                        <span class="nf">.collect</span><span class="p">();</span>
+
+                    <span class="o">&amp;</span><span class="n">string</span> <span class="o">==</span> <span class="n">val</span>
+                <span class="p">})</span>
+            <span class="p">})</span>
+        <span class="p">},</span>
+        <span class="nb">None</span> <span class="k">=&gt;</span> <span class="k">false</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>It’s not the nicest looking method, but it gets me to the correct permutation. The reason I use <code class="language-plaintext highlighter-rouge">heap()</code> again here, is because we can receive the “digits” in any possible order, and we need to be aware of that. Perhaps this can be done better with some sorting?</p>
+
+<p>To parse the actual four-digit number:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="k">in</span> <span class="n">digits</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">pos</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">usize</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">d</span>
+        <span class="nf">.chars</span><span class="p">()</span>
+        <span class="nf">.map</span><span class="p">(|</span><span class="n">n</span><span class="p">|</span> <span class="n">final_perm</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.position</span><span class="p">(|</span><span class="n">t</span><span class="p">|</span> <span class="o">*</span><span class="n">t</span> <span class="o">==</span> <span class="n">n</span><span class="p">)</span><span class="nf">.unwrap</span><span class="p">())</span><span class="nf">.
+        collect</span><span class="p">();</span>
+
+    <span class="n">pos</span><span class="nf">.sort</span><span class="p">();</span>
+
+    <span class="k">match</span> <span class="n">POS</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.position</span><span class="p">(|</span><span class="n">t</span><span class="p">|</span> <span class="o">*</span><span class="n">t</span> <span class="o">==</span> <span class="n">pos</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="n">sum</span> <span class="o">+=</span> <span class="p">(</span><span class="n">n</span> <span class="k">as</span> <span class="nb">u64</span> <span class="o">*</span> <span class="mi">10_u64</span><span class="nf">.pow</span><span class="p">((</span><span class="mi">3</span> <span class="o">-</span> <span class="n">i</span><span class="p">)</span> <span class="k">as</span> <span class="nb">u32</span><span class="p">)),</span>
+        <span class="nb">None</span> <span class="k">=&gt;</span> <span class="nd">panic!</span><span class="p">(</span><span class="s">"Also a bug"</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>… and solved! This one was rough for sure, but challenging enough. Got my 2 stars! ⭐️⭐️</p>
+
+<hr />
+
+<h3 id="improvements-for-part-1">Improvements for part 1</h3>
+<p>The code for Part 1 can be heavily reduced, with some counts and folds here and there:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="n">valid_lengths</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">];</span>
+
+<span class="n">input</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.fold</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">|</span><span class="n">acc</span><span class="p">,</span> <span class="n">measurement</span><span class="p">|</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">parsed</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;&amp;</span><span class="nb">str</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">measurement</span><span class="nf">.split</span><span class="p">(</span><span class="s">" | "</span><span class="p">)</span><span class="nf">.collect</span><span class="p">();</span>
+
+    <span class="n">acc</span> <span class="o">+</span> <span class="n">parsed</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="nf">.split</span><span class="p">(</span><span class="s">" "</span><span class="p">)</span>
+        <span class="nf">.filter</span><span class="p">(|</span><span class="n">d</span><span class="p">|</span> <span class="n">valid_lengths</span><span class="nf">.contains</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="nf">.len</span><span class="p">()))</span>
+        <span class="nf">.count</span><span class="p">()</span>
+<span class="p">})</span>
+</code></pre></div></div>
+
+<h3 id="improvements-for-part-2">Improvements for part 2</h3>
+<p>The code for Part 2 is pretty poor, the performance is pretty bad, and I would like to see if this can be improved. The first thing I did notice while penning this problem down is that the position of the first letter in the display can be found by taking the letters from 7 and removing the letters from 1:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>7:
+
+ A
+   B
+
+   C
+
+1:
+
+  B
+
+  C
+
+</code></pre></div></div>
+
+<p>We know the top character will be <code class="language-plaintext highlighter-rouge">A</code>. This will make my initial permutations count 6! (720) instead of 7! (5040).</p>
+
+<p>Increase in performance:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Old situation 7!
+cargo run  6.17s user 0.06s system 103% cpu 6.043 total
+
+New situation 6!
+cargo run  2.88s user 0.07s system 107% cpu 2.758 total
+</code></pre></div></div>
+
+<p>That’s almost twice as fast! The next bit to try is to see if I can get rid of the other <code class="language-plaintext highlighter-rouge">heap</code> algorithm that’s now locked in the <code class="language-plaintext highlighter-rouge">valid_perm</code> predicate. A part of me thinks that this can be solved by simply sorting the letters that we get, but another part thinks that this is not going to result in any correct answers. Luckily, we have tests, so we can figure out very quickly if this will work or not.</p>
+
+<p>After some fiddling with <code class="language-plaintext highlighter-rouge">sort()</code>, it turns out that <code class="language-plaintext highlighter-rouge">valid_perm</code> can be written without the <code class="language-plaintext highlighter-rouge">heap</code>-method! The speed increase is quite significant:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>New situation 6! + sorting the chars in valid_perm()
+cargo run  0.66s user 0.05s system 102% cpu 0.696 total
+</code></pre></div></div>
+
+<p>I’ll call this “performant enough”.</p>
+
+
+
+  
+
+
+
+<div class="complexity"><a class="complexity-1" href="/2021/12/17/advent-of-code-2021-17.html">17</a><a class="complexity-4" href="/2021/12/16/advent-of-code-2021-16.html">16</a><a class="complexity-3" href="/2021/12/15/advent-of-code-2021-15.html">15</a><a class="complexity-2" href="/2021/12/14/advent-of-code-2021-14.html">14</a><a class="complexity-1" href="/2021/12/13/advent-of-code-2021-13.html">13</a><a class="complexity-3" href="/2021/12/12/advent-of-code-2021-12.html">12</a><a class="complexity-2" href="/2021/12/11/advent-of-code-2021-11.html">11</a><a class="complexity-1" href="/2021/12/10/advent-of-code-2021-10.html">10</a><a class="complexity-2" href="/2021/12/09/advent-of-code-2021-9.html">9</a><a class="complexity-3" href="/2021/12/08/advent-of-code-2021-8.html">8</a><a class="complexity-1" href="/2021/12/07/advent-of-code-2021-7.html">7</a><a class="complexity-5" href="/2021/12/06/advent-of-code-2021-6.html">6</a><a class="complexity-1" href="/2021/12/05/advent-of-code-2021-5.html">5</a><a class="complexity-1" href="/2021/12/04/advent-of-code-2021-4.html">4</a><a class="complexity-2" href="/2021/12/03/advent-of-code-2021-3.html">3</a><a class="complexity-1" href="/2021/12/02/advent-of-code-2021-2.html">2</a><a class="complexity-1" href="/2021/12/01/advent-of-code-2021-1.html">1</a></div>
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Dec 08, 2021 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2021-12-08-advent-of-code-2021-8.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

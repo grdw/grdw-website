@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | How small can you make a website?
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="How small can you make a website?"/>
+    
+    
+    <meta name="description" content="This is going to be my 2nd article that falls into the ‘what if?’ category. Now, the question here is: how small can you make a website? First up, with website I mean rendering a page, from a piece of dusty hardware (see image below), available on some IP address.
+
+"/>
+    <meta name="og:description" content="This is going to be my 2nd article that falls into the ‘what if?’ category. Now, the question here is: how small can you make a website? First up, with website I mean rendering a page, from a piece of dusty hardware (see image below), available on some IP address.
+
+"/>
+    
+    
+    <meta name="og:image" content="https://home.grdw.nl/img/5/1.jpg"/>
+    
+    
+    <meta name="keywords" content="raspberry pi,linux,busybox,tiny core linux"/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  How small can you make a website?
+</h1>
+
+<ul class="tags">
+
+<li>raspberry pi</li>
+
+<li>linux</li>
+
+<li>busybox</li>
+
+<li>tiny core linux</li>
+
+</ul>
+
+
+
+<p>This is going to be my 2nd article that falls into the ‘what if?’ category. Now, the question here is: how small can you make a website? First up, with website I mean rendering a page, from a piece of dusty hardware (see image below), available on some IP address.</p>
+
+<p><img src="/img/5/1.jpg" alt="rpi" /></p>
+
+<p>I have a couple of requirements:</p>
+
+<ul>
+  <li>Keep resource use (CPU/memory/IOPS) down to an absolute minimum</li>
+  <li>Needs to be able to handle regular load (10 req/s) somewhat easily</li>
+  <li>Render static HTML in a browser</li>
+  <li><strong>Extra:</strong> Needs to be run on hardware that’s collected dust under my bed</li>
+</ul>
+
+<p>How many parts can I legally strip from the server before it no longer is able to match these requirements?</p>
+
+<h2 id="os">OS</h2>
+
+<p>Considering that the hardware I’m using - a Raspberry Pi B+ - will only be used for this single purpose, I’m not going to bother with Docker and/or Kubernetes. The reason being that those services in and of itself use resources as well, and we’re trying to be as stingy as we can be. So we have to pick an operating system for the Raspberry Pi, that is the smallest thing we can find. It’s also an older model Raspberry Pi making this a bit harder probably.</p>
+
+<p>According to some online searches the smallest possible OS I could get away with is “piCore” [1] which is a port from “Tiny Core Linux”. The image itself <code class="language-plaintext highlighter-rouge">piCore-16.0.0.img</code> is only 101MB in size, which is really small compared to Ubuntu server which for some reason is 3GB at this day and age [3]. Anyway, after flashing my SD card, and plugging it into the Raspberry Pi and hooking the HDMI cable to my TV it starts and I’m greeted with:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>   ( '&gt;')
+  /) TC (\   Core is distributed with ABSOLUTELY NO WARRANTY.
+ (/-_--_-\)           www.tinycorelinux.net
+
+tc@box:~$
+</code></pre></div></div>
+
+<p>It also automatically sets up <code class="language-plaintext highlighter-rouge">sshd</code> so I can reach it through <code class="language-plaintext highlighter-rouge">ssh tc@&lt;ip-address&gt;</code> with the default password <code class="language-plaintext highlighter-rouge">piCore</code>.</p>
+
+<p>Obviously the question is: is this the smallest possible OS out there? The answer to this is: no, but the alternatives are to use stripped back versions of the Linux kernel, and I don’t feel too comfortable doing that yet, but who knows perhaps in the future I might revisit this article.</p>
+
+<p>After following a tutorial on Tiny core and Busybox [2] I was able to very easily make a running website:</p>
+
+<p><img src="/img/5/2.jpg" alt="little baby site" /></p>
+
+<p>I did have to make some changes to the tutorial, and namely in their <code class="language-plaintext highlighter-rouge">/opt/bootlocal.sh</code> file. Mine looks roughly like this:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cp</span> /mnt/mmcblk0p2/wwwsite/index.html /usr/local/httpd/bin/index.html
+<span class="nb">cd</span> /usr/local/httpd/bin/
+<span class="c"># There's a typo in the original article 'Sudo vs sudo'</span>
+<span class="nb">sudo</span> ./busybox httpd <span class="nt">-p</span> 80 <span class="nt">-h</span> /usr/local/httpd/bin/
+<span class="nb">cd</span> /usr/local/etc/init.d/
+./openssh start
+<span class="nb">cd</span> /etc/init.d/services/
+./tftpd start
+</code></pre></div></div>
+
+<p>The most significant change is in the <code class="language-plaintext highlighter-rouge">cp /mnt/....</code> line. Make sure that there’s a persistence storage location, in my case that was <code class="language-plaintext highlighter-rouge">/mnt/mmcblk0p2</code> instead of the <code class="language-plaintext highlighter-rouge">/mnt/sda1</code> they mention in the tutorial. You can figure out the locations by running <code class="language-plaintext highlighter-rouge">sudo fdisk -l</code> and trying out which partition actually is persistent.</p>
+
+<h2 id="performance">Performance</h2>
+
+<p>Obviously, with the specs from the Raspberry Pi B+ (ARMv7 Processor BCM2835, with 1 GB of memory) I was curious: how many requests per second can Busybox handle before it starts to croak?</p>
+
+<p>For this I’m using <code class="language-plaintext highlighter-rouge">siege</code> [4] to very simply start calling <code class="language-plaintext highlighter-rouge">http://192.168.178.50</code> with multiple concurrent clients. Obviously this doesn’t mimic real latency as the calls come from within the house so to speak, but it will give somewhat of a benchmark. I’ll also use <code class="language-plaintext highlighter-rouge">top</code> to monitor the CPU and memory use.</p>
+
+<p>After running the following:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>siege <span class="nt">-t</span> 1m <span class="nt">-c</span> 10 http://192.168.178.50
+</code></pre></div></div>
+
+<p>… here are the results:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Transactions:		       37307 hits
+Availability:		      100.00 %
+Elapsed time:		       59.93 secs
+Data transferred:	        0.14 MB
+Response time:		        0.02 secs
+Transaction rate:	      622.51 trans/sec
+Throughput:		        0.00 MB/sec
+Concurrency:		        9.96
+Successful transactions:       37307
+Failed transactions:	           0
+Longest transaction:	        0.18
+Shortest transaction:	        0.01
+</code></pre></div></div>
+
+<p>The CPU peaked at ~47% of its total, and the memory use peaked at ~81Mb. What I will say is that it’s not serving anything significant, except a single line of text. What if I actually make a single page of somewhat beefier HTML, so let me introduce, my new website:</p>
+
+<p><img src="/img/5/3.jpg" alt="big website" /></p>
+
+<p>My tiny website is now a whopping ~6 Kb after adding 10 paragraphs of lorem ipsum, which is better than the few bytes it had before. Obviously, this doesn’t even come remotely close to the juggernauts of websites that exist out there today, however it would still be a part of the 1MB club [5]. Also, what if instead of 10 concurrent users, we go straight to 100 users:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>siege <span class="nt">-t</span> 1m <span class="nt">-c</span> 100 http://192.168.178.50
+</code></pre></div></div>
+
+<p>Results:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Transactions:		       45047 hits
+Availability:		      100.00 %
+Elapsed time:		       59.36 secs
+Data transferred:	      270.82 MB
+Response time:		        0.13 secs
+Transaction rate:	      758.88 trans/sec
+Throughput:		        4.56 MB/sec
+Concurrency:		       99.07
+Successful transactions:       45047
+Failed transactions:	           0
+Longest transaction:	       14.72
+Shortest transaction:	        0.01
+</code></pre></div></div>
+
+<p>And what do you know? It actually did a remarkable job. The CPU peaked at ~68% this time around and the memory use only got to ~109Mb. The longest transaction was 14.72 seconds, which is not the best, but handling ~100 concurrent requests, without blowing a fuse is pretty incredible.</p>
+
+<p>Now, to stay true to the “What if?” nature of this article, what if we add even more power?</p>
+
+<p><img src="/img/5/4.gif" alt="spongebob" /></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>siege <span class="nt">-t</span> 1m <span class="nt">-c</span> 1000 http://192.168.178.50
+</code></pre></div></div>
+
+<p>Result:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Transactions:		       46972 hits
+Availability:		       99.99 %
+Elapsed time:		       59.49 secs
+Data transferred:	      282.39 MB
+Response time:		        0.94 secs
+Transaction rate:	      789.58 trans/sec
+Throughput:		        4.75 MB/sec
+Concurrency:		      745.12
+Successful transactions:       46972
+Failed transactions:	           7
+Longest transaction:	       57.70
+Shortest transaction:	        0.01
+</code></pre></div></div>
+
+<p>At a 1000 concurrent connections it finally starts to croak a little, and the CPU peaked at ~70% which is still not the full 99% I was expecting it to go for. Busybox probably starts to back-paddle quite a bunch, resulting in the longest transaction being 57.70s, and some of the siege clients raised connection timeouts:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[alert] socket: select and discovered it's not ready sock.c:384: Connection timed out
+[alert] socket: read check timed out(30) sock.c:273: Connection timed out
+</code></pre></div></div>
+
+<p>.. but 99.99% availability is insane on an old Raspberry Pi B+ with ~745 concurrent users.</p>
+
+<h2 id="questions">Questions</h2>
+
+<p>Obviously this raises a bunch of questions in my mind, and I’ll list them from most pressing to least pressing:</p>
+
+<ul>
+  <li>Could I self-host this blog on this Raspberry Pi, and escape the clutches of Github pages?</li>
+  <li>How would Apache/nginx/etc. compare to Busybox?</li>
+  <li>Would an SSL certificate reduce the performance?</li>
+  <li>What if you hook the Raspberry Pi up to a solar panel and a battery, could you make it a properly green server like all the other cool kids are doing? [6]</li>
+  <li>What about 10.000 concurrent clients?</li>
+</ul>
+
+<h3 id="sources">Sources</h3>
+
+<ol>
+  <li><a href="http://tinycorelinux.net/ports.html#piCore">piCore</a></li>
+  <li><a href="https://www.petenetlive.com/kb/article/0001697">Tiny Core Linux - Busybox</a></li>
+  <li><a href="https://ubuntu.com/download/server">Ubuntu server</a></li>
+  <li><a href="https://www.joedog.org/siege-home/">Siege</a></li>
+  <li><a href="https://github.com/bradleytaunt/1mb-club">1MB club</a></li>
+  <li><a href="https://solar.dri.es/">Solar website</a></li>
+</ol>
+
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Oct 08, 2025 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2025-10-08-how-tiny-can-you-make-a-website.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

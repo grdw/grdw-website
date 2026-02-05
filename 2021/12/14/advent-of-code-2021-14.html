@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Advent of code 2021: Day 14
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Advent of code 2021: Day 14"/>
+    
+    
+    <meta name="description" content="Part 1
+My submarine goes deeper and deeper, and I need to reinforce the structure of the submarine with a polymer. Luckily enough, I have polymerization equipment on board, so I can make some good and sturdy polymers. There’s a template I can use, of which an example looks like this:
+
+"/>
+    <meta name="og:description" content="Part 1
+My submarine goes deeper and deeper, and I need to reinforce the structure of the submarine with a polymer. Luckily enough, I have polymerization equipment on board, so I can make some good and sturdy polymers. There’s a template I can use, of which an example looks like this:
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Advent of code 2021: Day 14
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+  <p>
+  This article is part of a series where I'll be diving head first into the <a href="https://adventofcode.com/2021">Advent of code 2021</a>. I'll be documenting the challenge of solving such a puzzle and how I got to the answer. I want to prefix this by stating that I can't cheat for any of these challenges; with that, I mean I can't look up any other implementations online.
+</p>
+
+<p>
+  In this article I'll be solving:
+  <a target="_blank" href="https://adventofcode.com/2021/day/14">Advent of code 2021: Day #14</a>.
+</p>
+
+
+
+<h3 id="part-1">Part 1</h3>
+<p>My submarine goes deeper and deeper, and I need to reinforce the structure of the submarine with a polymer. Luckily enough, I have polymerization equipment on board, so I can make some good and sturdy polymers. There’s a template I can use, of which an example looks like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>NNCB
+
+CH -&gt; B
+HH -&gt; N
+CB -&gt; H
+NH -&gt; C
+HB -&gt; C
+HC -&gt; B
+HN -&gt; C
+NN -&gt; C
+BH -&gt; H
+NC -&gt; B
+NB -&gt; B
+BN -&gt; B
+BB -&gt; N
+BC -&gt; B
+CC -&gt; N
+CN -&gt; C
+</code></pre></div></div>
+
+<p>The template value is at the top (<code class="language-plaintext highlighter-rouge">NNCB</code>) and the values below indicate which characters can be put in between two consecutive characters. An example: <code class="language-plaintext highlighter-rouge">NNCB</code> has three, two consecutive pairs:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>NN
+NC
+CB
+</code></pre></div></div>
+
+<p>All three are in the polymer list and return <code class="language-plaintext highlighter-rouge">C</code>, <code class="language-plaintext highlighter-rouge">B</code> and <code class="language-plaintext highlighter-rouge">H</code>. The final resulting string should look like:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>NCNBCHB
+ ^ ^ ^
+ 1 2 3
+</code></pre></div></div>
+
+<p>With this new string, you can do the same trick again. The puzzle specifies that after 10 of these cycles, you’ll get a string where the following characters counts are supposed to be true:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>B 1749
+C 298
+H 161
+N 865
+</code></pre></div></div>
+
+<p>If you take the highest value (<code class="language-plaintext highlighter-rouge">B</code>) and reduce the lowest value (<code class="language-plaintext highlighter-rouge">H</code>), you’ll get a number, what is that number?</p>
+
+<p>The first step I took was writing a bit of code to take care of the simultaneous insert that happens at each cycle:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">parse</span><span class="p">(</span><span class="n">template</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="nb">String</span><span class="p">,</span> <span class="n">rules</span><span class="p">:</span> <span class="o">&amp;</span><span class="n">HashMap</span><span class="o">&lt;&amp;</span><span class="nb">str</span><span class="p">,</span> <span class="nb">char</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">insertions</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">template</span><span class="nf">.len</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">key</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">template</span><span class="p">[</span><span class="n">i</span><span class="o">..</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">];</span>
+
+        <span class="k">match</span> <span class="n">rules</span><span class="nf">.get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nf">Some</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="n">insertions</span><span class="nf">.insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">c</span><span class="p">)),</span>
+            <span class="nb">None</span> <span class="k">=&gt;</span> <span class="p">()</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">in</span> <span class="n">insertions</span> <span class="p">{</span>
+        <span class="n">template</span><span class="nf">.insert</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="o">*</span><span class="n">c</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The next bit of code was to count the unique characters in said string and return the difference between the highest and lowest character count value:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">quantify</span><span class="p">(</span><span class="n">template</span><span class="p">:</span> <span class="nb">String</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">usize</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">counts</span> <span class="o">=</span> <span class="nn">HashMap</span><span class="p">::</span><span class="nf">new</span><span class="p">();</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="k">in</span> <span class="n">template</span><span class="nf">.chars</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">p</span> <span class="o">=</span> <span class="n">counts</span><span class="nf">.entry</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="nf">.or_insert</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+        <span class="o">*</span><span class="n">p</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="p">}</span>
+
+    <span class="k">let</span> <span class="n">min</span> <span class="o">=</span> <span class="n">counts</span><span class="nf">.values</span><span class="p">()</span><span class="nf">.min</span><span class="p">()</span><span class="nf">.unwrap</span><span class="p">();</span>
+    <span class="k">let</span> <span class="n">max</span> <span class="o">=</span> <span class="n">counts</span><span class="nf">.values</span><span class="p">()</span><span class="nf">.max</span><span class="p">()</span><span class="nf">.unwrap</span><span class="p">();</span>
+
+    <span class="n">max</span> <span class="o">-</span> <span class="n">min</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>To execute this code I wrote:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="k">mut</span> <span class="n">start</span> <span class="o">=</span> <span class="nn">String</span><span class="p">::</span><span class="nf">from</span><span class="p">(</span><span class="s">"NNCB"</span><span class="p">);</span>
+<span class="k">let</span> <span class="n">parse_rules</span> <span class="o">=</span> <span class="nn">HashMap</span><span class="p">::</span><span class="nf">from</span><span class="p">([</span>
+    <span class="p">(</span><span class="s">"CH"</span><span class="p">,</span> <span class="sc">'B'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"HH"</span><span class="p">,</span> <span class="sc">'N'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"CB"</span><span class="p">,</span> <span class="sc">'H'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"NH"</span><span class="p">,</span> <span class="sc">'C'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"HB"</span><span class="p">,</span> <span class="sc">'C'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"HC"</span><span class="p">,</span> <span class="sc">'B'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"HN"</span><span class="p">,</span> <span class="sc">'C'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"NN"</span><span class="p">,</span> <span class="sc">'C'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"BH"</span><span class="p">,</span> <span class="sc">'H'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"NC"</span><span class="p">,</span> <span class="sc">'B'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"NB"</span><span class="p">,</span> <span class="sc">'B'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"BN"</span><span class="p">,</span> <span class="sc">'B'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"BB"</span><span class="p">,</span> <span class="sc">'N'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"BC"</span><span class="p">,</span> <span class="sc">'B'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"CC"</span><span class="p">,</span> <span class="sc">'N'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s">"CN"</span><span class="p">,</span> <span class="sc">'C'</span><span class="p">)</span>
+<span class="p">]);</span>
+<span class="k">for</span> <span class="n">_</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="mi">10</span> <span class="p">{</span>
+    <span class="nf">parse</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="n">start</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">parse_rules</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nd">assert_eq!</span><span class="p">(</span><span class="n">start</span><span class="nf">.len</span><span class="p">(),</span> <span class="mi">3073</span><span class="p">);</span>
+<span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">quantify</span><span class="p">(</span><span class="n">start</span><span class="p">),</span> <span class="mi">1588</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>For part 1 this works! Solved.</p>
+
+<h3 id="part-2">Part 2</h3>
+<p>In the second part, it turns out that the polymer wasn’t sturdy enough after 10 steps. I should repeat the cycle 40 times to make it really sturdy. The same question as part 1, what is the resulting difference between the highest and lowest value? The problem with running the code for part 1 for 40 cycles is that the string will get 2<sup>40</sup> big. There’s no way I have that much memory, and Rust (or any other programming language) will throw a tantrum pretty badly. We have to scrap the code from part 1 and come up with something smarter.</p>
+
+<p>The way I wrote this down on paper was like this:</p>
+
+<ol>
+  <li>Make a hash of all possible rules as keys with a starting value of 0.</li>
+  <li>Take the initial template and add 1 to each consecutive two character slice. In our example, that would be (<code class="language-plaintext highlighter-rouge">NN NC CB</code>).</li>
+  <li>Initialize an empty hash, which counts as the previous iteration of the hash I created at step 1.</li>
+  <li>Make a loop that goes from 0 till the amount of cycles (-1).</li>
+  <li>Each cycle, check the differences between the empty hash from step 3 with the hash from step 1 and add the differences into a separate hash (the code will explain it hopefully).</li>
+  <li>Clone the hash from step 1 in its current state and assign it to the hash from step 3.</li>
+  <li>Take the hash from step 5 and add the differences to the hash from step 1.</li>
+  <li>After the loop has finished, it’s time to count how many rules you’ve touched and therefor how many characters you would have inserted. Oh, and also don’t forget to add the original characters of the template you started out with.</li>
+</ol>
+
+<p>In code this goes something like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">parse</span><span class="p">(</span><span class="n">template</span><span class="p">:</span> <span class="o">&amp;</span><span class="nb">String</span><span class="p">,</span>
+    <span class="n">rules</span><span class="p">:</span> <span class="o">&amp;</span><span class="n">HashMap</span><span class="o">&lt;&amp;</span><span class="nb">str</span><span class="p">,</span> <span class="nb">char</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="n">count</span><span class="p">:</span> <span class="nb">usize</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u128</span> <span class="p">{</span>
+
+    <span class="k">let</span> <span class="n">keys</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;&amp;&amp;</span><span class="nb">str</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">rules</span><span class="nf">.keys</span><span class="p">()</span><span class="nf">.collect</span><span class="p">();</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">cycle_counts</span><span class="p">:</span> <span class="n">HashMap</span><span class="o">&lt;&amp;</span><span class="nb">str</span><span class="p">,</span> <span class="nb">u128</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nn">HashMap</span><span class="p">::</span><span class="nf">new</span><span class="p">();</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">prev_counts</span><span class="p">:</span> <span class="n">HashMap</span><span class="o">&lt;&amp;</span><span class="nb">str</span><span class="p">,</span> <span class="nb">u128</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nn">HashMap</span><span class="p">::</span><span class="nf">new</span><span class="p">();</span>
+
+    <span class="c1">// Initialize the HashMap with values of 0</span>
+    <span class="c1">// for each rule key.</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="k">in</span> <span class="o">&amp;</span><span class="n">keys</span> <span class="p">{</span>
+        <span class="n">cycle_counts</span><span class="nf">.insert</span><span class="p">(</span><span class="o">*</span><span class="n">key</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="c1">// Set some of the initial rule keys to 1</span>
+    <span class="c1">// Things we're going to touch.</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">template</span><span class="nf">.len</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">key</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">template</span><span class="p">[</span><span class="n">i</span><span class="o">..</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">];</span>
+
+        <span class="k">if</span> <span class="k">let</span> <span class="nf">Some</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">=</span> <span class="n">cycle_counts</span><span class="nf">.get_mut</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="o">*</span><span class="n">p</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// Because we have done the setup step already in the loop</span>
+    <span class="c1">// above, we can skip one cycle.</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">count</span><span class="o">-</span><span class="mi">1</span> <span class="p">{</span>
+        <span class="c1">// The next part is where we create a HashMap to</span>
+        <span class="c1">// resolve the differences between the current</span>
+        <span class="c1">// cycle and the previous cycle.</span>
+        <span class="k">let</span> <span class="k">mut</span> <span class="n">diff</span> <span class="o">=</span> <span class="nn">HashMap</span><span class="p">::</span><span class="nf">new</span><span class="p">();</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">keys</span><span class="nf">.len</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">k</span> <span class="o">=</span> <span class="n">keys</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+            <span class="k">let</span> <span class="n">v</span> <span class="o">=</span> <span class="n">cycle_counts</span><span class="nf">.get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="nf">.unwrap_or</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">0</span><span class="p">);</span>
+            <span class="k">let</span> <span class="n">prev_v</span> <span class="o">=</span> <span class="n">prev_counts</span><span class="nf">.get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="nf">.unwrap_or</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">0</span><span class="p">);</span>
+
+            <span class="k">if</span> <span class="n">v</span> <span class="o">&gt;</span> <span class="n">prev_v</span> <span class="p">{</span>
+                <span class="n">diff</span><span class="nf">.insert</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="o">-</span> <span class="n">prev_v</span><span class="p">);</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+
+        <span class="n">prev_counts</span> <span class="o">=</span> <span class="n">cycle_counts</span><span class="nf">.clone</span><span class="p">();</span>
+
+        <span class="c1">// Each difference we've spotted in the step above we should</span>
+        <span class="c1">// attend to and add on top of the newly formed rules:</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">in</span> <span class="o">&amp;</span><span class="n">diff</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">p</span> <span class="o">=</span> <span class="n">rules</span><span class="nf">.get</span><span class="p">(</span><span class="o">&amp;</span><span class="n">k</span> <span class="k">as</span> <span class="o">&amp;</span><span class="nb">str</span><span class="p">)</span><span class="nf">.unwrap</span><span class="p">();</span>
+            <span class="k">let</span> <span class="n">l</span> <span class="o">=</span> <span class="nd">format!</span><span class="p">(</span><span class="s">"{}{}"</span><span class="p">,</span> <span class="n">k</span><span class="nf">.chars</span><span class="p">()</span><span class="nf">.nth</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="nf">.unwrap</span><span class="p">(),</span> <span class="n">p</span><span class="p">);</span>
+            <span class="k">let</span> <span class="n">r</span> <span class="o">=</span> <span class="nd">format!</span><span class="p">(</span><span class="s">"{}{}"</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="nf">.chars</span><span class="p">()</span><span class="nf">.nth</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="nf">.unwrap</span><span class="p">());</span>
+
+            <span class="k">if</span> <span class="k">let</span> <span class="nf">Some</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">=</span> <span class="n">cycle_counts</span><span class="nf">.get_mut</span><span class="p">(</span><span class="o">&amp;</span><span class="n">l</span> <span class="k">as</span> <span class="o">&amp;</span><span class="nb">str</span><span class="p">)</span> <span class="p">{</span>
+                <span class="o">*</span><span class="n">p</span> <span class="o">+=</span> <span class="n">v</span>
+            <span class="p">}</span>
+
+            <span class="k">if</span> <span class="k">let</span> <span class="nf">Some</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">=</span> <span class="n">cycle_counts</span><span class="nf">.get_mut</span><span class="p">(</span><span class="o">&amp;</span><span class="n">r</span> <span class="k">as</span> <span class="o">&amp;</span><span class="nb">str</span><span class="p">)</span> <span class="p">{</span>
+                <span class="o">*</span><span class="n">p</span> <span class="o">+=</span> <span class="n">v</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">counts</span><span class="p">:</span> <span class="n">HashMap</span><span class="o">&lt;</span><span class="nb">char</span><span class="p">,</span> <span class="nb">u128</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nn">HashMap</span><span class="p">::</span><span class="nf">new</span><span class="p">();</span>
+    <span class="c1">// Count the initial characters of "template"</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="k">in</span> <span class="n">template</span><span class="nf">.chars</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">p</span> <span class="o">=</span> <span class="n">counts</span><span class="nf">.entry</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="nf">.or_insert</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+        <span class="o">*</span><span class="n">p</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="p">}</span>
+
+    <span class="c1">// All the code below does is add the amount of times</span>
+    <span class="c1">// I hit rule "XY" and count which character receives which</span>
+    <span class="c1">// amount (if I were to add them).</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">in</span> <span class="o">&amp;</span><span class="n">cycle_counts</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="k">let</span> <span class="nf">Some</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">=</span> <span class="n">rules</span><span class="nf">.get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">p</span> <span class="o">=</span> <span class="n">counts</span><span class="nf">.entry</span><span class="p">(</span><span class="o">*</span><span class="n">c</span><span class="p">)</span><span class="nf">.or_insert</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+            <span class="o">*</span><span class="n">p</span> <span class="o">+=</span> <span class="n">v</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">let</span> <span class="n">min</span> <span class="o">=</span> <span class="n">counts</span><span class="nf">.values</span><span class="p">()</span><span class="nf">.min</span><span class="p">()</span><span class="nf">.unwrap</span><span class="p">();</span>
+    <span class="k">let</span> <span class="n">max</span> <span class="o">=</span> <span class="n">counts</span><span class="nf">.values</span><span class="p">()</span><span class="nf">.max</span><span class="p">()</span><span class="nf">.unwrap</span><span class="p">();</span>
+
+    <span class="n">max</span> <span class="o">-</span> <span class="n">min</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>It works! However, I was fighting a lot with <code class="language-plaintext highlighter-rouge">HashMap</code> and annoying <code class="language-plaintext highlighter-rouge">Borrow</code> errors [1] more than I was fighting with thinking about it. I’m still thinking if this can be done a bit nicer, and I might come back to this code to improve upon it.</p>
+
+<hr />
+
+<h3 id="improvements">Improvements</h3>
+
+<p>I fiddled with the code a bit more, and figured that instead of using a <code class="language-plaintext highlighter-rouge">HashMap</code>, I can equally use two arrays to differentiate between cycles. Another thing I improved upon is splitting the giant method into two. Overall, it’s a lot nicer to look at <a href="https://github.com/grdw/aoc2021/compare/ad7181567963de64a944e633e2ea35458df7efe6...eea6960f6e2ddaffe692e1043d30683999ed251b">currently</a>.</p>
+
+<h3 id="sources">Sources</h3>
+
+<p>[1] <a href="https://stackoverflow.com/questions/65549983/trait-borrowstring-is-not-implemented-for-str">Trait <code class="language-plaintext highlighter-rouge">Borrow&lt;String&gt;</code> is not implemented for <code class="language-plaintext highlighter-rouge">&amp;str</code></a></p>
+
+
+
+  
+
+
+
+<div class="complexity"><a class="complexity-1" href="/2021/12/17/advent-of-code-2021-17.html">17</a><a class="complexity-4" href="/2021/12/16/advent-of-code-2021-16.html">16</a><a class="complexity-3" href="/2021/12/15/advent-of-code-2021-15.html">15</a><a class="complexity-2" href="/2021/12/14/advent-of-code-2021-14.html">14</a><a class="complexity-1" href="/2021/12/13/advent-of-code-2021-13.html">13</a><a class="complexity-3" href="/2021/12/12/advent-of-code-2021-12.html">12</a><a class="complexity-2" href="/2021/12/11/advent-of-code-2021-11.html">11</a><a class="complexity-1" href="/2021/12/10/advent-of-code-2021-10.html">10</a><a class="complexity-2" href="/2021/12/09/advent-of-code-2021-9.html">9</a><a class="complexity-3" href="/2021/12/08/advent-of-code-2021-8.html">8</a><a class="complexity-1" href="/2021/12/07/advent-of-code-2021-7.html">7</a><a class="complexity-5" href="/2021/12/06/advent-of-code-2021-6.html">6</a><a class="complexity-1" href="/2021/12/05/advent-of-code-2021-5.html">5</a><a class="complexity-1" href="/2021/12/04/advent-of-code-2021-4.html">4</a><a class="complexity-2" href="/2021/12/03/advent-of-code-2021-3.html">3</a><a class="complexity-1" href="/2021/12/02/advent-of-code-2021-2.html">2</a><a class="complexity-1" href="/2021/12/01/advent-of-code-2021-1.html">1</a></div>
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Dec 14, 2021 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2021-12-14-advent-of-code-2021-14.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

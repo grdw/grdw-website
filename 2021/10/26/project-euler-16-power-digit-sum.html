@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Project Euler #16: Power digit sum
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Project Euler #16: Power digit sum"/>
+    
+    
+    <meta name="description" content="Introduction
+2^16 = 32768. Summing up all individual digits (3 + 2 + 7 + 6 + 8) results in 26. What is the sum of the digits to 2^1000?
+
+"/>
+    <meta name="og:description" content="Introduction
+2^16 = 32768. Summing up all individual digits (3 + 2 + 7 + 6 + 8) results in 26. What is the sum of the digits to 2^1000?
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Project Euler #16: Power digit sum
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+  <p>
+  This article is part of a series where I'll be diving head first into the <a href="https://projecteuler.net/archives">Project Euler puzzles</a>. I want to document the challenge of solving such a puzzle and how I got to the answer. I want to prefix this by stating that I can't cheat for any of these challenges; with that I mean I can't look up any other implementations online. After the implementation, I will validate the answer by using <a href="https://github.com/nayuki/Project-Euler-solutions/blob/master/Answers.txt">this document</a> or a similar sheet.
+</p>
+
+<p>
+  In this article I'll be solving:
+  <a target="_blank" href="https://projecteuler.net/problem=16">Project Euler #16</a>.
+</p>
+
+
+
+<h3 id="introduction">Introduction</h3>
+<p>2^16 = 32768. Summing up all individual digits (3 + 2 + 7 + 6 + 8) results in 26. What is the sum of the digits to 2^1000?</p>
+
+<p>In Ruby this answer is super easy to acquire:</p>
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">1000</span><span class="p">).</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">each_chars</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="o">&amp;</span><span class="ss">:to_i</span><span class="p">)</span> <span class="c1"># =&gt; 1366</span>
+</code></pre></div></div>
+
+<p>There’s probably a similar answer in Python I imagine. However, considering that I’m doing all these puzzles in Rust, I have to come up with something a bit more clever, knowing that Rust has no way to fit 2^1000 in any of its integers.</p>
+
+<h3 id="which-power-does-fit">Which power does fit?</h3>
+<p>In the previous puzzle I found out Rust has a <code class="language-plaintext highlighter-rouge">u128</code> type which has a max value of 2^128 - 1. This means I can represent 2^1000 as (2^100)^10. But how are we going to multiply these large numbers without overflowing? A way of doing this is by using a vector. Combining that knowledge with my knowledge from my primary school days I should be able to solve it.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Showing off my primary school knowledge:
+
+16 x 12
+-------
+10 x 10 = 100
+ 6 x 10 =  60
+10 x 2  =  20
+ 6 x 2  =  12
+         ----+
+          192
+</code></pre></div></div>
+
+<p>I’ll explain this program a little bit more in steps, but the way I approached it is like this:</p>
+
+<ol>
+  <li>First turn a number into a vector of it’s bases. So 16 f.e. becomes <code class="language-plaintext highlighter-rouge">[6, 1]</code>. The reason why it is reversed I’ll explain later.</li>
+  <li>Next up build a way to multiply these values.</li>
+  <li>Resolve the original puzzle.</li>
+</ol>
+
+<h3 id="step-1-converting-a-number-to-a-vector">Step 1: converting a number to a vector</h3>
+<p>For step 1 I wrote the following code:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">int_to_vec</span><span class="p">(</span><span class="k">mut</span> <span class="n">i</span><span class="p">:</span> <span class="nb">u128</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">r</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">n</span><span class="p">:</span> <span class="nb">u32</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">base</span> <span class="o">=</span> <span class="mi">10_u128</span><span class="nf">.pow</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+        <span class="k">let</span> <span class="n">res</span> <span class="o">=</span> <span class="n">i</span> <span class="o">%</span> <span class="n">base</span><span class="p">;</span>
+        <span class="n">r</span><span class="nf">.push</span><span class="p">((</span><span class="n">res</span> <span class="o">/</span> <span class="p">(</span><span class="n">base</span> <span class="o">/</span> <span class="mi">10</span><span class="p">))</span> <span class="k">as</span> <span class="nb">u8</span><span class="p">);</span>
+        <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="n">i</span> <span class="o">-=</span> <span class="n">res</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="n">r</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_int_to_vec</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">]);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">128</span><span class="p">),</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Nothing to out of the ordinary. Take a large number and turn it into an array of its bases. The reason why the result is reversed, is because it’s easier to get to the base10 value by using the index of the vector.</p>
+
+<h3 id="step-2-multiplying-factors">Step 2: multiplying factors</h3>
+<p>The next step is writing code to multiply <code class="language-plaintext highlighter-rouge">[6, 1]</code> times <code class="language-plaintext highlighter-rouge">[2, 1]</code> or in normal human speak: 16 x 12. The full code goes something like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">use</span> <span class="nn">std</span><span class="p">::</span><span class="n">cmp</span><span class="p">;</span>
+
+<span class="k">fn</span> <span class="nf">multiply</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">result</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+
+    <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="k">in</span> <span class="n">a</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">in</span> <span class="n">b</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="k">mut</span> <span class="n">total</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">];</span>
+            <span class="k">let</span> <span class="k">mut</span> <span class="n">mul_vec</span> <span class="o">=</span> <span class="nf">int_to_vec</span><span class="p">((</span><span class="n">x</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span> <span class="k">as</span> <span class="nb">u128</span><span class="p">);</span>
+
+            <span class="n">total</span><span class="nf">.append</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="n">mul_vec</span><span class="p">);</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">total</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">result</span>
+<span class="p">}</span>
+
+<span class="c1">// Takes two vectors and adds them to one another</span>
+<span class="k">fn</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">len</span><span class="p">:</span> <span class="nb">usize</span> <span class="o">=</span> <span class="nn">cmp</span><span class="p">::</span><span class="nf">max</span><span class="p">(</span><span class="n">a</span><span class="nf">.len</span><span class="p">(),</span> <span class="n">b</span><span class="nf">.len</span><span class="p">());</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">result</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">;</span> <span class="n">len</span><span class="p">];</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">len</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">a_val</span> <span class="o">=</span> <span class="n">a</span><span class="nf">.get</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="nf">.unwrap_or</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">0</span><span class="p">);</span>
+        <span class="k">let</span> <span class="n">b_val</span> <span class="o">=</span> <span class="n">b</span><span class="nf">.get</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="nf">.unwrap_or</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">0</span><span class="p">);</span>
+        <span class="k">let</span> <span class="n">total</span> <span class="o">=</span> <span class="nf">int_to_vec</span><span class="p">((</span><span class="n">a_val</span> <span class="o">+</span> <span class="n">b_val</span><span class="p">)</span> <span class="k">as</span> <span class="nb">u128</span><span class="p">);</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">in</span> <span class="n">total</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">k</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">;</span>
+
+            <span class="k">match</span> <span class="n">result</span><span class="nf">.get_mut</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">n</span> <span class="o">+=</span> <span class="n">t</span><span class="p">,</span>
+                <span class="nb">None</span> <span class="k">=&gt;</span> <span class="n">result</span><span class="nf">.insert</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="o">*</span><span class="n">t</span><span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">result</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_summing_arrays</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span>
+        <span class="nf">sum_arrays</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[],</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span>
+        <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+    <span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span>
+        <span class="nf">sum_arrays</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span>
+        <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span>
+        <span class="nf">sum_arrays</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span>
+        <span class="nd">vec!</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="p">);</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_summing_multiple_arrays</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">start</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">];</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]);</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]);</span>
+
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">]);</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_multiply</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span>
+        <span class="nf">multiply</span><span class="p">(</span>
+            <span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span>
+            <span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">28</span><span class="p">)</span>
+        <span class="p">),</span>
+        <span class="nd">vec!</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+    <span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>It might seem like a lot to sink your teeth in, but essentially what happens is this (f.e. with 16 x 12).</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>16 x 12
+
+16 to vec = [6,1]
+12 to vec = [2,1]
+
+Split it into:
+
+6 x 2     =&gt; 12 =&gt; [2, 1]
+6 x 1 (1) =&gt; 6  =&gt; [0, 6]
+1 x 2 (1) =&gt; 2  =&gt; [0, 2]
+1 x 1 (2) =&gt; 1  =&gt; [0, 0, 1]
+
+The only thing left to do is to sum those arrays
+much like in the primary school days:
+
+[2, 1] + [0, 6] = [2, 7]
+[2, 7] + [0, 2] = [2, 9]
+[2, 9] + [0, 0, 1] = [2, 9, 1] =&gt; 192
+</code></pre></div></div>
+
+<p>There’s some trickery required with summing values in arrays this way. Namely if two values have a remainder. I solved it by reusing <code class="language-plaintext highlighter-rouge">int_to_vec()</code> again and adding that array on top of the other. I know the max value will be <code class="language-plaintext highlighter-rouge">9 + 9 = 18</code> so I do see a potential area of improvement.</p>
+
+<h3 id="step-3-actually-resolving-problem-16">Step 3: Actually resolving problem 16</h3>
+<p>Using <code class="language-plaintext highlighter-rouge">int_to_vec()</code> and <code class="language-plaintext highlighter-rouge">multiply()</code> from the previous code I can resolve the puzzle like such:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">problem_16</span><span class="p">(</span><span class="n">power</span><span class="p">:</span> <span class="nb">u32</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u16</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">result</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+    <span class="k">let</span> <span class="n">max_power</span> <span class="o">=</span> <span class="mi">100</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">cycles</span> <span class="o">=</span> <span class="n">power</span> <span class="o">/</span> <span class="n">max_power</span><span class="p">;</span>
+    <span class="k">let</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">power</span> <span class="o">%</span> <span class="n">max_power</span><span class="p">;</span>
+
+    <span class="k">while</span> <span class="n">cycles</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nf">multiply</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">2_u128</span><span class="nf">.pow</span><span class="p">(</span><span class="n">max_power</span><span class="p">)));</span>
+        <span class="n">cycles</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="n">rest</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nf">multiply</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">2_u128</span><span class="nf">.pow</span><span class="p">(</span><span class="n">rest</span><span class="p">)));</span>
+    <span class="p">}</span>
+
+    <span class="n">result</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.fold</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">|</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">|</span> <span class="n">t</span> <span class="o">+</span> <span class="o">*</span><span class="n">x</span> <span class="k">as</span> <span class="nb">u16</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_problem_16</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_16</span><span class="p">(</span><span class="mi">15</span><span class="p">),</span> <span class="mi">26</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_16</span><span class="p">(</span><span class="mi">115</span><span class="p">),</span> <span class="mi">164</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_16</span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span> <span class="mi">1366</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>It is not the fastest code in the world but it does result in the correct answer!</p>
+
+<h3 id="the-clean-up">The clean up</h3>
+<p>I’m not going to lie but the code parts that make up this puzzle look pretty rough. Let’s start cleaning it up now that we have a working solution. Let’s start with this method:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">int_to_vec</span><span class="p">(</span><span class="k">mut</span> <span class="n">i</span><span class="p">:</span> <span class="nb">u128</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">r</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">n</span><span class="p">:</span> <span class="nb">u32</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">base</span> <span class="o">=</span> <span class="mi">10_u128</span><span class="nf">.pow</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+        <span class="k">let</span> <span class="n">res</span> <span class="o">=</span> <span class="n">i</span> <span class="o">%</span> <span class="n">base</span><span class="p">;</span>
+        <span class="n">r</span><span class="nf">.push</span><span class="p">((</span><span class="n">res</span> <span class="o">/</span> <span class="p">(</span><span class="n">base</span> <span class="o">/</span> <span class="mi">10</span><span class="p">))</span> <span class="k">as</span> <span class="nb">u8</span><span class="p">);</span>
+        <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="n">i</span> <span class="o">-=</span> <span class="n">res</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="n">r</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>My first problem with this code is the naming. When I’m going a little fast I’ll always resort to the 26 variable names of the alphabet, however they are a bit semantically meaningless. Also the <code class="language-plaintext highlighter-rouge">.pow()</code> can be replaced by using <code class="language-plaintext highlighter-rouge">*= 10</code> instead. Now this method becomes:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">int_to_vec</span><span class="p">(</span><span class="k">mut</span> <span class="n">number</span><span class="p">:</span> <span class="nb">u128</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">result</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">tens</span><span class="p">:</span> <span class="nb">u128</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+
+    <span class="k">while</span> <span class="n">number</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">base</span> <span class="o">=</span> <span class="n">number</span> <span class="o">%</span> <span class="n">tens</span><span class="p">;</span>
+        <span class="n">result</span><span class="nf">.push</span><span class="p">((</span><span class="n">base</span> <span class="o">/</span> <span class="p">(</span><span class="n">tens</span> <span class="o">/</span> <span class="mi">10</span><span class="p">))</span> <span class="k">as</span> <span class="nb">u8</span><span class="p">);</span>
+
+        <span class="n">tens</span> <span class="o">*=</span> <span class="mi">10</span><span class="p">;</span>
+        <span class="n">number</span> <span class="o">-=</span> <span class="n">base</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="n">result</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>This is a bit nicer but I’m still not a fan of that double division happening on line 7. I don’t think I can fully resolve it so I’m going to leave it for what it is.</p>
+
+<p>Onward to <code class="language-plaintext highlighter-rouge">sum_arrays()</code>. Currently this is what it looks like:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Takes two vectors and adds them to one another</span>
+<span class="k">fn</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">len</span><span class="p">:</span> <span class="nb">usize</span> <span class="o">=</span> <span class="nn">cmp</span><span class="p">::</span><span class="nf">max</span><span class="p">(</span><span class="n">a</span><span class="nf">.len</span><span class="p">(),</span> <span class="n">b</span><span class="nf">.len</span><span class="p">());</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">result</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">;</span> <span class="n">len</span><span class="p">];</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">len</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">a_val</span> <span class="o">=</span> <span class="n">a</span><span class="nf">.get</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="nf">.unwrap_or</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">0</span><span class="p">);</span>
+        <span class="k">let</span> <span class="n">b_val</span> <span class="o">=</span> <span class="n">b</span><span class="nf">.get</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="nf">.unwrap_or</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">0</span><span class="p">);</span>
+        <span class="k">let</span> <span class="n">total</span> <span class="o">=</span> <span class="nf">int_to_vec</span><span class="p">((</span><span class="n">a_val</span> <span class="o">+</span> <span class="n">b_val</span><span class="p">)</span> <span class="k">as</span> <span class="nb">u128</span><span class="p">);</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">in</span> <span class="n">total</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">k</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">;</span>
+
+            <span class="k">match</span> <span class="n">result</span><span class="nf">.get_mut</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">n</span> <span class="o">+=</span> <span class="n">t</span><span class="p">,</span>
+                <span class="nb">None</span> <span class="k">=&gt;</span> <span class="n">result</span><span class="nf">.insert</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="o">*</span><span class="n">t</span><span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">result</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_summing_arrays</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">sum_arrays</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[],</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">sum_arrays</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">sum_arrays</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">1</span><span class="p">]);</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_summing_multiple_arrays</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">start</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">];</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]);</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]);</span>
+
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">]);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>What I don’t like about this is the <code class="language-plaintext highlighter-rouge">cmp::max()</code> trickery at the top of this method. Ideally I want some sort of <code class="language-plaintext highlighter-rouge">zip()</code>-method, to zip the iterator of the first vector <code class="language-plaintext highlighter-rouge">a</code> to the other vector <code class="language-plaintext highlighter-rouge">b</code>. However <code class="language-plaintext highlighter-rouge">zip()</code> in Rust is based on the smallest vector, which is a bit of an issue when one of your vectors is empty. The thing I stole of Stackoverflow [1] is using a <code class="language-plaintext highlighter-rouge">loop</code> and keep on calling <code class="language-plaintext highlighter-rouge">next()</code> on both iterators and only stop when both return <code class="language-plaintext highlighter-rouge">None</code>. After implementing, the code now looks like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">result</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">index</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">a_iter</span> <span class="o">=</span> <span class="n">a</span><span class="nf">.iter</span><span class="p">();</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">b_iter</span> <span class="o">=</span> <span class="n">b</span><span class="nf">.iter</span><span class="p">();</span>
+
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">total</span> <span class="o">=</span> <span class="k">match</span> <span class="p">(</span><span class="n">a_iter</span><span class="nf">.next</span><span class="p">(),</span> <span class="n">b_iter</span><span class="nf">.next</span><span class="p">())</span> <span class="p">{</span>
+            <span class="p">(</span><span class="nf">Some</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nf">Some</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="o">*</span><span class="n">y</span><span class="p">,</span>
+            <span class="p">(</span><span class="nf">Some</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">None</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">x</span><span class="p">,</span>
+            <span class="p">(</span><span class="nb">None</span><span class="p">,</span> <span class="nf">Some</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">y</span><span class="p">,</span>
+            <span class="p">(</span><span class="nb">None</span><span class="p">,</span> <span class="nb">None</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="k">break</span>
+        <span class="p">};</span>
+
+        <span class="k">if</span> <span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">total</span> <span class="o">=</span> <span class="nf">int_to_vec</span><span class="p">(</span><span class="n">total</span> <span class="k">as</span> <span class="nb">u128</span><span class="p">);</span>
+
+            <span class="k">for</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">in</span> <span class="n">total</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+                <span class="k">let</span> <span class="n">k</span> <span class="o">=</span> <span class="n">index</span> <span class="o">+</span> <span class="n">j</span><span class="p">;</span>
+
+                <span class="k">match</span> <span class="n">result</span><span class="nf">.get_mut</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">n</span> <span class="o">+=</span> <span class="n">t</span><span class="p">,</span>
+                    <span class="nb">None</span> <span class="k">=&gt;</span> <span class="n">result</span><span class="nf">.insert</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="o">*</span><span class="n">t</span><span class="p">)</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="n">result</span><span class="nf">.push</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="n">result</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>I know what you are thinking: “yikes, this method is almost 25% larger than the previous”, and you’d be right. Let’s make it even worse:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">result</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">totals</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">a_iter</span> <span class="o">=</span> <span class="n">a</span><span class="nf">.iter</span><span class="p">();</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">b_iter</span> <span class="o">=</span> <span class="n">b</span><span class="nf">.iter</span><span class="p">();</span>
+
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">total</span> <span class="o">=</span> <span class="k">match</span> <span class="p">(</span><span class="n">a_iter</span><span class="nf">.next</span><span class="p">(),</span> <span class="n">b_iter</span><span class="nf">.next</span><span class="p">())</span> <span class="p">{</span>
+            <span class="p">(</span><span class="nf">Some</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nf">Some</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="o">*</span><span class="n">y</span><span class="p">,</span>
+            <span class="p">(</span><span class="nf">Some</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">None</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">x</span><span class="p">,</span>
+            <span class="p">(</span><span class="nb">None</span><span class="p">,</span> <span class="nf">Some</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">y</span><span class="p">,</span>
+            <span class="p">(</span><span class="nb">None</span><span class="p">,</span> <span class="nb">None</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="k">break</span>
+        <span class="p">};</span>
+
+        <span class="n">totals</span><span class="nf">.push</span><span class="p">(</span><span class="n">total</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">for</span> <span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span> <span class="k">in</span> <span class="n">totals</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="o">*</span><span class="n">total</span> <span class="o">==</span> <span class="mi">0</span> <span class="p">{</span>
+            <span class="n">result</span><span class="nf">.push</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+            <span class="k">continue</span>
+        <span class="p">}</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">in</span> <span class="nf">int_to_vec</span><span class="p">(</span><span class="o">*</span><span class="n">total</span> <span class="k">as</span> <span class="nb">u128</span><span class="p">)</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">k</span> <span class="o">=</span> <span class="n">index</span> <span class="o">+</span> <span class="n">j</span><span class="p">;</span>
+
+            <span class="k">match</span> <span class="n">result</span><span class="nf">.get_mut</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">n</span> <span class="o">+=</span> <span class="n">t</span><span class="p">,</span>
+                <span class="nb">None</span> <span class="k">=&gt;</span> <span class="n">result</span><span class="nf">.push</span><span class="p">(</span><span class="o">*</span><span class="n">t</span><span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">result</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The code above technically still works but it does help me understand a lot more of the magic behind the first implementation. <code class="language-plaintext highlighter-rouge">totals</code> now contains all the “zipped” data from both arrays. Now some values in <code class="language-plaintext highlighter-rouge">totals</code> can be bigger than 9, which we call a remainder. These values have to shift one spot. However knowing that the maximum value is 18 (9 + 9) and the first digit always being 1, we can make the code look like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span> <span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span> <span class="k">in</span> <span class="n">totals</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="o">*</span><span class="n">total</span> <span class="o">&gt;</span> <span class="mi">9</span> <span class="p">{</span>
+        <span class="k">match</span> <span class="n">result</span><span class="nf">.get_mut</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">n</span> <span class="o">+=</span> <span class="p">(</span><span class="o">*</span><span class="n">total</span> <span class="o">%</span> <span class="mi">10</span><span class="p">),</span>
+            <span class="nb">None</span> <span class="k">=&gt;</span> <span class="n">result</span><span class="nf">.push</span><span class="p">(</span><span class="o">*</span><span class="n">total</span> <span class="o">%</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="p">}</span>
+
+        <span class="k">match</span> <span class="n">result</span><span class="nf">.get_mut</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">n</span> <span class="o">+=</span> <span class="p">(</span><span class="n">total</span> <span class="o">/</span> <span class="mi">10</span><span class="p">),</span>
+            <span class="nb">None</span> <span class="k">=&gt;</span> <span class="n">result</span><span class="nf">.push</span><span class="p">(</span><span class="o">*</span><span class="n">total</span> <span class="o">/</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+        <span class="k">match</span> <span class="n">result</span><span class="nf">.get_mut</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">n</span> <span class="o">+=</span> <span class="n">total</span><span class="p">,</span>
+            <span class="nb">None</span> <span class="k">=&gt;</span> <span class="n">result</span><span class="nf">.push</span><span class="p">(</span><span class="o">*</span><span class="n">total</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>.. which simplified looks like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span> <span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span> <span class="k">in</span> <span class="n">totals</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="p">(</span><span class="n">div</span><span class="p">,</span> <span class="n">modulo</span><span class="p">)</span> <span class="o">=</span> <span class="p">(</span><span class="n">total</span> <span class="o">%</span> <span class="mi">10</span><span class="p">,</span> <span class="n">total</span> <span class="o">/</span> <span class="mi">10</span><span class="p">);</span>
+
+    <span class="k">match</span> <span class="n">result</span><span class="nf">.get_mut</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">n</span> <span class="o">+=</span> <span class="n">div</span><span class="p">,</span>
+        <span class="nb">None</span> <span class="k">=&gt;</span> <span class="n">result</span><span class="nf">.push</span><span class="p">(</span><span class="n">div</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="n">modulo</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="k">match</span> <span class="n">result</span><span class="nf">.get_mut</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">n</span> <span class="o">+=</span> <span class="n">modulo</span><span class="p">,</span>
+            <span class="nb">None</span> <span class="k">=&gt;</span> <span class="n">result</span><span class="nf">.push</span><span class="p">(</span><span class="n">modulo</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The next step is to separate the <code class="language-plaintext highlighter-rouge">divs</code> from the <code class="language-plaintext highlighter-rouge">mods</code>:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">divs</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">mods</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">a_iter</span> <span class="o">=</span> <span class="n">a</span><span class="nf">.iter</span><span class="p">();</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">b_iter</span> <span class="o">=</span> <span class="n">b</span><span class="nf">.iter</span><span class="p">();</span>
+
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">total</span> <span class="o">=</span> <span class="k">match</span> <span class="p">(</span><span class="n">a_iter</span><span class="nf">.next</span><span class="p">(),</span> <span class="n">b_iter</span><span class="nf">.next</span><span class="p">())</span> <span class="p">{</span>
+            <span class="p">(</span><span class="nf">Some</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nf">Some</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="o">*</span><span class="n">y</span><span class="p">,</span>
+            <span class="p">(</span><span class="nf">Some</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">None</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">x</span><span class="p">,</span>
+            <span class="p">(</span><span class="nb">None</span><span class="p">,</span> <span class="nf">Some</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">y</span><span class="p">,</span>
+            <span class="p">(</span><span class="nb">None</span><span class="p">,</span> <span class="nb">None</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="k">break</span>
+        <span class="p">};</span>
+
+        <span class="k">let</span> <span class="p">(</span><span class="n">div</span><span class="p">,</span> <span class="n">modulo</span><span class="p">)</span> <span class="o">=</span> <span class="p">(</span><span class="n">total</span> <span class="o">%</span> <span class="mi">10</span><span class="p">,</span> <span class="n">total</span> <span class="o">/</span> <span class="mi">10</span><span class="p">);</span>
+        <span class="n">divs</span><span class="nf">.push</span><span class="p">(</span><span class="n">div</span><span class="p">);</span>
+        <span class="n">mods</span><span class="nf">.push</span><span class="p">(</span><span class="n">modulo</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">for</span> <span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">modulo</span><span class="p">)</span> <span class="k">in</span> <span class="n">mods</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="o">*</span><span class="n">modulo</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+            <span class="k">match</span> <span class="n">divs</span><span class="nf">.get_mut</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">n</span> <span class="o">+=</span> <span class="n">modulo</span><span class="p">,</span>
+                <span class="nb">None</span> <span class="k">=&gt;</span> <span class="n">divs</span><span class="nf">.push</span><span class="p">(</span><span class="o">*</span><span class="n">modulo</span><span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">divs</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>To simplify this even further:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">divs</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">a_iter</span> <span class="o">=</span> <span class="n">a</span><span class="nf">.iter</span><span class="p">();</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">b_iter</span> <span class="o">=</span> <span class="n">b</span><span class="nf">.iter</span><span class="p">();</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">prev_mod</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">total</span> <span class="o">=</span> <span class="k">match</span> <span class="p">(</span><span class="n">a_iter</span><span class="nf">.next</span><span class="p">(),</span> <span class="n">b_iter</span><span class="nf">.next</span><span class="p">())</span> <span class="p">{</span>
+            <span class="p">(</span><span class="nf">Some</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nf">Some</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="o">*</span><span class="n">y</span><span class="p">,</span>
+            <span class="p">(</span><span class="nf">Some</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">None</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">x</span><span class="p">,</span>
+            <span class="p">(</span><span class="nb">None</span><span class="p">,</span> <span class="nf">Some</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">y</span><span class="p">,</span>
+            <span class="p">(</span><span class="nb">None</span><span class="p">,</span> <span class="nb">None</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="k">break</span>
+        <span class="p">};</span>
+
+        <span class="k">let</span> <span class="p">(</span><span class="n">div</span><span class="p">,</span> <span class="n">modulo</span><span class="p">)</span> <span class="o">=</span> <span class="p">(</span><span class="n">total</span> <span class="o">%</span> <span class="mi">10</span><span class="p">,</span> <span class="n">total</span> <span class="o">/</span> <span class="mi">10</span><span class="p">);</span>
+        <span class="n">divs</span><span class="nf">.push</span><span class="p">(</span><span class="n">div</span> <span class="o">+</span> <span class="n">prev_mod</span><span class="p">);</span>
+        <span class="n">prev_mod</span> <span class="o">=</span> <span class="n">modulo</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="n">prev_mod</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="n">divs</span><span class="nf">.push</span><span class="p">(</span><span class="n">prev_mod</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="n">divs</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>I’m satisfied with that function for now. I’m happy with the <code class="language-plaintext highlighter-rouge">multiply</code> method as it stands and the rest of the code. The full code I used is this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">const</span> <span class="n">MAX_POWER</span><span class="p">:</span> <span class="nb">u32</span> <span class="o">=</span> <span class="mi">100</span><span class="p">;</span>
+
+<span class="k">fn</span> <span class="nf">int_to_vec</span><span class="p">(</span><span class="k">mut</span> <span class="n">number</span><span class="p">:</span> <span class="nb">u128</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">result</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">tens</span><span class="p">:</span> <span class="nb">u128</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+
+    <span class="k">while</span> <span class="n">number</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">base</span> <span class="o">=</span> <span class="n">number</span> <span class="o">%</span> <span class="n">tens</span><span class="p">;</span>
+        <span class="n">result</span><span class="nf">.push</span><span class="p">((</span><span class="n">base</span> <span class="o">/</span> <span class="p">(</span><span class="n">tens</span> <span class="o">/</span> <span class="mi">10</span><span class="p">))</span> <span class="k">as</span> <span class="nb">u8</span><span class="p">);</span>
+
+        <span class="n">tens</span> <span class="o">*=</span> <span class="mi">10</span><span class="p">;</span>
+        <span class="n">number</span> <span class="o">-=</span> <span class="n">base</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="n">result</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_int_to_vec</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nd">vec!</span><span class="p">[]);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">]);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">128</span><span class="p">),</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="p">}</span>
+
+<span class="k">fn</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">divs</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">a_iter</span> <span class="o">=</span> <span class="n">a</span><span class="nf">.iter</span><span class="p">();</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">b_iter</span> <span class="o">=</span> <span class="n">b</span><span class="nf">.iter</span><span class="p">();</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">prev_mod</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">total</span> <span class="o">=</span> <span class="k">match</span> <span class="p">(</span><span class="n">a_iter</span><span class="nf">.next</span><span class="p">(),</span> <span class="n">b_iter</span><span class="nf">.next</span><span class="p">())</span> <span class="p">{</span>
+            <span class="p">(</span><span class="nf">Some</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nf">Some</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="o">*</span><span class="n">y</span><span class="p">,</span>
+            <span class="p">(</span><span class="nf">Some</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">None</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">x</span><span class="p">,</span>
+            <span class="p">(</span><span class="nb">None</span><span class="p">,</span> <span class="nf">Some</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">=&gt;</span> <span class="o">*</span><span class="n">y</span><span class="p">,</span>
+            <span class="p">(</span><span class="nb">None</span><span class="p">,</span> <span class="nb">None</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="k">break</span>
+        <span class="p">};</span>
+
+        <span class="k">let</span> <span class="p">(</span><span class="n">div</span><span class="p">,</span> <span class="n">modulo</span><span class="p">)</span> <span class="o">=</span> <span class="p">(</span><span class="n">total</span> <span class="o">%</span> <span class="mi">10</span><span class="p">,</span> <span class="n">total</span> <span class="o">/</span> <span class="mi">10</span><span class="p">);</span>
+        <span class="n">divs</span><span class="nf">.push</span><span class="p">(</span><span class="n">div</span> <span class="o">+</span> <span class="n">prev_mod</span><span class="p">);</span>
+        <span class="n">prev_mod</span> <span class="o">=</span> <span class="n">modulo</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="n">prev_mod</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="n">divs</span><span class="nf">.push</span><span class="p">(</span><span class="n">prev_mod</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="n">divs</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_summing_arrays</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// 0 + 80 = 80</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">sum_arrays</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[],</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]);</span>
+    <span class="c1">// 120 + 80 = 200</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">sum_arrays</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]);</span>
+    <span class="c1">// 92 + 80 = 271</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">sum_arrays</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">1</span><span class="p">]);</span>
+<span class="p">}</span><span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_summing_multiple_arrays</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">start</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">];</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]);</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]);</span>
+
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">]);</span>
+<span class="p">}</span>
+
+<span class="k">fn</span> <span class="nf">multiply</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">result</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+
+    <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="k">in</span> <span class="n">a</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">in</span> <span class="n">b</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="k">mut</span> <span class="n">total</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">];</span>
+            <span class="k">let</span> <span class="k">mut</span> <span class="n">mul_vec</span> <span class="o">=</span> <span class="nf">int_to_vec</span><span class="p">((</span><span class="n">x</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span> <span class="k">as</span> <span class="nb">u128</span><span class="p">);</span>
+
+            <span class="n">total</span><span class="nf">.append</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="n">mul_vec</span><span class="p">);</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="nf">sum_arrays</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">total</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">result</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_multiply</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span>
+        <span class="nf">multiply</span><span class="p">(</span>
+            <span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">28</span><span class="p">),</span>
+            <span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+        <span class="p">),</span>
+        <span class="nd">vec!</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+    <span class="p">);</span>
+
+    <span class="nd">assert_eq!</span><span class="p">(</span>
+        <span class="nf">multiply</span><span class="p">(</span>
+            <span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">28000</span><span class="p">),</span>
+            <span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="p">),</span>
+        <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="p">)</span>
+<span class="p">}</span>
+
+<span class="k">fn</span> <span class="nf">problem_16</span><span class="p">(</span><span class="n">power</span><span class="p">:</span> <span class="nb">u32</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u16</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">result</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+    <span class="k">let</span> <span class="n">cycles</span> <span class="o">=</span> <span class="n">power</span> <span class="o">/</span> <span class="n">MAX_POWER</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">powers</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="n">MAX_POWER</span><span class="p">;</span> <span class="n">cycles</span> <span class="k">as</span> <span class="nb">usize</span><span class="p">];</span>
+    <span class="k">let</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">power</span> <span class="o">%</span> <span class="n">MAX_POWER</span><span class="p">;</span>
+
+    <span class="k">if</span> <span class="n">rest</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+        <span class="n">powers</span><span class="nf">.push</span><span class="p">(</span><span class="n">rest</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">for</span> <span class="n">p</span> <span class="k">in</span> <span class="o">&amp;</span><span class="n">powers</span> <span class="p">{</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nf">multiply</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">2_u128</span><span class="nf">.pow</span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">)));</span>
+    <span class="p">}</span>
+
+    <span class="n">result</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.fold</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">|</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">|</span> <span class="n">t</span> <span class="o">+</span> <span class="o">*</span><span class="n">x</span> <span class="k">as</span> <span class="nb">u16</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_problem_16</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_16</span><span class="p">(</span><span class="mi">15</span><span class="p">),</span> <span class="mi">26</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_16</span><span class="p">(</span><span class="mi">115</span><span class="p">),</span> <span class="mi">164</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_16</span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span> <span class="mi">1366</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>It’s a little bit longer than the Ruby method.</p>
+
+<hr />
+
+<h3 id="improvement-of-the-answer">Improvement of the answer</h3>
+<p>I made some improvements to the original answer, namely in the <code class="language-plaintext highlighter-rouge">sum_arrays</code> method and <code class="language-plaintext highlighter-rouge">multiply</code> method. It turns out I can simply do an inline update on the first array, supplied as an argument to those methods, in both cases. I also decided to update the naming of the variables a little bit and moving them into a <code class="language-plaintext highlighter-rouge">Trait</code>.</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">pub</span> <span class="k">trait</span> <span class="n">VecEx</span><span class="o">&lt;</span><span class="n">U8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">fn</span> <span class="nf">sum_vec</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="k">self</span><span class="p">,</span> <span class="n">total</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">);</span>
+    <span class="k">fn</span> <span class="nf">multiply</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="k">self</span><span class="p">,</span> <span class="n">total</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">impl</span> <span class="n">VecEx</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="k">for</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">fn</span> <span class="nf">sum_vec</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="k">self</span><span class="p">,</span> <span class="n">total</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="k">mut</span> <span class="n">prev_div</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+        <span class="k">if</span> <span class="k">self</span><span class="nf">.len</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">total</span><span class="nf">.len</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">self</span><span class="nf">.resize</span><span class="p">(</span><span class="n">total</span><span class="nf">.len</span><span class="p">(),</span> <span class="mi">0</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="k">in</span> <span class="k">self</span><span class="nf">.iter_mut</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">subt</span> <span class="o">=</span> <span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">total</span><span class="nf">.get</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="nf">.unwrap_or</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">0</span><span class="p">);</span>
+            <span class="k">let</span> <span class="p">(</span><span class="n">div</span><span class="p">,</span> <span class="n">modulo</span><span class="p">)</span> <span class="o">=</span> <span class="p">(</span><span class="n">subt</span> <span class="o">/</span> <span class="mi">10</span><span class="p">,</span> <span class="n">subt</span> <span class="o">%</span> <span class="mi">10</span><span class="p">);</span>
+
+            <span class="o">*</span><span class="n">x</span> <span class="o">=</span> <span class="n">modulo</span> <span class="o">+</span> <span class="n">prev_div</span><span class="p">;</span>
+            <span class="n">prev_div</span> <span class="o">=</span> <span class="n">div</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">if</span> <span class="n">prev_div</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+            <span class="k">self</span><span class="nf">.push</span><span class="p">(</span><span class="n">prev_div</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">fn</span> <span class="nf">multiply</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="k">self</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="k">mut</span> <span class="n">totals</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="k">in</span> <span class="k">self</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">for</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">in</span> <span class="n">m</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.enumerate</span><span class="p">()</span> <span class="p">{</span>
+                <span class="k">let</span> <span class="k">mut</span> <span class="n">total</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">];</span>
+                <span class="k">let</span> <span class="k">mut</span> <span class="n">mul_vec</span> <span class="o">=</span> <span class="nf">int_to_vec</span><span class="p">((</span><span class="n">x</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span> <span class="k">as</span> <span class="nb">u128</span><span class="p">);</span>
+
+                <span class="n">total</span><span class="nf">.append</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="n">mul_vec</span><span class="p">);</span>
+                <span class="n">totals</span><span class="nf">.push</span><span class="p">(</span><span class="n">total</span><span class="p">);</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+
+        <span class="k">self</span><span class="nf">.clear</span><span class="p">();</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="k">in</span> <span class="n">totals</span> <span class="p">{</span>
+            <span class="k">self</span><span class="nf">.sum_vec</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>With this implementation in place I can do things like:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="k">mut</span> <span class="n">vector</span> <span class="o">=</span> <span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span>
+<span class="n">vector</span><span class="nf">.multiply</span><span class="p">(</span><span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="c1">// =&gt; [0, 3]</span>
+<span class="n">vector</span><span class="nf">.sum_vec</span><span class="p">(</span><span class="nf">int_to_vec</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="c1">// =&gt; [2, 3]</span>
+</code></pre></div></div>
+
+<p>This is not only nicer, but because of the borrowing and inline updating of <code class="language-plaintext highlighter-rouge">vector</code> this saves quite a lot of memory to get to the final answer.</p>
+
+<h3 id="sources">Sources</h3>
+
+<p>[1] <a href="https://stackoverflow.com/a/38168890/1694362" target="_blank">Stackoverflow: iterate two vectors with different lengths</a></p>
+
+
+
+  
+
+
+<p>
+  <strong>
+    The full solution is available on
+    <a target="_blank" href="https://codeberg.org/grdw/euler/src/branch/main/p0016">Codeberg</a>.
+  </strong>
+</p>
+
+
+<div class="complexity"><a class="complexity-1" href="/2022/09/16/project-euler-63-powerful-digit-counts.html">63</a><a class="complexity-1" href="/2022/09/16/project-euler-62-cubic-permutations.html">62</a><a class="complexity-3" href="/2022/09/12/project-euler-61-cyclical-figurate-numbers.html">61</a><a class="complexity-3" href="/2022/09/12/project-euler-60-prime-pair-sets.html">60</a><a class="complexity-2" href="/2022/09/12/project-euler-59-xor-decryption.html">59</a><a class="complexity-3" href="/2022/09/10/project-euler-57-square-root-convergents.html">57</a><a class="complexity-1" href="/2021/12/04/project-euler-56-powerful-digit-sum.html">56</a><a class="complexity-1" href="/2021/11/30/project-euler-55-lychrel-numbers.html">55</a><a class="complexity-1" href="/2021/11/28/project-euler-54-poker-hands.html">54</a><a class="complexity-3" href="/2021/11/28/project-euler-53-combinatoric-selections.html">53</a><a class="complexity-1" href="/2021/11/21/project-euler-52-permuted-multiples.html">52</a><a class="complexity-2" href="/2021/11/21/project-euler-51-prime-digit-replacements.html">51</a><a class="complexity-2" href="/2021/11/21/project-euler-50-consecutive-prime-sum.html">50</a><a class="complexity-3" href="/2021/11/19/project-euler-49-prime-permutations.html">49</a><a class="complexity-2" href="/2021/11/19/project-euler-48-self-powers.html">48</a><a class="complexity-1" href="/2021/11/18/project-euler-47-distinct-prime-factors.html">47</a><a class="complexity-1" href="/2021/11/15/project-euler-46-goldbachs-other-conjecture.html">46</a><a class="complexity-1" href="/2021/11/15/project-euler-45-triangular-pentagonal-and-hexagonal.html">45</a><a class="complexity-2" href="/2021/11/14/project-euler-44-pentagon-numbers.html">44</a><a class="complexity-2" href="/2021/11/14/project-euler-43-sub-string-divisibility.html">43</a><a class="complexity-1" href="/2021/11/13/project-euler-42-coded-triangle-numbers.html">42</a><a class="complexity-2" href="/2021/11/12/project-euler-41-pandigital-prime.html">41</a><a class="complexity-1" href="/2021/11/11/project-euler-40-champernownes-constant.html">40</a><a class="complexity-1" href="/2021/11/11/project-euler-39-integer-right-triangles.html">39</a><a class="complexity-1" href="/2021/11/10/project-euler-38-pandigital-multiples.html">38</a><a class="complexity-1" href="/2021/11/09/project-euler-37-truncatable-primes.html">37</a><a class="complexity-1" href="/2021/11/09/project-euler-36-double-base-palindromes.html">36</a><a class="complexity-1" href="/2021/11/09/project-euler-35-circular-primes.html">35</a><a class="complexity-1" href="/2021/11/08/project-euler-34-digit-factorials.html">34</a><a class="complexity-2" href="/2021/11/07/project-euler-33-digit-cancelling-fractions.html">33</a><a class="complexity-2" href="/2021/11/06/project-euler-32-pandigital-products.html">32</a><a class="complexity-3" href="/2021/11/06/project-euler-31-coin-sums.html">31</a><a class="complexity-1" href="/2021/11/05/project-euler-30-digit-fifth-powers.html">30</a><a class="complexity-2" href="/2021/11/04/project-euler-29-distinct-powers.html">29</a><a class="complexity-1" href="/2021/11/03/project-euler-28-number-spiral-diagonals.html">28</a><a class="complexity-1" href="/2021/11/02/project-euler-27-quadratic-primes.html">27</a><a class="complexity-2" href="/2021/11/01/project-euler-26-reciprocal-cycles.html">26</a><a class="complexity-1" href="/2021/10/31/project-euler-25-1000-digit-fibonacci-number.html">25</a><a class="complexity-2" href="/2021/10/30/project-euler-24-lexicographic-permutations.html">24</a><a class="complexity-3" href="/2021/10/30/project-euler-23-non-abundant-sums.html">23</a><a class="complexity-1" href="/2021/10/30/project-euler-22-names-scores.html">22</a><a class="complexity-1" href="/2021/10/29/project-euler-21-amicable-numbers.html">21</a><a class="complexity-1" href="/2021/10/29/project-euler-20-factorial-digit-sum.html">20</a><a class="complexity-1" href="/2021/10/28/project-euler-19-counting-sundays.html">19</a><a class="complexity-2" href="/2021/10/28/project-euler-18-maximum-path-sum-i.html">18</a><a class="complexity-1" href="/2021/10/27/project-euler-17-number-letter-counts.html">17</a><a class="complexity-3" href="/2021/10/26/project-euler-16-power-digit-sum.html">16</a><a class="complexity-2" href="/2021/10/25/project-euler-15-lattice-paths.html">15</a><a class="complexity-1" href="/2021/10/25/project-euler-14-longest-collatz-sequence.html">14</a><a class="complexity-2" href="/2021/10/24/project-euler-13-large-sum.html">13</a><a class="complexity-1" href="/2021/10/24/project-euler-12-highly-divisible-triangular-number.html">12</a><a class="complexity-2" href="/2021/10/24/project-euler-11-largest-product-in-a-grid.html">11</a><a class="complexity-1" href="/2021/10/24/project-euler-10-summation-of-primes.html">10</a><a class="complexity-2" href="/2021/10/23/project-euler-9-special-pythagorean-triplet.html">9</a><a class="complexity-1" href="/2021/10/23/project-euler-8-largest-product-in-a-series.html">8</a><a class="complexity-1" href="/2021/10/23/project-euler-7-10001st-prime.html">7</a><a class="complexity-1" href="/2021/10/23/project-euler-6-sum-square-difference.html">6</a><a class="complexity-1" href="/2021/10/23/project-euler-5-smallest-multiple.html">5</a><a class="complexity-1" href="/2021/10/23/project-euler-4-largest-palindrome-product.html">4</a><a class="complexity-2" href="/2021/10/23/project-euler-3-largest-prime-factor.html">3</a><a class="complexity-1" href="/2021/10/23/project-euler-2-even-fibonacci-numbers.html">2</a><a class="complexity-1" href="/2021/10/23/project-euler-1-multiples-of-3-or-5.html">1</a></div>
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Oct 26, 2021 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2021-10-26-project-euler-16-power-digit-sum.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Advent of code 2021: Day 15
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Advent of code 2021: Day 15"/>
+    
+    
+    <meta name="description" content="Part 1
+I finally get out of the caves with my submarine, but I have to check which route would involve the least amount of risk getting out of the caves. We get a grid of points like such:
+
+"/>
+    <meta name="og:description" content="Part 1
+I finally get out of the caves with my submarine, but I have to check which route would involve the least amount of risk getting out of the caves. We get a grid of points like such:
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Advent of code 2021: Day 15
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+  <p>
+  This article is part of a series where I'll be diving head first into the <a href="https://adventofcode.com/2021">Advent of code 2021</a>. I'll be documenting the challenge of solving such a puzzle and how I got to the answer. I want to prefix this by stating that I can't cheat for any of these challenges; with that, I mean I can't look up any other implementations online.
+</p>
+
+<p>
+  In this article I'll be solving:
+  <a target="_blank" href="https://adventofcode.com/2021/day/15">Advent of code 2021: Day #15</a>.
+</p>
+
+
+
+<h3 id="part-1">Part 1</h3>
+<p>I finally get out of the caves with my submarine, but I have to check which route would involve the least amount of risk getting out of the caves. We get a grid of points like such:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1163751742
+1381373672
+2136511328
+3694931569
+7463417111
+1319128137
+1359912421
+3125421639
+1293138521
+2311944581
+</code></pre></div></div>
+
+<p>My submarine has to traverse from the top-left to the bottom-right, while taking the least amount of risk. This is when the actual Dijkstra algorithm comes in to play, instead of when I mentioned it earlier in <a href="/2021/12/12/advent-of-code-2021-12.html">Day 12</a>. One of the ingredients for Dijkstra is a priority queue. In Rust I know that a lot of people use a <code class="language-plaintext highlighter-rouge">BinaryHeap</code> for this. The fun thing is that the documentation for <code class="language-plaintext highlighter-rouge">BinaryHeap</code> contains a Dijkstra implementation, so I simply used that one [1]. The code for part 1, went something like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">use</span> <span class="nn">std</span><span class="p">::</span><span class="n">fs</span><span class="p">;</span>
+<span class="k">use</span> <span class="nn">std</span><span class="p">::</span><span class="nn">cmp</span><span class="p">::</span><span class="n">Ordering</span><span class="p">;</span>
+<span class="k">use</span> <span class="nn">std</span><span class="p">::</span><span class="nn">collections</span><span class="p">::</span><span class="n">BinaryHeap</span><span class="p">;</span>
+
+<span class="k">type</span> <span class="n">Grid</span> <span class="o">=</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Node</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+
+<span class="nd">#[derive(Debug,</span> <span class="nd">Clone)]</span>
+<span class="k">struct</span> <span class="nf">Node</span><span class="p">(</span><span class="nb">usize</span><span class="p">,</span> <span class="nb">usize</span><span class="p">);</span>
+
+<span class="nd">#[derive(Debug,</span> <span class="nd">Clone)]</span>
+<span class="k">struct</span> <span class="nf">Edge</span><span class="p">(</span><span class="nb">usize</span><span class="p">,</span> <span class="nb">usize</span><span class="p">);</span>
+<span class="k">type</span> <span class="n">Edges</span> <span class="o">=</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Edge</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+
+<span class="k">fn</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">display_string</span> <span class="o">=</span> <span class="nn">fs</span><span class="p">::</span><span class="nf">read_to_string</span><span class="p">(</span><span class="s">"input"</span><span class="p">)</span>
+                            <span class="nf">.unwrap_or</span><span class="p">(</span><span class="s">""</span><span class="nf">.to_string</span><span class="p">());</span>
+
+    <span class="k">let</span> <span class="n">risk</span> <span class="o">=</span> <span class="nf">risk_level</span><span class="p">(</span><span class="o">&amp;</span><span class="n">display_string</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">9999</span><span class="p">);</span>
+    <span class="nd">println!</span><span class="p">(</span><span class="s">"The risk level is: {:?}"</span><span class="p">,</span> <span class="n">risk</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">fn</span> <span class="nf">to_grid</span><span class="p">(</span><span class="n">input</span><span class="p">:</span> <span class="o">&amp;</span><span class="nb">str</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="n">Grid</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">grid</span><span class="p">:</span> <span class="n">Grid</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">id</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="k">for</span> <span class="n">line</span> <span class="k">in</span> <span class="n">input</span><span class="nf">.split_terminator</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="k">mut</span> <span class="n">points</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+
+        <span class="k">for</span> <span class="n">cha</span> <span class="k">in</span> <span class="n">line</span><span class="nf">.chars</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">value</span> <span class="o">=</span> <span class="n">cha</span><span class="nf">.to_digit</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="nf">.unwrap</span><span class="p">()</span> <span class="k">as</span> <span class="nb">usize</span><span class="p">;</span>
+            <span class="n">points</span><span class="nf">.push</span><span class="p">(</span><span class="nf">Node</span><span class="p">(</span><span class="n">id</span><span class="p">,</span> <span class="n">value</span><span class="p">));</span>
+            <span class="n">id</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="n">grid</span><span class="nf">.push</span><span class="p">(</span><span class="n">points</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="n">grid</span>
+<span class="p">}</span>
+
+<span class="k">fn</span> <span class="nf">to_graph</span><span class="p">(</span><span class="n">input</span><span class="p">:</span> <span class="o">&amp;</span><span class="nb">str</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="n">Edges</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">grid</span> <span class="o">=</span> <span class="nf">to_grid</span><span class="p">(</span><span class="n">input</span><span class="p">);</span>
+    <span class="k">let</span> <span class="n">size</span> <span class="o">=</span> <span class="n">grid</span><span class="nf">.len</span><span class="p">();</span>
+
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">edges</span><span class="p">:</span> <span class="n">Edges</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="nd">vec!</span><span class="p">[];</span> <span class="n">size</span><span class="nf">.pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)];</span>
+
+    <span class="k">for</span> <span class="n">y</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">size</span> <span class="p">{</span>
+        <span class="k">for</span> <span class="n">x</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">size</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">current</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">grid</span><span class="p">[</span><span class="n">y</span><span class="p">][</span><span class="n">x</span><span class="p">];</span>
+
+            <span class="k">if</span> <span class="k">let</span> <span class="nf">Some</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="o">=</span> <span class="n">grid</span><span class="nf">.get</span><span class="p">(</span><span class="n">y</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">edges</span><span class="p">[</span><span class="n">current</span><span class="na">.0</span><span class="p">]</span><span class="nf">.push</span><span class="p">(</span><span class="nf">Edge</span><span class="p">(</span>
+                    <span class="n">row</span><span class="p">[</span><span class="n">x</span><span class="p">]</span><span class="na">.0</span><span class="p">,</span>
+                    <span class="p">(</span><span class="n">current</span><span class="na">.1</span> <span class="o">+</span> <span class="n">row</span><span class="p">[</span><span class="n">x</span><span class="p">]</span><span class="na">.1</span><span class="p">)</span> <span class="k">as</span> <span class="nb">usize</span>
+                <span class="p">));</span>
+            <span class="p">}</span>
+
+            <span class="k">if</span> <span class="k">let</span> <span class="nf">Some</span><span class="p">(</span><span class="n">cell</span><span class="p">)</span> <span class="o">=</span> <span class="n">grid</span><span class="p">[</span><span class="n">y</span><span class="p">]</span><span class="nf">.get</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">edges</span><span class="p">[</span><span class="n">current</span><span class="na">.0</span><span class="p">]</span><span class="nf">.push</span><span class="p">(</span><span class="nf">Edge</span><span class="p">(</span>
+                    <span class="n">cell</span><span class="na">.0</span><span class="p">,</span>
+                    <span class="p">(</span><span class="n">current</span><span class="na">.1</span> <span class="o">+</span> <span class="n">cell</span><span class="na">.1</span><span class="p">)</span> <span class="k">as</span> <span class="nb">usize</span>
+                <span class="p">));</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">edges</span>
+<span class="p">}</span>
+
+<span class="nd">#[derive(Copy,</span> <span class="nd">Clone,</span> <span class="nd">Debug,</span> <span class="nd">Eq,</span> <span class="nd">PartialEq)]</span>
+<span class="k">struct</span> <span class="n">State</span> <span class="p">{</span>
+    <span class="n">cost</span><span class="p">:</span> <span class="nb">usize</span><span class="p">,</span>
+    <span class="n">position</span><span class="p">:</span> <span class="nb">usize</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span> <span class="nb">Ord</span> <span class="k">for</span> <span class="n">State</span> <span class="p">{</span>
+    <span class="k">fn</span> <span class="nf">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="k">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">Self</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="n">Ordering</span> <span class="p">{</span>
+        <span class="n">other</span><span class="py">.cost</span><span class="nf">.cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="k">self</span><span class="py">.cost</span><span class="p">)</span>
+            <span class="nf">.then_with</span><span class="p">(||</span> <span class="k">self</span><span class="py">.position</span><span class="nf">.cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">other</span><span class="py">.position</span><span class="p">))</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">impl</span> <span class="nb">PartialOrd</span> <span class="k">for</span> <span class="n">State</span> <span class="p">{</span>
+    <span class="k">fn</span> <span class="nf">partial_cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="k">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">Self</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Option</span><span class="o">&lt;</span><span class="n">Ordering</span><span class="o">&gt;</span> <span class="p">{</span>
+        <span class="nf">Some</span><span class="p">(</span><span class="k">self</span><span class="nf">.cmp</span><span class="p">(</span><span class="n">other</span><span class="p">))</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span> <span class="nf">risk_level</span><span class="p">(</span><span class="n">input</span><span class="p">:</span> <span class="o">&amp;</span><span class="nb">str</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">usize</span><span class="p">,</span> <span class="n">goal</span><span class="p">:</span> <span class="nb">usize</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Option</span><span class="o">&lt;</span><span class="nb">usize</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">edges</span> <span class="o">=</span> <span class="nf">to_graph</span><span class="p">(</span><span class="n">input</span><span class="p">);</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">dist</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="n">_</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="nn">usize</span><span class="p">::</span><span class="n">MAX</span><span class="p">;</span> <span class="n">edges</span><span class="nf">.len</span><span class="p">()];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">heap</span> <span class="o">=</span> <span class="nn">BinaryHeap</span><span class="p">::</span><span class="nf">new</span><span class="p">();</span>
+
+    <span class="n">dist</span><span class="p">[</span><span class="n">start</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="n">heap</span><span class="nf">.push</span><span class="p">(</span><span class="n">State</span> <span class="p">{</span> <span class="n">cost</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">start</span> <span class="p">});</span>
+
+    <span class="k">while</span> <span class="k">let</span> <span class="nf">Some</span><span class="p">(</span><span class="n">State</span> <span class="p">{</span> <span class="n">cost</span><span class="p">,</span> <span class="n">position</span> <span class="p">})</span> <span class="o">=</span> <span class="n">heap</span><span class="nf">.pop</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="n">position</span> <span class="o">==</span> <span class="n">goal</span> <span class="p">{</span> <span class="k">return</span> <span class="nf">Some</span><span class="p">(</span><span class="n">cost</span> <span class="o">/</span> <span class="mi">2</span><span class="p">);</span> <span class="p">}</span>
+        <span class="k">if</span> <span class="n">cost</span> <span class="o">&gt;</span> <span class="n">dist</span><span class="p">[</span><span class="n">position</span><span class="p">]</span> <span class="p">{</span> <span class="k">continue</span><span class="p">;</span> <span class="p">}</span>
+
+        <span class="k">for</span> <span class="n">edge</span> <span class="k">in</span> <span class="o">&amp;</span><span class="n">edges</span><span class="p">[</span><span class="n">position</span><span class="p">]</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">next</span> <span class="o">=</span> <span class="n">State</span> <span class="p">{</span> <span class="n">cost</span><span class="p">:</span> <span class="n">cost</span> <span class="o">+</span> <span class="n">edge</span><span class="na">.1</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">edge</span><span class="na">.0</span> <span class="p">};</span>
+
+            <span class="k">if</span> <span class="n">next</span><span class="py">.cost</span> <span class="o">&lt;</span> <span class="n">dist</span><span class="p">[</span><span class="n">next</span><span class="py">.position</span><span class="p">]</span> <span class="p">{</span>
+                <span class="n">heap</span><span class="nf">.push</span><span class="p">(</span><span class="n">next</span><span class="p">);</span>
+
+                <span class="n">dist</span><span class="p">[</span><span class="n">next</span><span class="py">.position</span><span class="p">]</span> <span class="o">=</span> <span class="n">next</span><span class="py">.cost</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="nb">None</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>For some stupid reason I had to divide the final cost by 2, and I didn’t know why exactly. It got me to the right answer, but it is actually wrong to do so. Which brings me to part 2:</p>
+
+<h3 id="part-2">Part 2</h3>
+<p>In part 2 I found out I never had to do the divide by 2, because I was costing my edges with “too much”. I should’ve just used the cost of the adjacent node. After executing that code, the answer to part 1 had an “off by one” error, which was caused by the fact that in my code I wasn’t taking into account that you should include edges from the left and top of the current node [2]. After those were included, the answer was resolved.</p>
+
+<p>The only trick that was left for part 2 was increasing the graph to 5 times its original size and executing the same algorithm again. I’ve done it a bit more manual than I’ve seen others do it, but it works.</p>
+
+<h3 id="sources">Sources</h3>
+
+<p>[1] <a href="https://doc.rust-lang.org/std/collections/binary_heap/index.html">Rust-lang struct.BinaryHeap</a></p>
+
+<p>[2] <a href="https://old.reddit.com/r/adventofcode/comments/rh01ay/2021_day_15_part_2_python_solution_off_by_7_but/">Solution off by 7 but correct for Example input</a></p>
+
+
+
+  
+
+
+
+<div class="complexity"><a class="complexity-1" href="/2021/12/17/advent-of-code-2021-17.html">17</a><a class="complexity-4" href="/2021/12/16/advent-of-code-2021-16.html">16</a><a class="complexity-3" href="/2021/12/15/advent-of-code-2021-15.html">15</a><a class="complexity-2" href="/2021/12/14/advent-of-code-2021-14.html">14</a><a class="complexity-1" href="/2021/12/13/advent-of-code-2021-13.html">13</a><a class="complexity-3" href="/2021/12/12/advent-of-code-2021-12.html">12</a><a class="complexity-2" href="/2021/12/11/advent-of-code-2021-11.html">11</a><a class="complexity-1" href="/2021/12/10/advent-of-code-2021-10.html">10</a><a class="complexity-2" href="/2021/12/09/advent-of-code-2021-9.html">9</a><a class="complexity-3" href="/2021/12/08/advent-of-code-2021-8.html">8</a><a class="complexity-1" href="/2021/12/07/advent-of-code-2021-7.html">7</a><a class="complexity-5" href="/2021/12/06/advent-of-code-2021-6.html">6</a><a class="complexity-1" href="/2021/12/05/advent-of-code-2021-5.html">5</a><a class="complexity-1" href="/2021/12/04/advent-of-code-2021-4.html">4</a><a class="complexity-2" href="/2021/12/03/advent-of-code-2021-3.html">3</a><a class="complexity-1" href="/2021/12/02/advent-of-code-2021-2.html">2</a><a class="complexity-1" href="/2021/12/01/advent-of-code-2021-1.html">1</a></div>
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Dec 15, 2021 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2021-12-15-advent-of-code-2021-15.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

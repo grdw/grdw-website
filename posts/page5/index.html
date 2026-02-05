@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Scribbles
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Scribbles"/>
+    
+    
+    <meta name="description" content="Gerard'); DROP TABLE users;--
+"/>
+    <meta name="og:description" content="Gerard'); DROP TABLE users;--
+"/>
+    
+    
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <div class="pg post">
+  <h1 id="header">Scribbles</h1>
+
+  <div class="pagination">
+    
+      <a href="/posts/page4/" class="previous">&lt;&lt;</a>
+    
+    <span class="page_number ">5 | 5</span>
+    
+  </div>
+
+  
+    <div>
+      <a href="/2021/10/26/project-euler-16-power-digit-sum.html">Project Euler #16: Power digit sum</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/25/project-euler-15-lattice-paths.html">Project Euler #15: Lattice paths</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/25/project-euler-14-longest-collatz-sequence.html">Project Euler #14: Longest Collatz sequence</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/24/project-euler-13-large-sum.html">Project Euler #13: Large sum</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/24/project-euler-12-highly-divisible-triangular-number.html">Project Euler #12: Highly divisible triangular number</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/24/project-euler-11-largest-product-in-a-grid.html">Project Euler #11: Largest product in a grid</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/24/project-euler-10-summation-of-primes.html">Project Euler #10: Summation of primes</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/23/project-euler-9-special-pythagorean-triplet.html">Project Euler #9: Special Pythogorean triplet</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/23/project-euler-8-largest-product-in-a-series.html">Project Euler #8: Largest product in a series</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/23/project-euler-7-10001st-prime.html">Project Euler #7: 10001st prime</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/23/project-euler-6-sum-square-difference.html">Project Euler #6: Sum square difference</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/23/project-euler-5-smallest-multiple.html">Project Euler #5: Smallest multiple</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/23/project-euler-4-largest-palindrome-product.html">Project Euler #4: Largest palindrome product</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/23/project-euler-3-largest-prime-factor.html">Project Euler #3: Largest prime factor</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/23/project-euler-2-even-fibonacci-numbers.html">Project Euler #2: Even Fibonacci numbers</a>
+    </div>
+  
+    <div>
+      <a href="/2021/10/23/project-euler-1-multiples-of-3-or-5.html">Project Euler #1: Multiples of 3 or 5</a>
+    </div>
+  
+    <div>
+      <a href="/2020/09/11/the-shape-of-memory-issues.html">The shape of memory issues</a>
+    </div>
+  
+<div>
+
+<br/>
+
+    </div>
+  </body>
+</html>

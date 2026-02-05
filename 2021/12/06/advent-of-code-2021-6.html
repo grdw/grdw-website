@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Advent of code 2021: Day 6
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Advent of code 2021: Day 6"/>
+    
+    
+    <meta name="description" content="Part 1
+The puzzle gives you an input file containing a bunch of numbers. Each number represents a single lantern fish, where the number itself represent the amount of days before a new lantern fish is born from said lantern fish. Each 7 days a new lantern fish is born, however firstborn lantern fishes take 9-days to produce their first new lantern fish.
+
+"/>
+    <meta name="og:description" content="Part 1
+The puzzle gives you an input file containing a bunch of numbers. Each number represents a single lantern fish, where the number itself represent the amount of days before a new lantern fish is born from said lantern fish. Each 7 days a new lantern fish is born, however firstborn lantern fishes take 9-days to produce their first new lantern fish.
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Advent of code 2021: Day 6
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+  <p>
+  This article is part of a series where I'll be diving head first into the <a href="https://adventofcode.com/2021">Advent of code 2021</a>. I'll be documenting the challenge of solving such a puzzle and how I got to the answer. I want to prefix this by stating that I can't cheat for any of these challenges; with that, I mean I can't look up any other implementations online.
+</p>
+
+<p>
+  In this article I'll be solving:
+  <a target="_blank" href="https://adventofcode.com/2021/day/6">Advent of code 2021: Day #6</a>.
+</p>
+
+
+
+<h3 id="part-1">Part 1</h3>
+<p>The puzzle gives you an input file containing a bunch of numbers. Each number represents a single lantern fish, where the number itself represent the amount of days before a new lantern fish is born from said lantern fish. Each 7 days a new lantern fish is born, however firstborn lantern fishes take 9-days to produce their first new lantern fish.</p>
+
+<p>The first, kind of brain-dead, method is this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">immaculate_conception</span><span class="p">(</span><span class="k">mut</span> <span class="n">lantern_fish</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">i16</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">days</span><span class="p">:</span> <span class="nb">i16</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u128</span> <span class="p">{</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">days</span> <span class="p">{</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">lantern_fish</span><span class="nf">.len</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="n">lantern_fish</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span> <span class="p">{</span>
+                <span class="n">lantern_fish</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
+                <span class="n">lantern_fish</span><span class="nf">.push</span><span class="p">(</span><span class="mi">8</span><span class="p">);</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="n">lantern_fish</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">lantern_fish</span><span class="nf">.len</span><span class="p">()</span> <span class="k">as</span> <span class="nb">u128</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_lantern_fish</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">lantern_fish</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">];</span>
+    <span class="k">let</span> <span class="n">count</span> <span class="o">=</span> <span class="nf">immaculate_conception</span><span class="p">(</span><span class="n">lantern_fish</span><span class="nf">.clone</span><span class="p">(),</span> <span class="mi">18</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="mi">26</span><span class="p">);</span>
+
+    <span class="k">let</span> <span class="n">count</span> <span class="o">=</span> <span class="nf">immaculate_conception</span><span class="p">(</span><span class="n">lantern_fish</span><span class="nf">.clone</span><span class="p">(),</span> <span class="mi">80</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="mi">5934</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Gained one star!</p>
+
+<h3 id="part-2">Part 2</h3>
+<p>Here is where things get really tricky, because the puzzle asks how many fishes there will be after 256 days. The problem with 256 is that the population growth will be too much to handle reasonably in a single array. The array will grow insanely large, grinding the whole process to a halt.</p>
+
+<p>I’ve been looking around to see if we can solve it with some basic math, but I think we need some of the more advanced chapters of math, to solve this one. However, here are my thoughts:</p>
+
+<p>Assume we have 1 fish who takes 7 days (6) before there’s new offspring. Assume that each new offspring also takes 7 days the first time around, instead of the 9-days (I know, that’s not the case, but let’s just make the problem smaller). If that’s the case, we’d say: “each 7 days the population doubles”. If we let this one lantern fish swim about for 30 days, we’d assume that this lantern fish ends up with 30 / 7 = 4, 2<sup>4</sup> = 16 lantern fishes.</p>
+
+<p>If the lantern fish only takes 2 days (1) before there’s new offspring, the lantern fish would take (30 - 2) = 28, 28 / 7 = 4, 2<sup>5</sup> = 32 lantern fishes. Now to tackle the 9-day limit for the firstborns:</p>
+
+<h3 id="brain-fart-1-determining-the-growth-factor">Brain fart 1: Determining the growth factor</h3>
+<p>I think the question I need to answer is: “How much does the population increase over N days?”. When we remove the 9-day constraint for newborns, and assume N = 30, what would the growth factor look like?</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Assume we have 1 fish
+
+0) 6 (Start at 6)
+-----------------
+1) 5
+2) 4
+3) 3
+4) 2
+5) 1
+6) 0
+7) 6 (x2, or (1 + 100 / 100))
+8) 5
+9) 4
+10) 3
+11) 2
+12) 1
+13) 0
+14) 6 (x2, or (1 + 100 / 100))
+15) 5
+16) 4
+17) 3
+18) 2
+19) 1
+20) 0
+21) 6 (x2, or (1 + 100 / 100))
+22) 5
+23) 4
+24) 3
+25) 2
+26) 1
+27) 0
+28) 6 (x2, or (1 + 100 / 100))
+29) 5
+30) 4
+</code></pre></div></div>
+
+<p>Reading up on growth factors [1] I guess to calculate what’s going on here:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Every 7 days we double are population, so 100%.
+The growth factor is:
+
+1 + (100 / 100) = 2
+
+The growth factor per day is 2^(1/7) = 1.104089
+
+1.104089^30 = 19.504
+1.104089^28 = 15.999
+</code></pre></div></div>
+
+<p>We end up with 16 fishes, not 19 fishes. The reason why this is a bit broken is that this also counts how many non-completed fishes are formed within the other fishes, which adds up as a complete lantern fish. This shouldn’t happen but with some integer division, we can work around this problem, namely by doing (30 / 7) x 7.</p>
+
+<p>This still only resolves the problem, without taking into account the initial 9-days. This brain fart will bring me nowhere.</p>
+
+<h3 id="brain-fart-2-counting-with-a-vector">Brain fart 2: counting with a vector</h3>
+<p>What if we could do something like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="n">lantern_fish</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">];</span>
+<span class="k">let</span> <span class="k">mut</span> <span class="n">fish_counts</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">;</span> <span class="n">lantern_fish</span><span class="nf">.len</span><span class="p">()];</span>
+
+<span class="c1">// do some magic</span>
+</code></pre></div></div>
+
+<p>We know that after 3 days, I gain a fish for <code class="language-plaintext highlighter-rouge">lanter_fish[0]</code>. To do the rest, we do something like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">lantern_fish</span><span class="nf">.len</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="n">days</span> <span class="o">&gt;</span> <span class="n">lantern_fish</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="p">{</span>
+        <span class="n">fish_counts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="c1">// Initial cycle</span>
+
+        <span class="k">let</span> <span class="n">d_left</span> <span class="o">=</span> <span class="n">days</span> <span class="o">-</span> <span class="n">lantern_fish</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+        <span class="nd">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span> <span class="n">d_left</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// d_left prints 15,14,15,17,16</span>
+</code></pre></div></div>
+
+<p>The first time, let’s ignore the 9 rule, and just stick to the 7 rule. So our fishes double each 7th day.</p>
+
+<p>… yeah, this is also going nowhere.</p>
+
+<hr />
+
+<p>Time to watch match videos!</p>
+
+<p>The generic growth rate formula is: “y = a * e<sup>kt</sup>” [2]. However, for this puzzle we don’t really have a generic growth rate now do we? If we have 1 fish, it takes 7 days to make a baby, but that one baby takes 9-days (at step 1) + steps of 7 days ad infinitum, to make more fishes. If we had one fish at 3 days before it would spawn another baby and 30 days on the clock we’d get:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Fish count: 1
+
+(30 - 3) = 27 1 clone
+27 / 7 = 3 clones
+</code></pre></div></div>
+
+<p>My one original fish, will be solely responsible for 5 fishes already. The clones happen at day 3, day 10, day 17, day 24. The fish born on day 3 will clone itself on day 12 and on day 19 and 26.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>3   12  21
+        28
+    19  28
+    26
+10  19  28
+    26
+17  26
+24
+</code></pre></div></div>
+
+<p>You’d end up with 15 fishes in total, if I resolve it by pen and paper. I have no idea how to make a formula for this. If we assume that the ‘9-days for fish 1’ is not a real rule we’d get: “2<sup>(N - start) / 7</sup>”. With the example above we’d get:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2^((30 - 3) / 7) = 14,491578628
+</code></pre></div></div>
+
+<p>It’s close, but no cigar. The 9 is a singular shift of 2? So maybe this results in the right answer?</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2^((30 + 2 - 3) / 7) = 14.48
+</code></pre></div></div>
+
+<p>Maybe I need to drop off some fishes? Because this does give me too many fish for sure.</p>
+
+<p>If we take the example for <code class="language-plaintext highlighter-rouge">3,4,3,1,2</code> and 18 days, resulting in 26 fish we’d get:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2^((18 - 3) / 7) = 4.46
+2^((18 - 4) / 7) = 4
+2^((18 - 3) / 7) = 4.46
+2^((18 - 1) / 7) = 5.38
+2^((18 - 2) / 7) = 4.87
+------------------------------+
+21 + 5 = 26
+</code></pre></div></div>
+
+<p>After some fiddling I end up with:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">fast_conception</span><span class="p">(</span><span class="n">l</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u16</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">days</span><span class="p">:</span> <span class="nb">u16</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u128</span> <span class="p">{</span>
+    <span class="n">l</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.map</span><span class="p">(|</span><span class="n">n</span><span class="p">|</span> <span class="mi">2_u128</span><span class="nf">.pow</span><span class="p">((</span><span class="n">days</span> <span class="o">-</span> <span class="n">n</span><span class="p">)</span> <span class="k">as</span> <span class="nb">u32</span> <span class="o">/</span> <span class="mi">7</span><span class="p">))</span><span class="nf">.sum</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>This doesn’t exactly work because it comes out too high….</p>
+
+<hr />
+
+<p>I gave up. I broke a rule and checked out the <a href="https://old.reddit.com/r/adventofcode/comments/r9z49j/2021_day_6_solutions/">answers</a>. It sucks, but at one point I have to throw in the towel. There’s no way I would’ve come up with any of these answers.</p>
+
+<h3 id="sources">Sources</h3>
+
+<p>[1] <a href="https://www.dr-aart.nl/Percentages-growth-factors.html">https://www.dr-aart.nl/Percentages-growth-factors.html</a></p>
+
+<p>[2] <a href="https://www.mathsisfun.com/algebra/exponential-growth.html">https://www.mathsisfun.com/algebra/exponential-growth.html</a></p>
+
+
+
+  
+
+
+
+<div class="complexity"><a class="complexity-1" href="/2021/12/17/advent-of-code-2021-17.html">17</a><a class="complexity-4" href="/2021/12/16/advent-of-code-2021-16.html">16</a><a class="complexity-3" href="/2021/12/15/advent-of-code-2021-15.html">15</a><a class="complexity-2" href="/2021/12/14/advent-of-code-2021-14.html">14</a><a class="complexity-1" href="/2021/12/13/advent-of-code-2021-13.html">13</a><a class="complexity-3" href="/2021/12/12/advent-of-code-2021-12.html">12</a><a class="complexity-2" href="/2021/12/11/advent-of-code-2021-11.html">11</a><a class="complexity-1" href="/2021/12/10/advent-of-code-2021-10.html">10</a><a class="complexity-2" href="/2021/12/09/advent-of-code-2021-9.html">9</a><a class="complexity-3" href="/2021/12/08/advent-of-code-2021-8.html">8</a><a class="complexity-1" href="/2021/12/07/advent-of-code-2021-7.html">7</a><a class="complexity-5" href="/2021/12/06/advent-of-code-2021-6.html">6</a><a class="complexity-1" href="/2021/12/05/advent-of-code-2021-5.html">5</a><a class="complexity-1" href="/2021/12/04/advent-of-code-2021-4.html">4</a><a class="complexity-2" href="/2021/12/03/advent-of-code-2021-3.html">3</a><a class="complexity-1" href="/2021/12/02/advent-of-code-2021-2.html">2</a><a class="complexity-1" href="/2021/12/01/advent-of-code-2021-1.html">1</a></div>
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Dec 06, 2021 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2021-12-06-advent-of-code-2021-6.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

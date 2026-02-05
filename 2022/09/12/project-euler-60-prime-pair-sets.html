@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Project Euler #60: Prime pair sets
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Project Euler #60: Prime pair sets"/>
+    
+    
+    <meta name="description" content="Introduction
+
+"/>
+    <meta name="og:description" content="Introduction
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Project Euler #60: Prime pair sets
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+  <p>
+  This article is part of a series where I'll be diving head first into the <a href="https://projecteuler.net/archives">Project Euler puzzles</a>. I want to document the challenge of solving such a puzzle and how I got to the answer. I want to prefix this by stating that I can't cheat for any of these challenges; with that I mean I can't look up any other implementations online. After the implementation, I will validate the answer by using <a href="https://github.com/nayuki/Project-Euler-solutions/blob/master/Answers.txt">this document</a> or a similar sheet.
+</p>
+
+<p>
+  In this article I'll be solving:
+  <a target="_blank" href="https://projecteuler.net/problem=60">Project Euler #60</a>.
+</p>
+
+
+
+<h3 id="introduction">Introduction</h3>
+
+<p>This is the full description of the puzzle:</p>
+
+<blockquote>
+  <p>The primes 3, 7, 109, and 673, are quite remarkable. By taking any two primes and concatenating them in any order the result will always be prime. For example, taking 7 and 109, both 7109 and 1097 are prime. The sum of these four primes, 792, represents the lowest sum for a set of four primes with this property.</p>
+
+  <p>Find the lowest sum for a set of five primes for which any two primes concatenate to produce another prime.</p>
+</blockquote>
+
+<h3 id="firstly-">Firstly …</h3>
+
+<p>… I’ll write a method that confirms the above predicate, and which can do that rather fast. I have no idea how to resolve this, but I have to start somewhere. Furthermore, I’ll take an <code class="language-plaintext highlighter-rouge">is_prime()</code> method from many a previous Euler assignment, and write my own <code class="language-plaintext highlighter-rouge">is_prime_pair_set()</code> method. My first attempt looks like such:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">is_prime_pair_set</span><span class="p">(</span><span class="n">primes</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u64</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">bool</span> <span class="p">{</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">primes</span><span class="nf">.len</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">primes</span><span class="nf">.len</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="n">primes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">primes</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="p">{</span>
+                <span class="k">continue</span><span class="p">;</span>
+            <span class="p">}</span>
+
+            <span class="k">let</span> <span class="n">first_con</span> <span class="o">=</span> <span class="nd">format!</span><span class="p">(</span><span class="s">"{}{}"</span><span class="p">,</span> <span class="n">primes</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">primes</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+                <span class="py">.parse</span><span class="p">::</span><span class="o">&lt;</span><span class="nb">u64</span><span class="o">&gt;</span><span class="p">()</span>
+                <span class="nf">.unwrap</span><span class="p">();</span>
+
+            <span class="k">let</span> <span class="n">second_con</span> <span class="o">=</span> <span class="nd">format!</span><span class="p">(</span><span class="s">"{}{}"</span><span class="p">,</span> <span class="n">primes</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">primes</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                <span class="py">.parse</span><span class="p">::</span><span class="o">&lt;</span><span class="nb">u64</span><span class="o">&gt;</span><span class="p">()</span>
+                <span class="nf">.unwrap</span><span class="p">();</span>
+
+            <span class="k">if</span> <span class="o">!</span><span class="nf">is_prime</span><span class="p">(</span><span class="n">first_con</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="k">false</span>
+            <span class="p">}</span>
+
+            <span class="k">if</span> <span class="o">!</span><span class="nf">is_prime</span><span class="p">(</span><span class="n">second_con</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="k">false</span>
+            <span class="p">}</span>
+        <span class="p">};</span>
+    <span class="p">};</span>
+
+    <span class="k">true</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_prime_pair_set</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">is_prime_pair_set</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">109</span><span class="p">,</span> <span class="mi">673</span><span class="p">]),</span> <span class="kc">false</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">is_prime_pair_set</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">109</span><span class="p">,</span> <span class="mi">673</span><span class="p">]),</span> <span class="kc">true</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Obviously, we can make this a bit faster because the pairs of “3 and 11” are “311” and “113” which are the same pairs as “11 and 3” but in a different order. Both look the same, and don’t have to be checked again. To make it slightly more optimal:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">0</span><span class="o">..</span><span class="n">primes</span><span class="nf">.len</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="k">in</span> <span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">..</span><span class="n">primes</span><span class="nf">.len</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">first_concat</span> <span class="o">=</span> <span class="nd">format!</span><span class="p">(</span><span class="s">"{}{}"</span><span class="p">,</span> <span class="n">primes</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">primes</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+            <span class="py">.parse</span><span class="p">::</span><span class="o">&lt;</span><span class="nb">u64</span><span class="o">&gt;</span><span class="p">()</span>
+            <span class="nf">.unwrap</span><span class="p">();</span>
+
+        <span class="k">let</span> <span class="n">second_concat</span> <span class="o">=</span> <span class="nd">format!</span><span class="p">(</span><span class="s">"{}{}"</span><span class="p">,</span> <span class="n">primes</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">primes</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="py">.parse</span><span class="p">::</span><span class="o">&lt;</span><span class="nb">u64</span><span class="o">&gt;</span><span class="p">()</span>
+            <span class="nf">.unwrap</span><span class="p">();</span>
+
+        <span class="k">if</span> <span class="o">!</span><span class="nf">is_prime</span><span class="p">(</span><span class="n">first_concat</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="k">false</span>
+        <span class="p">}</span>
+
+        <span class="k">if</span> <span class="o">!</span><span class="nf">is_prime</span><span class="p">(</span><span class="n">second_concat</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="k">false</span>
+        <span class="p">}</span>
+    <span class="p">};</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<p>Now that the easy part is out of the way, let’s figure out the rest. Which five primes do we have to look for, and how do we find them? Assuming we have a group of the first lowest five primes:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{2, 3, 5, 7, 11}
+</code></pre></div></div>
+
+<p>We could keep on increasing the right-most prime numbers, until a small “prime pair set” group starts to form. The initial group obviously isn’t a “prime pair set”. Also, the only possible prime value that we can change here in order to keep the prime group unique, is the last value. We can change that to 13, and keep on making the smallest possible increase to the numbers in the group until we find our solution. However, what is the smallest possible increase?</p>
+
+<p>Another possible tactic is starting out with a group that looks like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{2, X1, X2, X3, X4}
+</code></pre></div></div>
+
+<p>We keep on changing <code class="language-plaintext highlighter-rouge">X1</code> until the prime pair set predicate holds true, and do the same for <code class="language-plaintext highlighter-rouge">X2</code>, <code class="language-plaintext highlighter-rouge">X3</code> and <code class="language-plaintext highlighter-rouge">X4</code>. The downside here is that we can get a group of primes which aren’t necessarily the lowest sum. It could very well be that starting out with 3 or 5 or 7 or 11, instead of 2, gives us a range of prime numbers that sum up to something lower. Starting out with f.e. 2, can produce an upper bound. If any of the primes we pick exceed the previous upper bound, we can already quit and continue on with another prime number as the starting value. If we find anything lower, we save that value and use that as the “new upper bound”. If our starting prime number (the first one of the group) equals to the dynamic upper bound, we can reasonably quit and assume that must be the lowest sum.</p>
+
+<p>One little side note, we have to probably start from 3. Because starting from 2 will always make a number divisible by 2 and itself, which makes it a non-prime per definition. Another problematic prime number is 5, since the division rule of 5 prevents any of the concatenated groups from ever becoming a prime.</p>
+
+<p>My first attempt looks like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">problem_60</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">usize</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u64</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">group</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">index</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="n">group</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="nf">next_prime</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="n">index</span><span class="p">]);</span>
+
+        <span class="k">if</span> <span class="nf">is_prime_pair_set</span><span class="p">(</span><span class="o">&amp;</span><span class="n">group</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="n">index</span> <span class="o">==</span> <span class="n">size</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">{</span>
+                <span class="k">break</span><span class="p">;</span>
+            <span class="p">}</span>
+
+            <span class="k">let</span> <span class="n">next_prime</span> <span class="o">=</span> <span class="nf">next_prime</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="n">index</span><span class="p">]);</span>
+            <span class="n">group</span><span class="nf">.push</span><span class="p">(</span><span class="n">next_prime</span><span class="p">);</span>
+            <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="nd">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span> <span class="n">group</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="n">group</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.sum</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="nd">#[test]</span>
+<span class="k">fn</span> <span class="nf">test_problem_60</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_60</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="mi">792</span><span class="p">);</span>
+    <span class="nd">assert_eq!</span><span class="p">(</span><span class="nf">problem_60</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="mi">1</span><span class="p">);</span> <span class="c1">// I don't know the result</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>This resolves pretty quickly for a group of 4, and I actually get the correct value as described in the puzzle. But it takes a horrible amount of time to find a fifth number; high-likely because there isn’t one. To prevent it from looking forever, I’m setting a static upper bound of <code class="language-plaintext highlighter-rouge">1_000_000</code>. Obviously, this is completely baseless, but it will prevent the code from looking till infinity and beyond for another prime number. If it hits the upper bound, I will reset the index to 1 and drop the rest of the values (where index &gt; 1) from the group. The code should change <code class="language-plaintext highlighter-rouge">[3, 7, X2, X3, X4]</code>, to <code class="language-plaintext highlighter-rouge">[3, 11]</code> and continue from this new starting group. After implementing this, the code looks like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="k">mut</span> <span class="n">max</span> <span class="o">=</span> <span class="mi">1_000_000</span><span class="p">;</span>
+<span class="k">let</span> <span class="k">mut</span> <span class="n">group</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="k">let</span> <span class="k">mut</span> <span class="n">index</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+<span class="k">loop</span> <span class="p">{</span>
+    <span class="n">group</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="nf">next_prime</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="n">index</span><span class="p">]);</span>
+
+    <span class="k">if</span> <span class="nf">is_prime_pair_set</span><span class="p">(</span><span class="o">&amp;</span><span class="n">group</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="o">==</span> <span class="n">size</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">total</span> <span class="o">=</span> <span class="n">group</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.sum</span><span class="p">();</span>
+
+            <span class="k">if</span> <span class="n">total</span> <span class="o">&lt;</span> <span class="n">max</span> <span class="p">{</span>
+                <span class="n">max</span> <span class="o">=</span> <span class="n">total</span>
+            <span class="p">}</span>
+
+            <span class="k">break</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">let</span> <span class="n">next_prime</span> <span class="o">=</span> <span class="nf">next_prime</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="n">index</span><span class="p">]);</span>
+        <span class="n">group</span><span class="nf">.push</span><span class="p">(</span><span class="n">next_prime</span><span class="p">);</span>
+        <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="n">group</span><span class="nf">.iter</span><span class="p">()</span><span class="py">.sum</span><span class="p">::</span><span class="o">&lt;</span><span class="nb">u64</span><span class="o">&gt;</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">max</span> <span class="p">{</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="mi">1</span><span class="o">..</span><span class="n">index</span> <span class="p">{</span> <span class="n">group</span><span class="nf">.pop</span><span class="p">();</span> <span class="p">}</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nd">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span> <span class="n">group</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">max</span>
+</code></pre></div></div>
+
+<p>After leaving this running, it produced a result of 98003.</p>
+
+<p>However, like I described earlier, this can be the highest possible value for a starting value of 3. But perhaps for 7 it will give us a lower value. Now that I know that the maximum is below 100K, I’ll set the limit to 100K to make the algorithm a lot faster. Still with 100K as the upper bound, finding the first group takes a whopping 16.42 seconds, which is rather painful. I let the code run for another while until the first value of the group goes over the upper bound. Running this code, however, becomes rather painful performance wise, so perhaps 98003 is the answer? Spoiler alert: it isn’t.</p>
+
+<p>After letting this newer code run for a while, I’m seeing that there’s definitely another group of 5 primes, starting with 13, which produces a lower upper bound. In the meantime, instead of calculating the next prime, I’ll be using a sieving function to determine the next prime. This should be quite a bit faster. However, this is still painfully slow because of the height of the prime numbers it needs to validate. The highest can be a concatenation of 99.999 and 99.9999 because of my initial upper bound. Still, I’ll use it to determine the next prime in the group, but I won’t be using it to validate if a prime number is actually a prime number for my prime pair set function I wrote earlier.</p>
+
+<p>With 13 as the initial prime in the group, a value appears of 26033, which is high likely the correct answer. I stop the code because it has to run for 15-20 minutes to even resolve all the possible prime groups with 13, that sum up to below 98003. The full code now looks like this:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">problem_60</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">usize</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u64</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">primes</span> <span class="o">=</span> <span class="nf">sieve_of_erato</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">);</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">upper_bound</span> <span class="o">=</span> <span class="mi">100_000</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">group</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[];</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">index</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">start</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="k">match</span> <span class="n">group</span><span class="nf">.get</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nf">Some</span><span class="p">(</span><span class="n">_</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="p">{</span>
+                <span class="n">group</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="nf">find_next</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="o">&amp;</span><span class="n">primes</span><span class="p">)</span>
+            <span class="p">}</span>
+            <span class="nb">None</span> <span class="k">=&gt;</span> <span class="p">{</span>
+                <span class="k">let</span> <span class="n">value</span> <span class="o">=</span> <span class="k">if</span> <span class="n">index</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+                    <span class="n">group</span><span class="p">[</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                    <span class="n">start</span>
+                <span class="p">};</span>
+
+                <span class="n">group</span><span class="nf">.push</span><span class="p">(</span><span class="nf">find_next</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">primes</span><span class="p">))</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+
+        <span class="k">let</span> <span class="n">total</span> <span class="o">=</span> <span class="n">group</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.sum</span><span class="p">();</span>
+
+        <span class="k">if</span> <span class="nf">is_prime_pair_set</span><span class="p">(</span><span class="o">&amp;</span><span class="n">group</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="n">group</span><span class="nf">.len</span><span class="p">()</span> <span class="o">==</span> <span class="n">size</span> <span class="p">{</span>
+                <span class="k">if</span> <span class="n">total</span> <span class="o">&lt;</span> <span class="n">upper_bound</span> <span class="p">{</span>
+                    <span class="nd">println!</span><span class="p">(</span><span class="s">"🥁 {}"</span><span class="p">,</span> <span class="n">total</span><span class="p">);</span>
+                    <span class="n">group</span><span class="nf">.truncate</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+                    <span class="n">index</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+                    <span class="n">start</span> <span class="o">=</span> <span class="nf">find_next</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">primes</span><span class="p">);</span>
+                    <span class="n">upper_bound</span> <span class="o">=</span> <span class="n">total</span><span class="p">;</span>
+                <span class="p">}</span>
+                <span class="k">continue</span><span class="p">;</span>
+            <span class="p">}</span>
+
+            <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">if</span> <span class="n">group</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">upper_bound</span> <span class="p">{</span>
+            <span class="k">break</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="c1">// Piss poor reset function</span>
+        <span class="k">if</span> <span class="n">total</span> <span class="o">&gt;</span> <span class="n">upper_bound</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="p">{</span>
+                <span class="n">group</span><span class="nf">.truncate</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+                <span class="n">index</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="nd">println!</span><span class="p">(</span><span class="s">"{} {:?}"</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">group</span><span class="p">);</span>
+                <span class="n">group</span><span class="nf">.truncate</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+                <span class="n">index</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="p">}</span>
+
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">upper_bound</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>It’s not the best looking code, and I’m not proud of it either, but it does give a result at some point. I’m kind of curious if extending the sieve till <code class="language-plaintext highlighter-rouge">10_000_000_000</code> will have a negative effect (to make the test for <code class="language-plaintext highlighter-rouge">is_prime</code> a bit faster).</p>
+
+<h3 id="the-10_000_000_000-length-array">The 10_000_000_000 length array</h3>
+
+<p>Considering that these are all booleans, I’m kind of curious how much memory this will slurp. However, running this blurb of code …</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="n">sieve</span> <span class="o">=</span> <span class="nf">sieve_of_erato</span><span class="p">(</span><span class="mi">10_000_000_000</span><span class="p">);</span>
+</code></pre></div></div>
+<p>… will for sure break your computer, and dumping this in some variable is going to eat way too much memory. Next idea!</p>
+
+<h3 id="caching-the-primes">Caching the primes</h3>
+
+<p>I’m probably checking a lot of primes that I’ve already seen before in one shape or another, so it might be an idea to cache the known culprits.</p>
+
+<p>With a simple <code class="language-plaintext highlighter-rouge">HashSet</code> as my cache, the code resolves in 121.41s, which is still a tad slow, but it does actually resolve in a reasonable time. That’s to say, it performs better than &gt; 60 minutes (I have no idea how slow the code above is, because I’ve been way to impatient to let it finish). The full code including the caching can be seen in the GitHub link below. On another machine, which has better specs, it finishes in 64.08s.</p>
+
+<p>If I however compile the actual project with <code class="language-plaintext highlighter-rouge">cargo build --release</code> and run the optimized release binary, it manages to resolve in 5.01s. This is fast enough for my taste, but perhaps it can be done faster in some other shape or way. I will return to this one, because it is actually quite an interesting challenge. To be continued …</p>
+
+
+
+  
+
+
+<p>
+  <strong>
+    The full solution is available on
+    <a target="_blank" href="https://codeberg.org/grdw/euler/src/branch/main/p0060">Codeberg</a>.
+  </strong>
+</p>
+
+
+<div class="complexity"><a class="complexity-1" href="/2022/09/16/project-euler-63-powerful-digit-counts.html">63</a><a class="complexity-1" href="/2022/09/16/project-euler-62-cubic-permutations.html">62</a><a class="complexity-3" href="/2022/09/12/project-euler-61-cyclical-figurate-numbers.html">61</a><a class="complexity-3" href="/2022/09/12/project-euler-60-prime-pair-sets.html">60</a><a class="complexity-2" href="/2022/09/12/project-euler-59-xor-decryption.html">59</a><a class="complexity-3" href="/2022/09/10/project-euler-57-square-root-convergents.html">57</a><a class="complexity-1" href="/2021/12/04/project-euler-56-powerful-digit-sum.html">56</a><a class="complexity-1" href="/2021/11/30/project-euler-55-lychrel-numbers.html">55</a><a class="complexity-1" href="/2021/11/28/project-euler-54-poker-hands.html">54</a><a class="complexity-3" href="/2021/11/28/project-euler-53-combinatoric-selections.html">53</a><a class="complexity-1" href="/2021/11/21/project-euler-52-permuted-multiples.html">52</a><a class="complexity-2" href="/2021/11/21/project-euler-51-prime-digit-replacements.html">51</a><a class="complexity-2" href="/2021/11/21/project-euler-50-consecutive-prime-sum.html">50</a><a class="complexity-3" href="/2021/11/19/project-euler-49-prime-permutations.html">49</a><a class="complexity-2" href="/2021/11/19/project-euler-48-self-powers.html">48</a><a class="complexity-1" href="/2021/11/18/project-euler-47-distinct-prime-factors.html">47</a><a class="complexity-1" href="/2021/11/15/project-euler-46-goldbachs-other-conjecture.html">46</a><a class="complexity-1" href="/2021/11/15/project-euler-45-triangular-pentagonal-and-hexagonal.html">45</a><a class="complexity-2" href="/2021/11/14/project-euler-44-pentagon-numbers.html">44</a><a class="complexity-2" href="/2021/11/14/project-euler-43-sub-string-divisibility.html">43</a><a class="complexity-1" href="/2021/11/13/project-euler-42-coded-triangle-numbers.html">42</a><a class="complexity-2" href="/2021/11/12/project-euler-41-pandigital-prime.html">41</a><a class="complexity-1" href="/2021/11/11/project-euler-40-champernownes-constant.html">40</a><a class="complexity-1" href="/2021/11/11/project-euler-39-integer-right-triangles.html">39</a><a class="complexity-1" href="/2021/11/10/project-euler-38-pandigital-multiples.html">38</a><a class="complexity-1" href="/2021/11/09/project-euler-37-truncatable-primes.html">37</a><a class="complexity-1" href="/2021/11/09/project-euler-36-double-base-palindromes.html">36</a><a class="complexity-1" href="/2021/11/09/project-euler-35-circular-primes.html">35</a><a class="complexity-1" href="/2021/11/08/project-euler-34-digit-factorials.html">34</a><a class="complexity-2" href="/2021/11/07/project-euler-33-digit-cancelling-fractions.html">33</a><a class="complexity-2" href="/2021/11/06/project-euler-32-pandigital-products.html">32</a><a class="complexity-3" href="/2021/11/06/project-euler-31-coin-sums.html">31</a><a class="complexity-1" href="/2021/11/05/project-euler-30-digit-fifth-powers.html">30</a><a class="complexity-2" href="/2021/11/04/project-euler-29-distinct-powers.html">29</a><a class="complexity-1" href="/2021/11/03/project-euler-28-number-spiral-diagonals.html">28</a><a class="complexity-1" href="/2021/11/02/project-euler-27-quadratic-primes.html">27</a><a class="complexity-2" href="/2021/11/01/project-euler-26-reciprocal-cycles.html">26</a><a class="complexity-1" href="/2021/10/31/project-euler-25-1000-digit-fibonacci-number.html">25</a><a class="complexity-2" href="/2021/10/30/project-euler-24-lexicographic-permutations.html">24</a><a class="complexity-3" href="/2021/10/30/project-euler-23-non-abundant-sums.html">23</a><a class="complexity-1" href="/2021/10/30/project-euler-22-names-scores.html">22</a><a class="complexity-1" href="/2021/10/29/project-euler-21-amicable-numbers.html">21</a><a class="complexity-1" href="/2021/10/29/project-euler-20-factorial-digit-sum.html">20</a><a class="complexity-1" href="/2021/10/28/project-euler-19-counting-sundays.html">19</a><a class="complexity-2" href="/2021/10/28/project-euler-18-maximum-path-sum-i.html">18</a><a class="complexity-1" href="/2021/10/27/project-euler-17-number-letter-counts.html">17</a><a class="complexity-3" href="/2021/10/26/project-euler-16-power-digit-sum.html">16</a><a class="complexity-2" href="/2021/10/25/project-euler-15-lattice-paths.html">15</a><a class="complexity-1" href="/2021/10/25/project-euler-14-longest-collatz-sequence.html">14</a><a class="complexity-2" href="/2021/10/24/project-euler-13-large-sum.html">13</a><a class="complexity-1" href="/2021/10/24/project-euler-12-highly-divisible-triangular-number.html">12</a><a class="complexity-2" href="/2021/10/24/project-euler-11-largest-product-in-a-grid.html">11</a><a class="complexity-1" href="/2021/10/24/project-euler-10-summation-of-primes.html">10</a><a class="complexity-2" href="/2021/10/23/project-euler-9-special-pythagorean-triplet.html">9</a><a class="complexity-1" href="/2021/10/23/project-euler-8-largest-product-in-a-series.html">8</a><a class="complexity-1" href="/2021/10/23/project-euler-7-10001st-prime.html">7</a><a class="complexity-1" href="/2021/10/23/project-euler-6-sum-square-difference.html">6</a><a class="complexity-1" href="/2021/10/23/project-euler-5-smallest-multiple.html">5</a><a class="complexity-1" href="/2021/10/23/project-euler-4-largest-palindrome-product.html">4</a><a class="complexity-2" href="/2021/10/23/project-euler-3-largest-prime-factor.html">3</a><a class="complexity-1" href="/2021/10/23/project-euler-2-even-fibonacci-numbers.html">2</a><a class="complexity-1" href="/2021/10/23/project-euler-1-multiples-of-3-or-5.html">1</a></div>
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Sep 12, 2022 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2022-09-12-project-euler-60-prime-pair-sets.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>

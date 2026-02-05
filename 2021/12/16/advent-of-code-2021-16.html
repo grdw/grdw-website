@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Advent of code 2021: Day 16
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Advent of code 2021: Day 16"/>
+    
+    
+    <meta name="description" content="Part 1
+Feel free to read the puzzle text yourself, because it’s quite the book to read. The input is a hexadecimal number, which needs to be converted to binary in a very specific way. The binary contains a packet, which itself contains many packets. The data-structure is: packets within packets within packets within a packet (did anybody say recursion?). The first part is to parse the entire hierarchy of the packet structure and sum all the version numbers (bits 0 till 3 of a packet).
+
+"/>
+    <meta name="og:description" content="Part 1
+Feel free to read the puzzle text yourself, because it’s quite the book to read. The input is a hexadecimal number, which needs to be converted to binary in a very specific way. The binary contains a packet, which itself contains many packets. The data-structure is: packets within packets within packets within a packet (did anybody say recursion?). The first part is to parse the entire hierarchy of the packet structure and sum all the version numbers (bits 0 till 3 of a packet).
+
+"/>
+    
+    
+    
+    <meta name="keywords" content=""/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+}
+
+.language-plaintext.highlighter-rouge { color: #FF6666 }
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Advent of code 2021: Day 16
+</h1>
+
+<ul class="tags">
+
+</ul>
+
+
+  <p>
+  This article is part of a series where I'll be diving head first into the <a href="https://adventofcode.com/2021">Advent of code 2021</a>. I'll be documenting the challenge of solving such a puzzle and how I got to the answer. I want to prefix this by stating that I can't cheat for any of these challenges; with that, I mean I can't look up any other implementations online.
+</p>
+
+<p>
+  In this article I'll be solving:
+  <a target="_blank" href="https://adventofcode.com/2021/day/16">Advent of code 2021: Day #16</a>.
+</p>
+
+
+
+<h3 id="part-1">Part 1</h3>
+<p>Feel free to read the puzzle text yourself, because it’s quite the book to read. The input is a hexadecimal number, which needs to be converted to binary in a very specific way. The binary contains a packet, which itself contains many packets. The data-structure is: packets within packets within packets within a packet (did anybody say recursion?). The first part is to parse the entire hierarchy of the packet structure and sum all the version numbers (bits 0 till 3 of a packet).</p>
+
+<p>Initially, I began by taking the hexadecimal string and turning it into a binary. According to the puzzle, each hexadecimal character needs to be transformed into a 4-bits binary:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="k">mut</span> <span class="n">start</span> <span class="o">=</span> <span class="nn">String</span><span class="p">::</span><span class="nf">from</span><span class="p">(</span><span class="s">""</span><span class="p">);</span>
+
+<span class="k">for</span> <span class="n">b</span> <span class="k">in</span> <span class="n">bytes</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="n">b</span> <span class="o">&lt;</span> <span class="o">&amp;</span><span class="mi">11</span> <span class="p">{</span> <span class="k">continue</span> <span class="p">};</span>
+    <span class="k">let</span> <span class="n">s</span> <span class="o">=</span> <span class="nd">format!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span> <span class="o">*</span><span class="n">b</span> <span class="k">as</span> <span class="nb">char</span><span class="p">);</span>
+    <span class="k">let</span> <span class="nb">int</span> <span class="o">=</span> <span class="nn">u64</span><span class="p">::</span><span class="nf">from_str_radix</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span><span class="nf">.unwrap</span><span class="p">();</span>
+    <span class="k">let</span> <span class="n">binary</span> <span class="o">=</span> <span class="nd">format!</span><span class="p">(</span><span class="s">"{:04b}"</span><span class="p">,</span> <span class="nb">int</span><span class="p">);</span>
+
+    <span class="n">start</span><span class="nf">.push_str</span><span class="p">(</span><span class="o">&amp;</span><span class="n">binary</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Next up I started taking string slices, like such:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="n">version</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">binary_string</span><span class="p">[</span><span class="mi">0</span><span class="o">..</span><span class="mi">3</span><span class="p">];</span>
+<span class="k">let</span> <span class="n">type_id</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">binary_string</span><span class="p">[</span><span class="mi">3</span><span class="o">..</span><span class="mi">6</span><span class="p">];</span>
+<span class="c1">// etc.</span>
+</code></pre></div></div>
+
+<p>However, this becomes very tedious when 11 or 15 bits have to be read consecutively. If only Rust had some sort of <code class="language-plaintext highlighter-rouge">StringIO</code>? It turns out it does, it is called <code class="language-plaintext highlighter-rouge">Cursor</code> in Rust. With <code class="language-plaintext highlighter-rouge">Cursor</code> I was able to parse the entire structure rather easily. First I defined a <code class="language-plaintext highlighter-rouge">read_ahead</code> method, which was able to move the cursor ahead a bunch of bytes, and turn said buffer into an integer (which is what needed to happen most of the reads):</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">read_ahead</span><span class="p">(</span><span class="n">cursor</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="n">Cursor</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">bytes</span><span class="p">:</span> <span class="nb">usize</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u64</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">buf</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">;</span> <span class="n">bytes</span><span class="p">];</span>
+    <span class="k">let</span> <span class="n">_c</span> <span class="o">=</span> <span class="n">cursor</span><span class="nf">.read_exact</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="n">buf</span><span class="p">);</span>
+    <span class="k">let</span> <span class="n">version</span> <span class="o">=</span> <span class="nn">str</span><span class="p">::</span><span class="nf">from_utf8</span><span class="p">(</span><span class="o">&amp;</span><span class="n">buf</span><span class="p">)</span><span class="nf">.unwrap</span><span class="p">();</span>
+    <span class="nn">u64</span><span class="p">::</span><span class="nf">from_str_radix</span><span class="p">(</span><span class="o">&amp;</span><span class="n">version</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="nf">.unwrap</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Another little read-method I needed was one which could parse literal values, which are packets with <code class="language-plaintext highlighter-rouge">type_id</code> 4. Feel free to look up what that means in the original puzzle text, but here is how that functions:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">read_literal_value</span><span class="p">(</span><span class="n">cursor</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="n">Cursor</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u64</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">total</span> <span class="o">=</span> <span class="nn">String</span><span class="p">::</span><span class="nf">new</span><span class="p">();</span>
+    <span class="k">loop</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="k">mut</span> <span class="n">buf</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">;</span> <span class="mi">5</span><span class="p">];</span>
+        <span class="k">let</span> <span class="n">_c</span> <span class="o">=</span> <span class="n">cursor</span><span class="nf">.read_exact</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="n">buf</span><span class="p">);</span>
+        <span class="k">let</span> <span class="n">version</span> <span class="o">=</span> <span class="nn">str</span><span class="p">::</span><span class="nf">from_utf8</span><span class="p">(</span><span class="o">&amp;</span><span class="n">buf</span><span class="p">)</span><span class="nf">.unwrap</span><span class="p">();</span>
+
+        <span class="n">total</span><span class="nf">.push_str</span><span class="p">(</span><span class="o">&amp;</span><span class="n">version</span><span class="p">[</span><span class="mi">1</span><span class="o">..</span><span class="mi">5</span><span class="p">]);</span>
+
+        <span class="k">if</span> <span class="o">&amp;</span><span class="n">version</span><span class="p">[</span><span class="o">..</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s">"0"</span> <span class="p">{</span>
+            <span class="k">break</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nn">u64</span><span class="p">::</span><span class="nf">from_str_radix</span><span class="p">(</span><span class="o">&amp;</span><span class="n">total</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="nf">.unwrap</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Next up I needed, a parse-method which can parse the full structure, with all its quirks and little edge-cases:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">pub</span> <span class="k">fn</span> <span class="nf">parse</span><span class="p">(</span><span class="n">cursor</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="n">Cursor</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">counter</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="nb">u64</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">version</span> <span class="o">=</span> <span class="nf">read_ahead</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>
+    <span class="k">let</span> <span class="n">type_id</span> <span class="o">=</span> <span class="nf">read_ahead</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>
+
+    <span class="o">*</span><span class="n">counter</span> <span class="o">+=</span> <span class="n">version</span><span class="p">;</span>
+
+    <span class="k">if</span> <span class="n">type_id</span> <span class="o">==</span> <span class="mi">4</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">_value</span> <span class="o">=</span> <span class="nf">read_literal_value</span><span class="p">(</span><span class="n">cursor</span><span class="p">);</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+        <span class="k">let</span> <span class="n">type_length_id</span> <span class="o">=</span> <span class="nf">read_ahead</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+
+        <span class="k">if</span> <span class="n">type_length_id</span> <span class="o">==</span> <span class="mi">0</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">total_length</span> <span class="o">=</span> <span class="nf">read_ahead</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="mi">15</span><span class="p">);</span>
+            <span class="nf">parse_with_read_limit</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="n">total_length</span><span class="p">,</span> <span class="n">counter</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="n">type_length_id</span> <span class="o">==</span> <span class="mi">1</span> <span class="p">{</span>
+            <span class="k">let</span> <span class="n">number_of_packs</span> <span class="o">=</span> <span class="nf">read_ahead</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="mi">11</span><span class="p">);</span>
+            <span class="nf">parse_with_packet_limit</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="n">number_of_packs</span><span class="p">,</span> <span class="n">counter</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span> <span class="nf">parse_with_read_limit</span><span class="p">(</span>
+    <span class="n">cursor</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="n">Cursor</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="n">limit</span><span class="p">:</span> <span class="nb">u64</span><span class="p">,</span>
+    <span class="n">counter</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="nb">u64</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="n">curr_poss</span> <span class="o">=</span> <span class="n">cursor</span><span class="nf">.position</span><span class="p">();</span>
+    <span class="k">let</span> <span class="n">limit</span> <span class="o">=</span> <span class="n">curr_poss</span> <span class="o">+</span> <span class="n">limit</span><span class="p">;</span>
+
+    <span class="k">while</span> <span class="n">cursor</span><span class="nf">.position</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">limit</span> <span class="p">{</span>
+        <span class="nf">parse</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="n">counter</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span> <span class="nf">parse_with_packet_limit</span><span class="p">(</span>
+    <span class="n">cursor</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="n">Cursor</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="n">limit</span><span class="p">:</span> <span class="nb">u64</span><span class="p">,</span>
+    <span class="n">counter</span><span class="p">:</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="nb">u64</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="k">while</span> <span class="n">count</span> <span class="o">&lt;</span> <span class="n">limit</span> <span class="p">{</span>
+        <span class="nf">parse</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="n">counter</span><span class="p">);</span>
+        <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>To successfully resolve part 1 of this adventure:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="n">bytes</span> <span class="o">=</span> <span class="n">display_string</span><span class="nf">.as_bytes</span><span class="p">();</span>
+<span class="k">let</span> <span class="k">mut</span> <span class="n">cursor</span> <span class="o">=</span> <span class="nf">bytes_to_bin</span><span class="p">(</span><span class="o">&amp;</span><span class="n">bytes</span><span class="p">);</span>
+<span class="k">let</span> <span class="k">mut</span> <span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="nn">p1</span><span class="p">::</span><span class="nf">parse</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="n">cursor</span><span class="p">,</span> <span class="o">&amp;</span><span class="k">mut</span> <span class="n">counter</span><span class="p">);</span>
+<span class="nd">println!</span><span class="p">(</span><span class="s">"The sum of version numbers is: {}"</span><span class="p">,</span> <span class="n">counter</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>The first part was quite a lot of reading, but nothing too hard. I did learn how to use <code class="language-plaintext highlighter-rouge">Cursor</code> in Rust and how to deal with a thing I know as <code class="language-plaintext highlighter-rouge">StringIO</code> in Ruby.</p>
+
+<h3 id="part-2">Part 2</h3>
+<p>This is where things get really, really juicy. It turns out that packets have <code class="language-plaintext highlighter-rouge">types</code>. In part 1 we already touched upon packets of type 4, which meant they were literal values, but in part 2 we get to learn what the others do. There are in total 8 types of operation packets (feel free to look up in the original puzzle text what each operation packet type is supposed to represent). The operation packets each execute a different operation on their sub-packets. The way to resolve this puzzle is as follows:</p>
+
+<ul>
+  <li>Make a tree-structure of all the packets</li>
+  <li>Recursively collapse each branch of operation-packets with literal value packets as direct descendants.</li>
+</ul>
+
+<p>One little problem: I have to do this in Rust. Rust is one of the most memory-safe languages out there and will throw a tantrum - and rightfully so - when your code is not memory safe. To make a tree in Rust; I wasn’t sure if I was ready for that one just yet, but I gave it a try. After some research online (and finding many copied articles of other articles, I found a tree structure that I could reasonably use):</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nd">#[derive(Debug,</span> <span class="nd">Clone,</span> <span class="nd">Eq,</span> <span class="nd">PartialEq)]</span>
+<span class="k">pub</span> <span class="k">enum</span> <span class="n">Instruction</span> <span class="p">{</span>
+    <span class="n">No</span><span class="p">,</span>
+    <span class="nf">Number</span><span class="p">(</span><span class="nb">u64</span><span class="p">),</span>
+    <span class="nf">Op</span><span class="p">(</span><span class="nb">u64</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="nd">#[derive(Debug)]</span>
+<span class="k">pub</span> <span class="k">struct</span> <span class="n">Node</span> <span class="p">{</span>
+    <span class="n">children</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">Rc</span><span class="o">&lt;</span><span class="n">RefCell</span><span class="o">&lt;</span><span class="n">Node</span><span class="o">&gt;&gt;&gt;</span><span class="p">,</span>
+    <span class="n">instruction</span><span class="p">:</span> <span class="n">Instruction</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The first trick is extending the code from part 1 and creating an entire tree out of it. The second trick is collapsing the subtrees. The way I collapsed the tree I’ll explain next. Imagine you have just parsed your operation tree:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>          9
+        /
+      + - 8
+    /
+max
+    \
+     * - 7
+       \
+         5
+</code></pre></div></div>
+
+<p>The first trick is to find a node whose children are all “leaf”-nodes (and therefor numbers). The first node in my example which follows this rule is the +-node (the other being the *-node). To collapse this bit into a different tree, we need to parse it onto another tree. We can’t edit the existing tree because we’d have to change the parent-node (<code class="language-plaintext highlighter-rouge">max</code>), to which we don’t have access (thanks Rust). To visualize this process:</p>
+
+<p>Step 1: Read the full tree we just parsed (incl. the root-node):</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>                 9
+               /
+             + - 8
+           /
+root - max
+           \
+            * - 7
+              \
+                5
+</code></pre></div></div>
+
+<p>Step 2: Create a new tree, and step by step add nodes to it (in order of depth) until you reach a node where the children are <em>all</em> leafs. Execute the operation on those children as specified in the puzzle, and you’ll be left with this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>After step 1:
+
+root
+
+After step 2:
+
+root - max
+
+After step 3:
+
+             17
+           /
+root - max
+           \
+             35
+</code></pre></div></div>
+
+<p>Because there are no more nodes to loop over, the loop stops. Obviously, we have to repeat this cycle until we are left with <code class="language-plaintext highlighter-rouge">root - value</code>. That <code class="language-plaintext highlighter-rouge">value</code> is going to be the answer to part 2.</p>
+
+<p>There’s a bit too much code to reasonably copy/paste around, so feel free to check the GitHub-link down below. I learned a lot about trees in Rust and how to collapse them onto different trees.</p>
+
+<p>This was the hardest, yet most enjoyable Advent of code puzzle I encountered so far (I’m not looking at you Day 6). I claimed this star gladly.</p>
+
+
+
+  
+
+
+
+<div class="complexity"><a class="complexity-1" href="/2021/12/17/advent-of-code-2021-17.html">17</a><a class="complexity-4" href="/2021/12/16/advent-of-code-2021-16.html">16</a><a class="complexity-3" href="/2021/12/15/advent-of-code-2021-15.html">15</a><a class="complexity-2" href="/2021/12/14/advent-of-code-2021-14.html">14</a><a class="complexity-1" href="/2021/12/13/advent-of-code-2021-13.html">13</a><a class="complexity-3" href="/2021/12/12/advent-of-code-2021-12.html">12</a><a class="complexity-2" href="/2021/12/11/advent-of-code-2021-11.html">11</a><a class="complexity-1" href="/2021/12/10/advent-of-code-2021-10.html">10</a><a class="complexity-2" href="/2021/12/09/advent-of-code-2021-9.html">9</a><a class="complexity-3" href="/2021/12/08/advent-of-code-2021-8.html">8</a><a class="complexity-1" href="/2021/12/07/advent-of-code-2021-7.html">7</a><a class="complexity-5" href="/2021/12/06/advent-of-code-2021-6.html">6</a><a class="complexity-1" href="/2021/12/05/advent-of-code-2021-5.html">5</a><a class="complexity-1" href="/2021/12/04/advent-of-code-2021-4.html">4</a><a class="complexity-2" href="/2021/12/03/advent-of-code-2021-3.html">3</a><a class="complexity-1" href="/2021/12/02/advent-of-code-2021-2.html">2</a><a class="complexity-1" href="/2021/12/01/advent-of-code-2021-1.html">1</a></div>
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Dec 16, 2021 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2021-12-16-advent-of-code-2021-16.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>
