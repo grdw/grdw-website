@@ -1,5 +1,125 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://grdw.nl/feed.xml" rel="self" type="application/atom+xml" /><link href="https://grdw.nl/" rel="alternate" type="text/html" /><updated>2026-02-08T14:49:12+01:00</updated><id>https://grdw.nl/feed.xml</id><title type="html">grdw</title><subtitle>Gerard&apos;); DROP TABLE users;--
-</subtitle><entry><title type="html">The largest error ever produced</title><link href="https://grdw.nl/2026/02/05/bigger-is-not-always-better.html" rel="alternate" type="text/html" title="The largest error ever produced" /><published>2026-02-05T00:00:00+01:00</published><updated>2026-02-05T00:00:00+01:00</updated><id>https://grdw.nl/2026/02/05/bigger-is-not-always-better</id><content type="html" xml:base="https://grdw.nl/2026/02/05/bigger-is-not-always-better.html"><![CDATA[<style>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://grdw.nl/feed.xml" rel="self" type="application/atom+xml" /><link href="https://grdw.nl/" rel="alternate" type="text/html" /><updated>2026-02-16T10:13:38+01:00</updated><id>https://grdw.nl/feed.xml</id><title type="html">grdw</title><subtitle>Gerard&apos;); DROP TABLE users;--
+</subtitle><entry><title type="html">Ricing tuigreet</title><link href="https://grdw.nl/2026/02/15/tuigreet.html" rel="alternate" type="text/html" title="Ricing tuigreet" /><published>2026-02-15T00:00:00+01:00</published><updated>2026-02-15T00:00:00+01:00</updated><id>https://grdw.nl/2026/02/15/tuigreet</id><content type="html" xml:base="https://grdw.nl/2026/02/15/tuigreet.html"><![CDATA[<p><img src="/img/7/1.resized.gif" alt="arch btw" /></p>
+
+<p>In my recent adventures with Linux I managed to finally join the squad of Archers <a href="https://bsky.app/profile/fietsband.bsky.social/post/3metsp7kmz22j">by installing Arch Linux</a> - again. The last time I tried this was in the year of 2016, and after seriously not liking it, I switched (back) to Debian instead. In those 10 years the experience for installing has improved massively I have to add (and this is without using an ‘arch install’ script which I didn’t even knew existed). Obviously the amount of customization options are incredible.</p>
+
+<p>One of these customizations I got into was using <a href="https://wiki.archlinux.org/title/Greetd"><code class="language-plaintext highlighter-rouge">greetd</code></a> alongside <a href="https://github.com/apognu/tuigreet"><code class="language-plaintext highlighter-rouge">tuigreet</code></a>. <code class="language-plaintext highlighter-rouge">greetd</code> is a very minimal login greeter, and adding <code class="language-plaintext highlighter-rouge">tuigreet</code> on top just adds a bit of ASCII-styling. The downside of <code class="language-plaintext highlighter-rouge">tuigreet</code> is that it looks horrific when you don’t tweak any of the settings. This article will teach you how to make it look better. Is anybody hungry for some rice?</p>
+
+<h2 id="colors">Colors</h2>
+
+<p>The first thing is tweaking the colors of the Linux terminal <code class="language-plaintext highlighter-rouge">greetd</code> loads in. This was quite the adventure, and took a bit of tinkering, but the way you do this is through <code class="language-plaintext highlighter-rouge">setvtrgb</code> - a command that looks as if somebody smacked his fist on a keyboard - and a file with exactly 16 colors, like so:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#090618
+#C34043
+#76946A
+#C0A36E
+#7E9CD8
+#957FB8
+#6A9589
+#C8C093
+#727169
+#E82424
+#98BB6C
+#E6C384
+#7FB4CA
+#938AA9
+#7AA89F
+#DCD7BA
+</code></pre></div></div>
+
+<p>Store these in a file f.e. <code class="language-plaintext highlighter-rouge">tui-colors</code> and run:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>setvtrgb tui-colors
+</code></pre></div></div>
+
+<p>That’s it!</p>
+
+<p>The way the colors are organized are in the standard ANSI order:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#090618 --&gt; black
+#C34043 --&gt; red
+#76946A --&gt; green
+#C0A36E --&gt; yellow
+#7E9CD8 --&gt; blue
+#957FB8 --&gt; magenta
+#6A9589 --&gt; cyan
+#C8C093 --&gt; white
+#727169 --&gt; bright black
+#E82424 --&gt; bright red
+#98BB6C --&gt; bright green
+#E6C384 --&gt; bright yellow
+#7FB4CA --&gt; bright blue
+#938AA9 --&gt; bright magenta
+#7AA89F --&gt; bright cyan
+#DCD7BA --&gt; bright white
+</code></pre></div></div>
+
+<h2 id="fonts">Fonts</h2>
+
+<p>You can also tweak the font with the <code class="language-plaintext highlighter-rouge">setfont</code> command, using any of the fonts listed under <code class="language-plaintext highlighter-rouge">/usr/share/kbd/consolefonts/</code> (make sure to forget about the <code class="language-plaintext highlighter-rouge">.psf(u).gz</code> extension). To make the font changes permanent you have to add a line to <code class="language-plaintext highlighter-rouge">/etc/vconsole.conf</code> with the following text as an example: <code class="language-plaintext highlighter-rouge">FONT=&lt;name-of-font&gt;</code>; easy does it.</p>
+
+<h2 id="theme-its-just-colors-again">Theme (it’s just colors again)</h2>
+
+<p>Finally you can also tweak the theme of <code class="language-plaintext highlighter-rouge">tuigreet</code> with the <code class="language-plaintext highlighter-rouge">--theme</code> flag and give some of its elements some custom colors like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>border=green;
+text=cyan;
+prompt=magenta;
+time=red;
+action=blue;
+button=yellow;
+container=black;
+input=red
+</code></pre></div></div>
+
+<p>Don’t forget to remove all the newlines and whitespace to make it one single line of unreadable text, like the author intended.</p>
+
+<p>Also the names of the bright variations of the colors are different in <code class="language-plaintext highlighter-rouge">tuigreet</code> to the names I listed above, namely they are:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>black
+red
+green
+yellow
+blue
+magenta
+cyan
+gray
+darkgray
+lightred
+lightgreen
+lightyellow
+lightblue
+lightmagenta
+lightcyan
+white
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="final-final-v12finalno-reallypdf-version">Final final v1.2.final.no-really.pdf version</h2>
+
+<p>After tinkering a bit too much, I ended up with the following minimal setup for a nice tui greeter (all the files below are stored under <code class="language-plaintext highlighter-rouge">/etc/greetd</code>):</p>
+
+<div class="language-toml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># config.toml</span>
+<span class="nn">[terminal]</span>
+<span class="py">vt</span> <span class="p">=</span> <span class="mi">1</span>
+
+<span class="nn">[default_session]</span>
+<span class="py">command</span> <span class="p">=</span> <span class="s">"bash /etc/greetd/start.sh"</span>
+<span class="py">user</span> <span class="p">=</span> <span class="s">"greeter"</span>
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># start.sh</span>
+<span class="c">#!/bin/bash</span>
+
+<span class="nb">set</span> <span class="nt">-e</span>
+
+setvtrgb /etc/greetd/tui-colors
+tuigreet <span class="nt">--theme</span> <span class="nv">border</span><span class="o">=</span>green<span class="p">;</span><span class="nv">text</span><span class="o">=</span>cyan<span class="p">;</span><span class="nv">prompt</span><span class="o">=</span>magenta<span class="p">;</span><span class="nb">time</span><span class="o">=</span>red<span class="p">;</span><span class="nv">action</span><span class="o">=</span>blue<span class="p">;</span><span class="nv">button</span><span class="o">=</span>yellow<span class="p">;</span><span class="nv">container</span><span class="o">=</span>black<span class="p">;</span><span class="nv">input</span><span class="o">=</span>red <span class="se">\</span>
+	 <span class="nt">--cmd</span> niri-session
+</code></pre></div></div>
+
+<p>Of course the <code class="language-plaintext highlighter-rouge">tui-colors</code> file I mentioned earlier also has to be there. Don’t forget to make the bash script executable: <code class="language-plaintext highlighter-rouge">chmod +x /etc/greetd/start.sh</code>, and voila, you’ve just styled the greeter. I will add a screenshot of it if I knew how to make one from the Linux console ….</p>]]></content><author><name></name></author><category term="arch linux akshually btw" /><summary type="html"><![CDATA[]]></summary></entry><entry><title type="html">The largest error ever produced</title><link href="https://grdw.nl/2026/02/05/bigger-is-not-always-better.html" rel="alternate" type="text/html" title="The largest error ever produced" /><published>2026-02-05T00:00:00+01:00</published><updated>2026-02-05T00:00:00+01:00</updated><id>https://grdw.nl/2026/02/05/bigger-is-not-always-better</id><content type="html" xml:base="https://grdw.nl/2026/02/05/bigger-is-not-always-better.html"><![CDATA[<style>
 div.language-plaintext { font-size: 20% }
 </style>
 
@@ -4135,52 +4255,4 @@ cd ab 01 00 07 00 00 00 &lt;-- Magical constant 🪄
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSocket">WebSocket</a></li>
   <li><a href="https://socketsbay.com/test-websockets">SocketsBay</a></li>
   <li><a href="https://blog.postman.com/introducing-postman-websocket-echo-service/">Postman Websockets</a></li>
-</ol>]]></content><author><name></name></author><summary type="html"><![CDATA[Introduction Copying a file across devices is painful. You’re on your phone, but you want to access a file that’s on your laptop. How do you do it? What about the other way around? What about copying any file between any of your devices? I asked my dad how he copies a file from his phone to his computer, and he replied with: “through mail attachments, or I use WeTransfer if it’s too big.”. If you had asked me 5 years ago, I would’ve said: “through Dropbox”. Obviously, all fair solutions to this common problem, but I want to make it a little harder. Instead, I’ll be looking for the easiest and laziest way, to copy a file between devices. On top of that, I’ll add a couple of rules:]]></summary></entry><entry><title type="html">Project Euler #62: Cubic permutations</title><link href="https://grdw.nl/2022/09/16/project-euler-62-cubic-permutations.html" rel="alternate" type="text/html" title="Project Euler #62: Cubic permutations" /><published>2022-09-16T00:00:00+02:00</published><updated>2022-09-16T00:00:00+02:00</updated><id>https://grdw.nl/2022/09/16/project-euler-62-cubic-permutations</id><content type="html" xml:base="https://grdw.nl/2022/09/16/project-euler-62-cubic-permutations.html"><![CDATA[<h3 id="introduction">Introduction</h3>
-
-<p>The full text of the puzzle reads the following:</p>
-
-<blockquote>
-  <p>The cube, 41063625 (345<sup>3</sup>), can be permuted to produce two other cubes: 56623104 (384<sup>3</sup>) and 66430125 (405<sup>3</sup>). In fact, 41063625 is the smallest cube which has exactly three permutations of its digits which are also cube.</p>
-
-  <p>Find the smallest cube for which exactly five permutations of its digits are cube.</p>
-</blockquote>
-
-<h3 id="starting-out">Starting out</h3>
-
-<p>I started out with the initial idea of having an infinite loop that keeps on cubing an ever-increasing number <code class="language-plaintext highlighter-rouge">n</code>. We take all the permutations of <code class="language-plaintext highlighter-rouge">n</code>, and test if they’re cube. If we find 5 cubes, we can stop the loop. The downside to this is “taking all the permutations of <code class="language-plaintext highlighter-rouge">n</code>”. A number like 41063625 already has (40320) <code class="language-plaintext highlighter-rouge">8!</code> permutations. That’s quite a lot of calculations to test if <em>just three</em> of these are a cube. This solution is going to be dreadfully slow.</p>
-
-<p>The other idea I had was to keep the infinite loop, but instead if we find a permutation in one of the previous variations of <code class="language-plaintext highlighter-rouge">n</code> we would merely keep a list of permutations per key. If we find 5 permutations, stop the loop and print out the first item of the list of permutations.</p>
-
-<h3 id="the-code">The code</h3>
-
-<p>To keep the list of previous permutations, we would be using a <code class="language-plaintext highlighter-rouge">HashMap</code>. The key would merely be the digits of the cubed number sorted as a string. We can use the <code class="language-plaintext highlighter-rouge">entry()</code> method on a hash map, to either modify the existing vector, if there is one available, or add a new vector with the cube stored inside of it. We stop the loop once 5 permutations are found, and return the first item (which is going to be the lowest value) of the list of permutations.</p>
-
-<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">let</span> <span class="k">mut</span> <span class="n">list</span><span class="p">:</span> <span class="n">HashMap</span><span class="o">&lt;</span><span class="nb">String</span><span class="p">,</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u128</span><span class="o">&gt;&gt;</span> <span class="o">=</span> <span class="nn">HashMap</span><span class="p">::</span><span class="nf">new</span><span class="p">();</span>
-<span class="k">let</span> <span class="k">mut</span> <span class="n">n</span><span class="p">:</span> <span class="nb">u128</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
-
-<span class="k">loop</span> <span class="p">{</span>
-    <span class="k">let</span> <span class="n">cube</span> <span class="o">=</span> <span class="n">n</span><span class="nf">.pow</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
-    <span class="k">let</span> <span class="k">mut</span> <span class="n">r_chars</span><span class="p">:</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">char</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">cube</span>
-        <span class="nf">.to_string</span><span class="p">()</span>
-        <span class="nf">.chars</span><span class="p">()</span>
-        <span class="nf">.collect</span><span class="p">();</span>
-
-    <span class="n">r_chars</span><span class="nf">.sort_by</span><span class="p">(|</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">|</span> <span class="n">a</span><span class="nf">.cmp</span><span class="p">(</span><span class="n">b</span><span class="p">));</span> <span class="c1">// Sort chars</span>
-    <span class="k">let</span> <span class="n">key</span><span class="p">:</span> <span class="nb">String</span> <span class="o">=</span> <span class="n">r_chars</span><span class="nf">.into_iter</span><span class="p">()</span><span class="nf">.collect</span><span class="p">();</span>
-
-    <span class="n">list</span>
-        <span class="nf">.entry</span><span class="p">(</span><span class="n">key</span><span class="nf">.clone</span><span class="p">())</span>
-        <span class="nf">.and_modify</span><span class="p">(|</span><span class="n">c</span><span class="p">|</span> <span class="n">c</span><span class="nf">.push</span><span class="p">(</span><span class="n">cube</span><span class="p">))</span>
-        <span class="nf">.or_insert</span><span class="p">(</span><span class="nd">vec!</span><span class="p">[</span><span class="n">cube</span><span class="p">]);</span>
-
-    <span class="k">if</span> <span class="k">let</span> <span class="nf">Some</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">=</span> <span class="n">list</span><span class="nf">.get</span><span class="p">(</span><span class="o">&amp;</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
-        <span class="k">if</span> <span class="n">n</span><span class="nf">.len</span><span class="p">()</span> <span class="o">==</span> <span class="mi">5</span> <span class="p">{</span>
-            <span class="k">return</span> <span class="n">n</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="p">}</span>
-    <span class="p">}</span>
-
-    <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
-<span class="p">}</span>
-</code></pre></div></div>
-
-<p>The code runs in 0.05s and returns the correct answer of 127035954683.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Introduction]]></summary></entry></feed>
+</ol>]]></content><author><name></name></author><summary type="html"><![CDATA[Introduction Copying a file across devices is painful. You’re on your phone, but you want to access a file that’s on your laptop. How do you do it? What about the other way around? What about copying any file between any of your devices? I asked my dad how he copies a file from his phone to his computer, and he replied with: “through mail attachments, or I use WeTransfer if it’s too big.”. If you had asked me 5 years ago, I would’ve said: “through Dropbox”. Obviously, all fair solutions to this common problem, but I want to make it a little harder. Instead, I’ll be looking for the easiest and laziest way, to copy a file between devices. On top of that, I’ll add a couple of rules:]]></summary></entry></feed>

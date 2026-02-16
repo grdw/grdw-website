@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+        | Ricing tuigreet
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Ricing tuigreet"/>
+    
+    
+    <meta name="description" content="
+
+"/>
+    <meta name="og:description" content="
+
+"/>
+    
+    
+    <meta name="og:image" content="https://grdw.nl/img/7/1.gif"/>
+    
+    
+    <meta name="keywords" content="arch linux akshually btw"/>
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front {
+  text-align: center;
+}
+
+#graphic {
+  border-bottom: 1px #c8c dashed;
+  margin: 15px auto;
+  padding-bottom: 20px;
+  width: 80%;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 40%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+*/
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+  word-wrap: anywhere;
+}
+
+hr {
+  color: #cc88cc;
+  border-style: dashed;
+}
+
+.language-plaintext.highlighter-rouge {
+  color: #BB1111;
+  font-size: 20px;
+}
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <h1>
+  Ricing tuigreet
+</h1>
+
+<ul class="tags">
+
+<li>arch linux akshually btw</li>
+
+</ul>
+
+
+
+<p><img src="/img/7/1.resized.gif" alt="arch btw" /></p>
+
+<p>In my recent adventures with Linux I managed to finally join the squad of Archers <a href="https://bsky.app/profile/fietsband.bsky.social/post/3metsp7kmz22j">by installing Arch Linux</a> - again. The last time I tried this was in the year of 2016, and after seriously not liking it, I switched (back) to Debian instead. In those 10 years the experience for installing has improved massively I have to add (and this is without using an ‘arch install’ script which I didn’t even knew existed). Obviously the amount of customization options are incredible.</p>
+
+<p>One of these customizations I got into was using <a href="https://wiki.archlinux.org/title/Greetd"><code class="language-plaintext highlighter-rouge">greetd</code></a> alongside <a href="https://github.com/apognu/tuigreet"><code class="language-plaintext highlighter-rouge">tuigreet</code></a>. <code class="language-plaintext highlighter-rouge">greetd</code> is a very minimal login greeter, and adding <code class="language-plaintext highlighter-rouge">tuigreet</code> on top just adds a bit of ASCII-styling. The downside of <code class="language-plaintext highlighter-rouge">tuigreet</code> is that it looks horrific when you don’t tweak any of the settings. This article will teach you how to make it look better. Is anybody hungry for some rice?</p>
+
+<h2 id="colors">Colors</h2>
+
+<p>The first thing is tweaking the colors of the Linux terminal <code class="language-plaintext highlighter-rouge">greetd</code> loads in. This was quite the adventure, and took a bit of tinkering, but the way you do this is through <code class="language-plaintext highlighter-rouge">setvtrgb</code> - a command that looks as if somebody smacked his fist on a keyboard - and a file with exactly 16 colors, like so:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#090618
+#C34043
+#76946A
+#C0A36E
+#7E9CD8
+#957FB8
+#6A9589
+#C8C093
+#727169
+#E82424
+#98BB6C
+#E6C384
+#7FB4CA
+#938AA9
+#7AA89F
+#DCD7BA
+</code></pre></div></div>
+
+<p>Store these in a file f.e. <code class="language-plaintext highlighter-rouge">tui-colors</code> and run:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>setvtrgb tui-colors
+</code></pre></div></div>
+
+<p>That’s it!</p>
+
+<p>The way the colors are organized are in the standard ANSI order:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#090618 --&gt; black
+#C34043 --&gt; red
+#76946A --&gt; green
+#C0A36E --&gt; yellow
+#7E9CD8 --&gt; blue
+#957FB8 --&gt; magenta
+#6A9589 --&gt; cyan
+#C8C093 --&gt; white
+#727169 --&gt; bright black
+#E82424 --&gt; bright red
+#98BB6C --&gt; bright green
+#E6C384 --&gt; bright yellow
+#7FB4CA --&gt; bright blue
+#938AA9 --&gt; bright magenta
+#7AA89F --&gt; bright cyan
+#DCD7BA --&gt; bright white
+</code></pre></div></div>
+
+<h2 id="fonts">Fonts</h2>
+
+<p>You can also tweak the font with the <code class="language-plaintext highlighter-rouge">setfont</code> command, using any of the fonts listed under <code class="language-plaintext highlighter-rouge">/usr/share/kbd/consolefonts/</code> (make sure to forget about the <code class="language-plaintext highlighter-rouge">.psf(u).gz</code> extension). To make the font changes permanent you have to add a line to <code class="language-plaintext highlighter-rouge">/etc/vconsole.conf</code> with the following text as an example: <code class="language-plaintext highlighter-rouge">FONT=&lt;name-of-font&gt;</code>; easy does it.</p>
+
+<h2 id="theme-its-just-colors-again">Theme (it’s just colors again)</h2>
+
+<p>Finally you can also tweak the theme of <code class="language-plaintext highlighter-rouge">tuigreet</code> with the <code class="language-plaintext highlighter-rouge">--theme</code> flag and give some of its elements some custom colors like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>border=green;
+text=cyan;
+prompt=magenta;
+time=red;
+action=blue;
+button=yellow;
+container=black;
+input=red
+</code></pre></div></div>
+
+<p>Don’t forget to remove all the newlines and whitespace to make it one single line of unreadable text, like the author intended.</p>
+
+<p>Also the names of the bright variations of the colors are different in <code class="language-plaintext highlighter-rouge">tuigreet</code> to the names I listed above, namely they are:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>black
+red
+green
+yellow
+blue
+magenta
+cyan
+gray
+darkgray
+lightred
+lightgreen
+lightyellow
+lightblue
+lightmagenta
+lightcyan
+white
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="final-final-v12finalno-reallypdf-version">Final final v1.2.final.no-really.pdf version</h2>
+
+<p>After tinkering a bit too much, I ended up with the following minimal setup for a nice tui greeter (all the files below are stored under <code class="language-plaintext highlighter-rouge">/etc/greetd</code>):</p>
+
+<div class="language-toml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># config.toml</span>
+<span class="nn">[terminal]</span>
+<span class="py">vt</span> <span class="p">=</span> <span class="mi">1</span>
+
+<span class="nn">[default_session]</span>
+<span class="py">command</span> <span class="p">=</span> <span class="s">"bash /etc/greetd/start.sh"</span>
+<span class="py">user</span> <span class="p">=</span> <span class="s">"greeter"</span>
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># start.sh</span>
+<span class="c">#!/bin/bash</span>
+
+<span class="nb">set</span> <span class="nt">-e</span>
+
+setvtrgb /etc/greetd/tui-colors
+tuigreet <span class="nt">--theme</span> <span class="nv">border</span><span class="o">=</span>green<span class="p">;</span><span class="nv">text</span><span class="o">=</span>cyan<span class="p">;</span><span class="nv">prompt</span><span class="o">=</span>magenta<span class="p">;</span><span class="nb">time</span><span class="o">=</span>red<span class="p">;</span><span class="nv">action</span><span class="o">=</span>blue<span class="p">;</span><span class="nv">button</span><span class="o">=</span>yellow<span class="p">;</span><span class="nv">container</span><span class="o">=</span>black<span class="p">;</span><span class="nv">input</span><span class="o">=</span>red <span class="se">\</span>
+	 <span class="nt">--cmd</span> niri-session
+</code></pre></div></div>
+
+<p>Of course the <code class="language-plaintext highlighter-rouge">tui-colors</code> file I mentioned earlier also has to be there. Don’t forget to make the bash script executable: <code class="language-plaintext highlighter-rouge">chmod +x /etc/greetd/start.sh</code>, and voila, you’ve just styled the greeter. I will add a screenshot of it if I knew how to make one from the Linux console ….</p>
+
+
+
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+
+  <div class="info">
+    Published on: Feb 15, 2026 by Gerard -
+    <a href="https://github.com/grdw/grdw/commits/main/_posts/2026-02-15-tuigreet.md" target="_blank">list of changes</a>
+  </div>
+</div>
+
+    </div>
+  </body>
+</html>
