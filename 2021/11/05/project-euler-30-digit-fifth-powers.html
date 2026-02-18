@@ -39,6 +39,7 @@ The puzzle states that there are only three numbers that can be written as their
 
 body {
   font-family: Georgia, Halvetica, serif;
+  background-color: #fffffd;
 }
 
 p,ul,ol {
@@ -54,20 +55,25 @@ h1,h2,h3,h4,h5 { margin: 5px 0 }
 }
 
 /* front-page */
-#front {
+.links {
   text-align: center;
 }
-
-#graphic {
+#front h4 {
   border-bottom: 1px #c8c dashed;
+  color: #c8c;
+  font-weight: normal;
+}
+#front h4 + div {
+  margin-bottom: 10px;
+}
+#graphic {
   margin: 15px auto;
-  padding-bottom: 20px;
-  width: 80%;
+  padding: 20px 0;
   text-align: left;
 }
 
 #graphic pre {
-  width: 40%;
+  width: 50%;
   display: block;
   margin: 0 auto;
   font-size: 125%;
@@ -81,7 +87,6 @@ h1,h2,h3,h4,h5 { margin: 5px 0 }
   text-decoration: none;
 }
 
-*/
 /*Table styling*/
 table {
   border-collapse: collapse;

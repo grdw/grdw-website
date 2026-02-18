@@ -29,6 +29,7 @@
 
 body {
   font-family: Georgia, Halvetica, serif;
+  background-color: #fffffd;
 }
 
 p,ul,ol {
@@ -44,20 +45,25 @@ h1,h2,h3,h4,h5 { margin: 5px 0 }
 }
 
 /* front-page */
-#front {
+.links {
   text-align: center;
 }
-
-#graphic {
+#front h4 {
   border-bottom: 1px #c8c dashed;
+  color: #c8c;
+  font-weight: normal;
+}
+#front h4 + div {
+  margin-bottom: 10px;
+}
+#graphic {
   margin: 15px auto;
-  padding-bottom: 20px;
-  width: 80%;
+  padding: 20px 0;
   text-align: left;
 }
 
 #graphic pre {
-  width: 40%;
+  width: 50%;
   display: block;
   margin: 0 auto;
   font-size: 125%;
@@ -71,7 +77,6 @@ h1,h2,h3,h4,h5 { margin: 5px 0 }
   text-decoration: none;
 }
 
-*/
 /*Table styling*/
 table {
   border-collapse: collapse;
@@ -283,16 +288,25 @@ ul.tags li:not(:last-child) {
       <div id="front">
   <div id="graphic">
     <pre>
- /\___/\
-( o   o )
+           .------------.
+ /\___/\  ( <a href="/cards">Cards</a>, <a href="/about">About</a> )
+( o   o ) /.------------'
 (  =v=  )
 (  <span class='bowtie'>&gt;x&lt;</span>   )
 (         )
 (  _   _   )))))))))))</pre>
+
   </div>
 
   <h1>Something is not right here...</h1>
 <a href="/">Go back</a>
+
+</div>
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
 
 </div>
 
