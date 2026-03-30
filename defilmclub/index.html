@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0' name='viewport'>
+    <title>
+      GRDW
+      
+    </title>
+    <meta charset='utf-8'>
+    <meta content='width=device-width, user-scalable=no' name='viewport'>
+    <meta name="author" content="Gerard"/>
+    
+    
+    <meta name="description" content="Gerard'); DROP TABLE users;--
+"/>
+    <meta name="og:description" content="Gerard'); DROP TABLE users;--
+"/>
+    
+    
+    
+    <style>
+    html {
+  height: 100%;
+  width: 100%;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+body {
+  font-family: Georgia, Halvetica, serif;
+  background-color: #fffffd;
+}
+
+p,ul,ol {
+  text-align: justify;
+  margin: 5px 0 20px 0;
+}
+
+h1,h2,h3,h4,h5 { margin: 5px 0 }
+
+.pg {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* front-page */
+#front h4 {
+  border-bottom: 1px #c8c dashed;
+  color: #c8c;
+  font-weight: normal;
+  margin-top: 30px;
+}
+#front h4 + div {
+  margin-bottom: 10px;
+}
+#graphic {
+  margin: 15px auto;
+  padding: 20px 0;
+  text-align: left;
+}
+
+#graphic pre {
+  width: 50%;
+  display: block;
+  margin: 0 auto;
+  font-size: 125%;
+}
+
+#graphic .bowtie {
+  color: #C32A8A;
+}
+
+.pagination a {
+  text-decoration: none;
+}
+
+/*Table styling*/
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555555;
+  padding: 5px 10px;
+}
+
+td {
+  vertical-align: top;
+}
+
+/*Footer + blockquotes */
+.footer {
+  font-size: 0.7em;
+}
+
+blockquote {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 3px solid #BBB;
+}
+
+/* Complexity blocks for euler/AOC exercises */
+div.complexity {
+  margin-bottom: 1em;
+}
+
+div.complexity a {
+  border: solid 1px #000;
+  padding: 5px 0;
+  display: inline-block;
+  width: 48px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+}
+
+div.complexity a.complexity-1 { background-color: #00b71d; }
+div.complexity a.complexity-2 { background-color: #98bb19; }
+div.complexity a.complexity-3 { background-color: #ffeb01; }
+div.complexity a.complexity-4 { background-color: #ff9000; }
+div.complexity a.complexity-5 { background-color: #ff4330; }
+
+/* Some code-coloring */
+pre {
+  color: #777;
+}
+
+pre.highlight {
+  white-space: pre-wrap;
+  word-wrap: anywhere;
+}
+
+hr {
+  color: #cc88cc;
+  border-style: dashed;
+}
+
+.language-plaintext.highlighter-rouge {
+  color: #BB1111;
+}
+
+.job h3 span {
+  font-weight: lighter;
+  font-size: 60%;
+}
+.job {
+  margin-bottom: 25px;
+}
+.job .projects {
+  font-size: 85%;
+}
+.job .projects p:last-child {
+  margin-bottom: 0;
+}
+ul.tags {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px #c8c dashed;
+  text-align: right;
+}
+ul.tags li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.tags li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+ul.members {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+ul.members li {
+  list-style-type: none;
+  display: inline-block;
+  color: #cc88cc;
+  font-size: 65%;
+}
+ul.members li:not(:last-child) {
+  padding-right: 5px;
+  border-right: 1px solid;
+}
+
+/*
+/*
+/*
+/* Generated for code highlighting*/
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight, .highlight .w {
+  color: #fbf1c7;
+  background-color: #282828;
+}
+.highlight .err {
+  color: #fb4934;
+  background-color: #282828;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp {
+  color: #8ec07c;
+}
+.highlight .nt {
+  color: #fb4934;
+}
+.highlight .o, .highlight .ow {
+  color: #fbf1c7;
+}
+.highlight .p, .highlight .pi {
+  color: #fbf1c7;
+}
+.highlight .gi {
+  color: #b8bb26;
+  background-color: #282828;
+}
+.highlight .gd {
+  color: #fb4934;
+  background-color: #282828;
+}
+.highlight .gh {
+  color: #b8bb26;
+  font-weight: bold;
+}
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
+  color: #fb4934;
+}
+.highlight .kc {
+  color: #d3869b;
+}
+.highlight .kt {
+  color: #fabd2f;
+}
+.highlight .kd {
+  color: #fe8019;
+}
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1 {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .si {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sr {
+  color: #b8bb26;
+  font-style: italic;
+}
+.highlight .sa {
+  color: #fb4934;
+}
+.highlight .se {
+  color: #fe8019;
+}
+.highlight .nn {
+  color: #8ec07c;
+}
+.highlight .nc {
+  color: #8ec07c;
+}
+.highlight .no {
+  color: #d3869b;
+}
+.highlight .na {
+  color: #b8bb26;
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: #d3869b;
+}
+.highlight .ss {
+  color: #83a598;
+}
+/*
+/*
+/*
+/*
+/* $ Generated for code highlighting*/
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 1.0em;
+  }
+
+  img { width: 100%; }
+  .footer img { width: auto; }
+  #graphic {
+    float: none;
+  }
+  #graphic svg { width: 200px; height: 220px; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class='pg'>
+      <p>Hallo,</p>
+
+<p>Welkom bij De Filmclub. Dit is een filmclub gestationeerd in Hoorn. Het doel is om zoveel mogelijk verschillende films te kijken en vooral discussie op te wekken over film. Bekijk <a href="https://letterboxd.com/fietsband/list/de-filmclub/">onze Letterboxd lijst voor films</a> die wij in het verleden hebben besproken. Bij interesse join <a href="https://signal.group/#CjQKIPSsj3cplCBNoQ_1Mae7KTywKXvpYZ4Udnh4w9ZPGlI1EhDtsmxYbarxsFUdcd1GdMpv" target="_blank">onze Signal groep</a> en lees vooral de regels verder op deze pagina.</p>
+
+<blockquote>
+  <p>🚧 Er zijn momenteel nog geen meetups geplanned aangezien deze filmclub nog in de stijgers staat. De lijst met films op Letterboxd is momenteel nog leeg. Graag bij animo <a href="https://signal.group/#CjQKIPSsj3cplCBNoQ_1Mae7KTywKXvpYZ4Udnh4w9ZPGlI1EhDtsmxYbarxsFUdcd1GdMpv" target="_blank">de Signal groep joinen</a> en eventueel je IMDb of Letterboxd account erbij vermelden.</p>
+</blockquote>
+
+<hr />
+
+<h3 id="meetups">Meetups</h3>
+
+<p>
+<div>
+📽️ <a href="" target="_blank">TBA</a>
+</div>
+<div>
+🗓️ TBA
+</div>
+<div>
+📍 <a href="" target="_blank">TBA</a>
+</div>
+</p>
+
+<h3 id="rules-of-the-game">“Rules of the game”</h3>
+
+<ul>
+  <li>Elke 2 weken meeten wij op een locatie in Hoorn. De bedoeling is dan om gezamenlijk over een film te praten, te discusseren en voor de volgende meeting gezamenlijk een film uit te kiezen en een locatie te vinden voor de volgende meeting. Zie het als een boekenclub maar dan voor film.</li>
+  <li>Kiezen van een film gaat op basis van roulatie van de leden.</li>
+  <li>Deze groep is voor nu offline maar wij staan open voor een online deel in de toekomst.</li>
+  <li>Wees leuk voor elkaar. Houd het vooral gezellig, veilig en open.</li>
+</ul>
+
+<hr />
+
+<div class="footer">
+  <div class="license">
+  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
+</div>
+
+</div>
+
+    </div>
+  </body>
+</html>
