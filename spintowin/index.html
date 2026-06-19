@@ -6,10 +6,14 @@
     <title>
       GRDW
       
+        | Spin to win!
+      
     </title>
     <meta charset='utf-8'>
     <meta content='width=device-width, user-scalable=no' name='viewport'>
     <meta name="author" content="Gerard"/>
+    
+    <meta name="og:title" content="Spin to win!"/>
     
     
     <meta name="description" content="Gerard'); DROP TABLE users;--
@@ -310,50 +314,171 @@ ul.members li:not(:last-child) {
   </head>
   <body>
     <div class='pg'>
-      <div id="logo">
-<img src="/img/filmclub-logo.resized.png" alt="De Filmclub" />
-</div>
+      <style>
+#spin_the_wheel {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
 
-<p>Welkom bij De Filmclub! Een filmclub gestationeerd in Hoorn. Bekijk <a href="https://letterboxd.com/fietsband/list/de-filmclub/">onze Letterboxd lijst voor films</a> die wij in het verleden hebben gekeken en besproken. Bij interesse, join <a href="https://signal.group/#CjQKIPSsj3cplCBNoQ_1Mae7KTywKXvpYZ4Udnh4w9ZPGlI1EhDtsmxYbarxsFUdcd1GdMpv" target="_blank">onze Signal groep</a> en lees vooral de regels verder op deze pagina.</p>
+#wheel {
+  display: block;
+}
 
-<blockquote>
-  <p>🚧 Er zijn momenteel nog geen meetups geplanned aangezien deze filmclub nog in de stijgers staat. De lijst met films op Letterboxd is daardoor momenteel ook nog leeg. Graag bij animo <a href="https://signal.group/#CjQKIPSsj3cplCBNoQ_1Mae7KTywKXvpYZ4Udnh4w9ZPGlI1EhDtsmxYbarxsFUdcd1GdMpv" target="_blank">de Signal groep joinen</a> en eventueel je IMDb of Letterboxd account erbij vermelden.</p>
-</blockquote>
+#spin {
+  font:
+    1.5em/0 "Lato",
+    sans-serif;
+  user-select: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30%;
+  height: 30%;
+  margin: -15%;
+  background: #fff;
+  color: #fff;
+  box-shadow:
+    0 0 0 8px currentColor,
+    0 0px 15px 5px rgba(150, 150, 150, 0.6);
+  border-radius: 50%;
+  transition: 0.8s;
+}
 
-<hr />
+#spin::after {
+  content: "";
+  position: absolute;
+  top: -17px;
+  border: 10px solid transparent;
+  border-bottom-color: currentColor;
+  border-top: none;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script type="module">
 
-<h3 id="meetups">Meetups</h3>
+  const green = "#77DD77";
+  const red = "#DD7777";
+  const sectors = [
+    { color: red,   text: "#333333", label: "🦃⏲️👅👅" },
+    { color: green, text: "#333333", label: "🤠🦖" },
+    { color: green, text: "#333333", label: "🇫🇷, 🇺🇸" },
+    { color: green, text: "#333333", label: "🏰🔪🐶🇺🇸👣" },
+    { color: red,   text: "#333333", label: "🤏🧑‍🧑‍"},
+    { color: green, text: "#333333", label: "🤠🤠🤠" },
+  ];
 
-<div>
-    <div>
-    📽️ <a href="" target="_blank">TBA</a>
-    </div>
-    <div>
-    🗓️ TBA
-    </div>
-    <div>
-    📍 <a href="" target="_blank">TBA</a>
-    </div>
-</div>
+  const events = {
+    listeners: {},
+    addListener: function (eventName, fn) {
+      this.listeners[eventName] = this.listeners[eventName] || [];
+      this.listeners[eventName].push(fn);
+    },
+    fire: function (eventName, ...args) {
+      if (this.listeners[eventName]) {
+        for (let fn of this.listeners[eventName]) {
+          fn(...args);
+        }
+      }
+    },
+  };
 
-<hr />
+  const rand = (m, M) => Math.random() * (M - m) + m;
+  const tot = sectors.length;
+  const spinEl = document.querySelector("#spin");
+  const ctx = document.querySelector("#wheel").getContext("2d");
+  const dia = ctx.canvas.width;
+  const rad = dia / 2;
+  const PI = Math.PI;
+  const TAU = 2 * PI;
+  const arc = TAU / sectors.length;
 
-<h3 id="rules-of-the-game">“Rules of the game”</h3>
+  const friction = 0.991; // 0.995=soft, 0.99=mid, 0.98=hard
+  let angVel = 0; // Angular velocity
+  let ang = 0; // Angle in radians
 
-<ul>
-  <li>Elke 2 weken meeten wij op een locatie in Hoorn. De bedoeling is dan om gezamenlijk over een film te praten, te discusseren en voor de volgende meeting gezamenlijk een film uit te kiezen en een locatie te vinden voor de volgende meeting. Zie het als een boekenclub maar dan voor film.</li>
-  <li>Kiezen van een film gaat op basis van roulatie van de leden.</li>
-  <li>Deze groep is voor nu offline maar wij staan open voor een online deel in de toekomst.</li>
-  <li>Wees leuk voor elkaar. Houd het vooral gezellig, veilig en open.</li>
-</ul>
+  let spinButtonClicked = false;
 
-<hr />
+  const getIndex = () => Math.floor(tot - (ang / TAU) * tot) % tot;
 
-<div class="footer">
-  <div class="license">
-  <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
-</div>
+  function drawSector(sector, i) {
+    const ang = arc * i;
+    ctx.save();
 
+    // COLOR
+    ctx.beginPath();
+    ctx.fillStyle = sector.color;
+    ctx.moveTo(rad, rad);
+    ctx.arc(rad, rad, rad, ang, ang + arc);
+    ctx.lineTo(rad, rad);
+    ctx.fill();
+
+    // TEXT
+    ctx.translate(rad, rad);
+    ctx.rotate(ang + arc / 2);
+    ctx.textAlign = "right";
+    ctx.fillStyle = sector.text;
+    ctx.font = "bold 15px 'Lato', sans-serif";
+    ctx.fillText(sector.label, rad - 10, 10);
+
+    ctx.restore();
+  }
+
+  function rotate() {
+    const sector = sectors[getIndex()];
+    ctx.canvas.style.transform = `rotate(${ang - PI / 2}rad)`;
+
+    spinEl.textContent = !angVel ? "Spin" : sector.label;
+    spinEl.style.background = sector.color;
+    spinEl.style.color = sector.text;
+  }
+
+  function frame() {
+    // Fire an event after the wheel has stopped spinning
+    if (!angVel && spinButtonClicked) {
+      const finalSector = sectors[getIndex()];
+      events.fire("spinEnd", finalSector);
+      spinButtonClicked = false; // reset the flag
+      return;
+    }
+
+    angVel *= friction; // Decrement velocity by friction
+    if (angVel < 0.002) angVel = 0; // Bring to stop
+    ang += angVel; // Update angle
+    ang %= TAU; // Normalize angle
+    rotate();
+  }
+
+  function engine() {
+    frame();
+    requestAnimationFrame(engine);
+  }
+
+  function init() {
+    sectors.forEach(drawSector);
+    rotate(); // Initial rotation
+    engine(); // Start engine
+    spinEl.addEventListener("click", () => {
+      if (!angVel) angVel = rand(0.25, 0.45);
+      spinButtonClicked = true;
+    });
+  }
+
+  init();
+
+  events.addListener("spinEnd", (sector) => {
+    alert(`Woop! You won ${sector.label}`);
+  });
+</script>
+
+<div id="spin_the_wheel">
+  <canvas id="wheel" width="360" height="360" style="transform: rotate(3.24965rad);"></canvas>
+  <div id="spin" style="background: rgb(255, 90, 16); color: rgb(51, 51, 51);">Spin</div>
 </div>
 
     </div>
