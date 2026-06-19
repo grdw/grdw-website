@@ -328,7 +328,7 @@ ul.members li:not(:last-child) {
 
 #spin {
   font:
-    1.5em/0 "Lato",
+    1.0em/0 "Lato",
     sans-serif;
   user-select: none;
   cursor: pointer;
@@ -442,7 +442,7 @@ ul.members li:not(:last-child) {
     // Fire an event after the wheel has stopped spinning
     if (!angVel && spinButtonClicked) {
       const finalSector = sectors[getIndex()];
-      events.fire("spinEnd", finalSector);
+      events.fire("spinEnd", { sector: finalSector, index: getIndex() });
       spinButtonClicked = false; // reset the flag
       return;
     }
@@ -471,8 +471,8 @@ ul.members li:not(:last-child) {
 
   init();
 
-  events.addListener("spinEnd", (sector) => {
-    alert(`Woop! You won ${sector.label}`);
+  events.addListener("spinEnd", (data) => {
+    alert(`${data.sector.label}`);
   });
 </script>
 
