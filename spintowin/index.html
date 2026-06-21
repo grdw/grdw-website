@@ -344,8 +344,7 @@ ul.members li:not(:last-child) {
   background: #fff;
   color: #fff;
   box-shadow:
-    0 0 0 8px currentColor,
-    0 0px 15px 5px rgba(150, 150, 150, 0.6);
+    0 0 0 2px currentColor;
   border-radius: 50%;
   transition: 0.8s;
 }
@@ -353,17 +352,25 @@ ul.members li:not(:last-child) {
 #spin::after {
   content: "";
   position: absolute;
-  top: -17px;
+  top: -11px;
   border: 10px solid transparent;
   border-bottom-color: currentColor;
   border-top: none;
+}
+
+body {
+  background-image: url("/img/spin-bg.jpg");
+}
+
+.pg {
+  margin-top: 62px;
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script type="module">
 
   const green = "#77DD77";
-  const grey = "#777777";
+  const grey = "#DDDDDD";
   const red = "#DD7777";
   const sectors = [
     { color: red,   text: "#333333", label: "🦃⏲️👅👅" },
