@@ -370,8 +370,7 @@ const key = document.getElementById("random-2fa");
 const form = document.getElementById("twofa");
 const inputs = document.getElementsByTagName("input");
 var code = set2FA();
-
-randomnizeTabIndices();
+var globalTarget = randomnizeTabIndices();
 
 const int = setInterval(() => {
     randomnizeTabIndices();
@@ -399,6 +398,11 @@ form.addEventListener("keyup", function() {
     }
 });
 
+form.addEventListener("click", function() {
+    inputs[globalTarget].blur();
+    inputs[globalTarget].focus();
+});
+
 function set2FA() {
     const d = Math.floor(Math.random() * 999999);
     key.innerHTML = String(d).padStart(6, "0");
@@ -406,6 +410,8 @@ function set2FA() {
 }
 
 function randomnizeTabIndices() {
+    var t = 0;
+
     const tabIndices = Array
         .apply(null, Array(inputs.length))
         .map(function (x, i) { return i; })
@@ -418,8 +424,11 @@ function randomnizeTabIndices() {
         if (i == 0) {
             inputs[target].blur();
             inputs[target].focus();
+            t = target;
         }
     }
+
+    return t;
 }
 </script>
 
