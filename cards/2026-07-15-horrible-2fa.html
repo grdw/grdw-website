@@ -367,12 +367,12 @@ input[type=number] {
     Please fill in your code:
 
     <form id="twofa">
-        <input min="0" max="9" type="number" />
-        <input min="0" max="9" type="number" />
-        <input min="0" max="9" type="number" />
-        <input min="0" max="9" type="number" />
-        <input min="0" max="9" type="number" />
-        <input min="0" max="9" type="number" />
+        <input type="number" />
+        <input type="number" />
+        <input type="number" />
+        <input type="number" />
+        <input type="number" />
+        <input type="number" />
     </form>
 </p>
 
@@ -393,11 +393,13 @@ const int = setInterval(() => {
     }
 }, 5000);
 
-function typeNumber() {
+function typeNumber(e) {
     var value = "";
     const inputs = document.getElementsByTagName("input");
     for (const i in inputs) {
-        if (inputs[i].value !== undefined) {
+        if (inputs[i].value !== undefined &&
+            parseInt(inputs[i].value) <= 9) {
+
             value += inputs[i].value;
         }
     }
