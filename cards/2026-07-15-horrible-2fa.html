@@ -350,7 +350,7 @@ input[type=number] {
   -moz-appearance: textfield;
 }
 
-#random-2fa {
+#random-2fa.animating {
     animation: greenToRed 5s linear infinite;
 }
 
@@ -361,7 +361,7 @@ input[type=number] {
 }
 </style>
 
-<p>Your 2FA code: <span id="random-2fa">000000</span></p>
+<p>Your 2FA code: <span class="animating" id="random-2fa">000000</span></p>
 
 <p>
     Please fill in your code:
@@ -393,7 +393,7 @@ const int = setInterval(() => {
     }
 }, 5000);
 
-form.addEventListener("keyup", function() {
+function typeNumber() {
     var value = "";
     const inputs = document.getElementsByTagName("input");
     for (const i in inputs) {
@@ -404,10 +404,13 @@ form.addEventListener("keyup", function() {
 
     if (value.length == inputs.length && parseInt(value) === code) {
         clearInterval(int);
-        form.removeEventListener("keyup");
+        form.removeEventListener("keyup", typeNumber);
+        key.removeAttribute("class");
         alert("DONE! 🎉");
     }
-});
+}
+
+form.addEventListener("keyup", typeNumber);
 
 form.addEventListener("click", function() {
     inputs[globalTarget].blur();
